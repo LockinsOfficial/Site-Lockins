@@ -136,6 +136,11 @@ body {
   animation: night-in .9s var(--ease-out) backwards;  /* la page s'allume en arrivant */
   transition: background-color 1.2s var(--ease-io);   /* suit la teinte du chapitre */
 }
+/* Filet de sécurité : rien ne doit élargir la page au-delà de l'écran. Sur téléphone, une page
+   trop large étire la barre de menu fixe, et son bouton sort de l'écran. L'overflow-x du body
+   est reporté sur la fenêtre et ne rogne donc rien lui-même : on rogne main et le pied de page.
+   « clip » rogne sans créer de zone de défilement : les éléments collants (sticky) restent collants. */
+main, .footer { overflow-x: clip; }
 /* Le backdrop de l'ambiance (rien en rouge et or), fixe sous la constellation.
    Un peu plus haut que l'écran : il remonte doucement au fil de la page (main.js). */
 .backdrop {
@@ -269,6 +274,19 @@ main, .footer { position: relative; z-index: 1; }
 }
 .roll-host:hover .roll__ch,
 .roll-host:focus-visible .roll__ch { transform: translateY(-100%); }
+/* Écrans étroits (téléphones) : le texte d'un bouton passe à la ligne entre deux mots plutôt que de
+   déborder de sa carte, voire de l'écran (les libellés se modifient dans l'admin). Les lettres qui
+   roulent au survol, inutiles au doigt, laissent la place au texte simple que main.js garde déjà
+   pour les lecteurs d'écran. */
+@media (max-width: 480px) {
+  .btn { white-space: normal; text-wrap: balance; }
+  .btn--primary { text-align: center; }
+  .btn [data-roll] > .roll { display: none; }
+  .btn [data-roll] > .sr-only {
+    position: static !important; width: auto; height: auto; margin: 0;
+    overflow: visible; clip: auto; white-space: normal;
+  }
+}
 
 /* ---------- Apparitions ---------- */
 .js [data-reveal] {

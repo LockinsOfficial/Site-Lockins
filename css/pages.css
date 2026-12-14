@@ -280,6 +280,10 @@ a.shot__frame { display: block; }
 .sub__txt { max-width: 30em; font-size: 16px; font-weight: 300; line-height: 1.5; color: var(--mist); }
 .sub .btn { margin-top: auto; }
 .sub .btn.is-done { color: var(--gold); }
+/* Une carte par ligne sur les écrans étroits. Sur deux colonnes, le plus long bouton
+   (« S’abonner sur iPhone ou Mac », environ 270 px) ne tient plus dans sa carte. Il en sortait
+   et élargissait toute la page sur téléphone. */
+@media (max-width: 760px) { .subs { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Contact : la section devient la page ---------- */
 .contact--page { padding-top: clamp(120px, 13vw, 168px); }
