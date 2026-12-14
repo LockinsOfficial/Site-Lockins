@@ -3,12 +3,12 @@
 # Outil : Sveltia CMS (compatible Decap CMS). Il modifie les fichiers
 # du dossier contenu/ et envoie les photos dans assets/img/envois/.
 #
-# À FAIRE une fois le site sur GitHub : remplacer COMPTE-GITHUB/site-lockins
-# ci-dessous par « votre-compte/nom-du-depot » (voir MODE-D-EMPLOI-ADMIN.md).
+# Le site est sur GitHub depuis le 14/12/2026 : dépôt LockinsOfficial/Site-Lockins,
+# publié par GitHub Pages (voir MODE-D-EMPLOI-ADMIN.md).
 # =========================================================
 backend:
   name: github
-  repo: COMPTE-GITHUB/site-lockins
+  repo: LockinsOfficial/Site-Lockins
   branch: main
   commit_messages:
     create: 'Ajout : {{collection}} « {{slug}} »'
