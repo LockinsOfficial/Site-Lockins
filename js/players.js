@@ -8,6 +8,8 @@
    lecteur sur ce titre ; l'ancien reste visible en attendant.
    Si Bandcamp tarde à répondre, la note propose d'écouter
    directement sur Bandcamp.
+   Refermer un disque arrête sa musique. Faire défiler la page ne
+   coupe rien : le disque reste ouvert et la musique continue.
    ========================================================= */
 (function () {
   'use strict';
@@ -21,7 +23,9 @@
   const SLOW = 7000;   // ms sans réponse de Bandcamp avant de proposer le lien direct
 
   const players = $$('.player[data-bc]').map(el => {
-    const rel = el.closest('.release');
+    // Le disque entier : sur la page unique, le menu déroulant <details class="disc"> ; « .release »
+    // était le bloc des anciennes pages séparées. Sans lui, les titres restaient sans effet.
+    const rel = el.closest('.disc, .release');
     const note = rel ? rel.querySelector('.player__note') : null;
     return {
       el,
@@ -111,5 +115,14 @@
   players.forEach(p => {
     if (p.start) p.start.addEventListener('click', e => { e.preventDefault(); open(p, 1, e.detail === 0); });
     p.tracks.forEach(b => b.addEventListener('click', e => open(p, +b.dataset.t || 1, e.detail === 0)));
+    // Le disque refermé (un clic sur son titre), son lecteur s'en va et la musique s'arrête.
+    // Le site ouvre parfois un disque tout seul (lien direct), il n'en ferme jamais : une
+    // fermeture vient toujours du visiteur.
+    const disc = p.el.closest('details');
+    if (disc) disc.addEventListener('toggle', () => {
+      if (disc.open || !p.frame) return;
+      close(p);
+      if (live === p) live = null;
+    });
   });
 })();
