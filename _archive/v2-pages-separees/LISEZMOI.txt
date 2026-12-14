@@ -1,0 +1,9 @@
+Lockins — la version à dix pages séparées (8 décembre 2026)
+
+Remplacée le même jour par la page unique (index.html à la racine du site),
+où les dix pages sont devenues dix chapitres les uns sous les autres.
+
+Ces fichiers sont gardés pour mémoire. Depuis ce dossier, ils ne trouvent
+plus les styles ni les scripts (css/ et js/ sont deux dossiers plus haut) :
+pour les revoir tels quels, les recopier à la racine du site, à la place
+de l'index.html actuel.

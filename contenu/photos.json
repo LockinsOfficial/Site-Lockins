@@ -1,0 +1,172 @@
+{
+  "scene": [
+    {
+      "image": "assets/img/concert-plage-crepuscule.webp",
+      "miniature": "assets/img/concert-plage-crepuscule-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1600,
+      "alt": "Lockins en concert sur une scène dressée face à la mer, à la nuit tombante, devant un public nombreux installé sur les gradins.",
+      "legende": "Face à la mer, à la nuit tombante. Photo : Mathilde Hamelin.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/scene-verte.jpg",
+      "miniature": "assets/img/scene-verte-1000.jpg",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "alt": "Lockins en trio sur scène sous des projecteurs verts : guitare, bodhrán et mandoline.",
+      "legende": "Sur scène, en trio",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/scene-rouge.jpg",
+      "miniature": "assets/img/scene-rouge-800.jpg",
+      "largeur": 1333,
+      "hauteur": 2000,
+      "alt": "Vue plongeante sur Lockins en concert, scène baignée de lumière rouge et orangée, public attablé au premier plan.",
+      "legende": "Face au public",
+      "format": "portrait",
+      "miniature_largeur": 800
+    },
+    {
+      "image": "assets/img/scene-stdavid.jpg",
+      "miniature": "assets/img/scene-stdavid-1000.jpg",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "alt": "Lockins en trio sous des lumières bleues et violettes, devant un écran affichant le drapeau gallois pour la Saint-David.",
+      "legende": "St David’s Day 2023",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/concert-vue-de-la-scene.webp",
+      "miniature": "assets/img/concert-vue-de-la-scene-800.webp",
+      "largeur": 1500,
+      "hauteur": 2000,
+      "alt": "Vue depuis la scène : un musicien de Lockins, de dos, joue face à une foule massée sur une place bordée de villas et de mâts à drapeaux.",
+      "legende": "Vue de la scène. Photo : Mathilde Hamelin.",
+      "format": "portrait",
+      "miniature_largeur": 800
+    },
+    {
+      "image": "assets/img/concert-promenade-plage.webp",
+      "miniature": "assets/img/concert-promenade-plage-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1500,
+      "alt": "Vue plongeante sur Lockins en concert sur une scène couverte, au bord d’une longue plage bordée de cabines et de villas.",
+      "legende": "Sur la promenade, au bord de la plage. Photo : Mathilde Hamelin.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/concert-marche.webp",
+      "miniature": "assets/img/concert-marche-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "alt": "Lockins en concert sur une scène couverte, au milieu d’un marché : banjo, contrebasse, guitare et batterie, devant la bannière du groupe.",
+      "legende": "Un jour de marché. Photo : Francis Bonnot.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/concert-chapiteau.webp",
+      "largeur": 1015,
+      "hauteur": 644,
+      "alt": "Vue depuis la scène, sous une tente : Lockins joue devant un public nombreux réuni sur la pelouse d’une fête en plein air.",
+      "legende": "Depuis la scène, sous le chapiteau.",
+      "format": "paysage"
+    },
+    {
+      "image": "assets/img/trio-bar-noir-et-blanc.webp",
+      "miniature": "assets/img/trio-bar-noir-et-blanc-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1332,
+      "alt": "Photo en noir et blanc : trois musiciens de Lockins chantent, guitare en main, dans un bar aux murs de briques.",
+      "legende": "En trio acoustique.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/back-to-church-concert.webp",
+      "miniature": "assets/img/back-to-church-concert-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "alt": "Lockins en concert dans le chœur d’une église, devant l’autel : flûte traversière, violon, bodhrán, mandoline, contrebasse et guitare.",
+      "legende": "*Back to Church*, devant l’autel.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/back-to-church-fou-rire.webp",
+      "miniature": "assets/img/back-to-church-fou-rire-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "alt": "Les musiciens de Lockins assis côte à côte dans une église, en plein fou rire, sous des lustres rouges.",
+      "legende": "*Back to Church*, fou rire dans la nef.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/back-to-church-2200.jpg",
+      "miniature": "assets/img/back-to-church-1100.jpg",
+      "largeur": 2200,
+      "hauteur": 1467,
+      "alt": "Les musiciens de Lockins assis en rang dans la nef d’une église, sous les voûtes éclairées de rouge.",
+      "legende": "*Back to Church*, dans la nef.",
+      "format": "paysage",
+      "miniature_largeur": 1100
+    },
+    {
+      "image": "assets/img/foret-automne.webp",
+      "miniature": "assets/img/foret-automne-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1333,
+      "alt": "Quatre musiciens de Lockins jouent dans un sous-bois d’automne, sur un tapis de feuilles mortes : guitare, flûte irlandaise, bodhrán et banjo.",
+      "legende": "En forêt, un jour d’automne.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/trio-falaises.jpg",
+      "miniature": "assets/img/trio-falaises-1000.jpg",
+      "largeur": 2000,
+      "hauteur": 1125,
+      "alt": "Trois musiciens de Lockins jouent de la guitare et du banjo sur une plage, au pied des falaises, dans la lumière du soir.",
+      "legende": "Au pied des falaises, dans la lumière du soir.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/scene-avant-concert.webp",
+      "miniature": "assets/img/scene-avant-concert-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1500,
+      "alt": "La scène encore vide avant le concert : structure en aluminium, enceintes, retours et micros, sur une place pavée.",
+      "legende": "Avant le concert.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
+      "image": "assets/img/chargement-materiel.webp",
+      "miniature": "assets/img/chargement-materiel-800.webp",
+      "largeur": 2000,
+      "hauteur": 2000,
+      "alt": "Le coffre d’un véhicule chargé à ras bord : étuis d’instruments, pieds et sacs de matériel.",
+      "legende": "Tout le matériel, prêt à partir.",
+      "format": "portrait",
+      "miniature_largeur": 800
+    },
+    {
+      "image": "assets/img/cd-dirty-old-town.webp",
+      "miniature": "assets/img/cd-dirty-old-town-1000.webp",
+      "largeur": 2000,
+      "hauteur": 1124,
+      "alt": "Le CD Dirty Old Town de Lockins mis en scène sur une table en bois, entre coffrets, clés anciennes, bouteille de whisky et revolver ancien.",
+      "legende": "Le CD *Dirty Old Town*.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    }
+  ]
+}

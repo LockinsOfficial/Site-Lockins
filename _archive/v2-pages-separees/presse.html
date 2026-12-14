@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="bleu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Presse : ils parlent de nous — Lockins</title>
+  <meta name="description" content="La revue de presse de Lockins, groupe français de néo-folk celtique : 34 articles et annonces depuis 2022, de Ouest-France à la radio suisse RFJ.">
+  <meta name="theme-color" content="#0b0d26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ils parlent de nous — Lockins">
+  <meta property="og:description" content="La revue de presse de Lockins : 34 articles et annonces depuis 2022.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=rouge dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : un journal dont la une porte le nom du groupe -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" aria-current="page" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html" aria-current="page"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="page-hero" id="top" aria-labelledby="page-titre">
+      <div class="container page-hero__grid">
+        <div class="page-hero__text">
+          <p class="label" data-hero-in>Presse · Revue de presse</p>
+          <h1 class="display" id="page-titre" data-split>Ils parlent de nous.</h1>
+          <p class="body page-hero__lead" data-hero-in>Presse régionale, radios suisses et jusqu’à un webzine australien&nbsp;: 34&nbsp;articles et annonces depuis 2022.</p>
+          <ol class="page-index" role="list">
+            <li><a href="#une"><span class="page-index__n">01</span><span class="page-index__t" data-roll>À la une</span><span class="page-index__m">La sélection<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#revue"><span class="page-index__n">02</span><span class="page-index__t" data-roll>Toute la revue de presse</span><span class="page-index__m">Par rubrique<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+          </ol>
+        </div>
+        <div class="page-hero__viz viz" data-shape="paper" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= À LA UNE, PUIS TOUTE LA REVUE DE PRESSE ================= -->
+    <section class="section presse" id="une" aria-labelledby="t-une">
+      <div class="container">
+        <div class="head">
+          <h2 class="label" id="t-une" data-reveal>À la une</h2>
+        </div>
+        <ul class="press" role="list">
+          <li><a class="press__item" href="https://www.ouest-france.fr/festivals/pop-au-parc-a-sable-sur-sarthe-avec-lockins-un-air-dirlande-soufflera-sur-ledition-2024-64bdacda-f10b-11ee-b9d6-e26e1f1545b0" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>Ouest-France</span><span class="press__ctx">Pop au Parc, Sablé-sur-Sarthe · avril 2024</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.lobservateur.fr/nord-valenciennois-marly-fete-saint-patrick" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>L’Observateur</span><span class="press__ctx">Saint-Patrick de Marly · mars 2025</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.letelegramme.fr/finistere/gouesnach-29950/la-fete-irlandaise-aura-lieu-samedi-5-aout-a-partir-de-19-h-a-gouesnach-6405293.php" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>Le Télégramme</span><span class="press__ctx">Fête de l’Irlande, Gouesnac’h · août 2023</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.lavoixdunord.fr/1301059/article/2023-03-10/wavrechain-sous-denain-un-concert-de-musique-irlandaise-gratuit-la-salle-des" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>La Voix du Nord</span><span class="press__ctx">Wavrechain-sous-Denain · mars 2023</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.lyonne.fr/avallon-89200/actualites/lockins-amene-lirlande-dans-les-bars_14356519/" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>L’Yonne Républicaine</span><span class="press__ctx">Festivallon, Avallon</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.leprogres.fr/culture-loisirs/2022/05/29/festival-en-gevaudan-le-spectacle-se-joue-aussi-dans-les-rues-du-village" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>Le Progrès</span><span class="press__ctx">Festival en Gévaudan · mai 2022</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.rfj.ch/rfj/Actualite/Region/20220330-La-liberte-en-festival-a-Moutier.html" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>RFJ (Suisse)</span><span class="press__ctx">Festival de la Liberté, Moutier · mars 2022</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+          <li><a class="press__item" href="https://www.theaureview.com/music/new-music-discoveries-29th-april-teenage-joans-memory-motel-kian-and-more/" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>The AU Review (Australie)</span><span class="press__ctx">Caribbean Bay, découverte de la semaine · avril 2022</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        </ul>
+        <!-- Toute la revue de presse : même menu que les scènes (classes gigs__*). Liens vérifiés le 6 décembre 2026. -->
+        <details class="gigs gigs--press" id="revue" open>
+          <summary class="gigs__sum">
+            <span class="gigs__lbl">Toute la revue de presse</span>
+            <span class="gigs__meta">34 articles et annonces depuis 2022</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="gigs__panel" data-native-scroll>
+            <div class="gigs__year">
+              <h3 class="gigs__y">Presse écrite &amp; radio<span>10</span></h3>
+              <ul class="gigs__list" role="list">
+                <li><a class="clip" href="https://www.ouest-france.fr/festivals/en-images-pop-au-parc-a-sable-maelle-et-le-groupe-mpl-ont-dejoue-la-meteo-orageuse-c1ba77b0-36c5-11ef-9c89-e0b91afbddff" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juin 2024</span><span class="clip__src">Ouest-France</span><span class="clip__txt">Pop au Parc en images : Lockins sous le chapiteau-bar</span><span class="clip__place">Sablé-sur-Sarthe (72)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.ouest-france.fr/festivals/ce-quil-faut-savoir-sur-le-3e-festival-pop-au-parc-a-sable-sur-sarthe-les-28-29-et-30-juin-2024-5d6a3df6-112f-11ef-9468-f1ca8c573b21" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mai 2024</span><span class="clip__src">Ouest-France</span><span class="clip__txt">Ce qu’il faut savoir sur la 3e édition de Pop au Parc</span><span class="clip__place">Sablé-sur-Sarthe (72)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.ouest-france.fr/festivals/festival-pop-au-parc-a-sable-sur-sarthe-le-trio-irlandais-lockins-rejoint-la-programmation-2024-bb4cbd90-f0ff-11ee-bc38-55f66082c1a5" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">avril 2024</span><span class="clip__src">Le Maine Libre</span><span class="clip__txt">Lockins rejoint la programmation de Pop au Parc</span><span class="clip__place">Sablé-sur-Sarthe (72)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.lobservateur.fr/nord-feter-saint-patrick-stade-denayer-marly/" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mars 2024</span><span class="clip__src">L’Observateur</span><span class="clip__txt">Annonce de la Saint-Patrick au stade Denayer</span><span class="clip__place">Marly (59)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.letelegramme.fr/morbihan/sarzeau-56370/a-sarzeau-le-marche-nocturne-et-ses-concerts-rencontrent-toujours-le-meme-succes-6415639.php" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">août 2023</span><span class="clip__src">Le Télégramme</span><span class="clip__txt">Le marché nocturne et ses concerts font le plein</span><span class="clip__place">Sarzeau (56)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.ouest-france.fr/bretagne/concarneau-29900/concarneau-des-concerts-gratuits-dimanche-soir-en-ville-close-avec-celtic-a-louest-ed0fc9e0-19b3-11ee-aaf5-482802f84508" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juil. 2023</span><span class="clip__src">Ouest-France</span><span class="clip__txt">Celtic à l’Ouest, concerts gratuits en Ville-Close</span><span class="clip__place">Concarneau (29)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="http://cdn2_3.reseaudescommunes.fr/cities/542/documents/yiyxritmceecb6.pdf" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">avril 2023</span><span class="clip__src">Bulletin municipal</span><span class="clip__txt">Saint-Patrick : 200 personnes au concert malgré la météo</span><span class="clip__place">Morienval (60)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.rjb.ch/rjb/Actualite/Region/20220603-Un-festival-apolitique-a-Moutier.html" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juin 2022</span><span class="clip__src">RJB (Suisse)</span><span class="clip__txt">Festival de la Liberté : un festival apolitique</span><span class="clip__place">Moutier (Suisse)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.lacommere43.fr/loisirs/item/47639-festival-en-gevaudan-le-spectacle-sera-aussi-dans-les-rues-de-saugues.html" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">2022</span><span class="clip__src">La Commère 43</span><span class="clip__txt">Le Festival en Gévaudan s’invite dans les rues</span><span class="clip__place">Saugues (43)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.lepetitjournal.net/47-lot-et-garonne/2022/03/14/fete-de-la-saint-patrick-9/" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mars 2022</span><span class="clip__src">Le Petit Journal</span><span class="clip__txt">Saint-Patrick avec Celtic Addiction et Lockins</span><span class="clip__place">Pujols (47)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+              </ul>
+            </div>
+            <div class="gigs__year">
+              <h3 class="gigs__y">Musiques trad<span>2</span></h3>
+              <ul class="gigs__list" role="list">
+                <li><a class="clip" href="https://tradlor.org/cdtheque/album/A01712.html" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date"></span><span class="clip__src">TradLor</span><span class="clip__txt">Fiche de l’EP Dirty Old Town</span><span class="clip__place">CDthèque trad de Lorraine</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://agendatrad.org/group/lockins.7bgvC2eF" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date"></span><span class="clip__src">AgendaTrad</span><span class="clip__txt">Fiche du groupe</span><span class="clip__place">Agenda des musiques trad</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+              </ul>
+            </div>
+            <div class="gigs__year">
+              <h3 class="gigs__y">Annonces &amp; agendas<span>14</span></h3>
+              <ul class="gigs__list" role="list">
+                <li><a class="clip" href="https://www.montreuil.fr/agenda/concert-de-musique-irlandaise-lockins" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">déc. 2025</span><span class="clip__src">Ville de Montreuil</span><span class="clip__txt">Concert à la bibliothèque Robert-Desnos</span><span class="clip__place">Montreuil (93)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.culture2chenes.fr/" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">août 2025</span><span class="clip__src">Le Petit Festival</span><span class="clip__txt">Soirée irlandaise, avec le groupe au complet</span><span class="clip__place">Vançais (79)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.rolexfastnetrace.com/fr/temps-forts" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juil. 2025</span><span class="clip__src">Rolex Fastnet Race</span><span class="clip__txt">Concert au programme des temps forts</span><span class="clip__place">Cherbourg (50)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://salbris.fr/actualites/fete-de-la-musique-2-concerts-gratuits-lors-du-festival-salera/" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juin 2025</span><span class="clip__src">Ville de Salbris</span><span class="clip__txt">Fête de la musique au festival Salera</span><span class="clip__place">Salbris (41)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.versaillesgrandparc.fr/27-1441/agenda/fiche/lockins.htm" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mars 2025</span><span class="clip__src">Versailles Grand Parc</span><span class="clip__txt">Concert au bar de La Grange</span><span class="clip__place">Bois-d’Arcy (78)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.jds.fr/quimper/soirees/l-ete-sur-la-place-546302_A" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">août 2024</span><span class="clip__src">JDS</span><span class="clip__txt">L’été sur la place</span><span class="clip__place">Rosporden (29)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.jds.fr/trouville-sur-mer/manifestations/festival/36e-festival-sable-show-concert-de-lockins-501504_A" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juil. 2024</span><span class="clip__src">JDS</span><span class="clip__txt">Festival Sable Show</span><span class="clip__place">Villers-sur-Mer (14)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.iledefrance.fr/tous-les-evenements/apero-concert-avec-le-groupe-lockins" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mai 2023</span><span class="clip__src">Région Île-de-France</span><span class="clip__txt">Apéro-concert au Domaine de Villarceaux</span><span class="clip__place">Chaussy (95)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://coeurdupayshaut.fr/actualites/article/Relais-d-info---Saint-Patrick-D-En-Fer-par-l-Assoc--D-En-Fer-a-Crusnes" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mars 2023</span><span class="clip__src">Cœur du Pays-Haut</span><span class="clip__txt">Saint-Patrick d’En Fer</span><span class="clip__place">Crusnes (54)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://voltbass.fr/evenement/festival-en-gevaudan/" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">août 2022</span><span class="clip__src">VoltBass</span><span class="clip__txt">Festival en Gévaudan</span><span class="clip__place">Saugues (43)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://voltbass.fr/evenement/lockins/" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">août 2022</span><span class="clip__src">VoltBass</span><span class="clip__txt">Orge et Houblon</span><span class="clip__place">Montluçon (03)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.eterritoire.fr/evenements/ile-de-france/hauts-de-seine/bois-colombes(92270)/ouestival:+concert+de+lockins+au+captain+fox+!/51354" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">juin 2022</span><span class="clip__src">eTerritoire</span><span class="clip__txt">Ouestival, concert au Captain Fox</span><span class="clip__place">Bois-Colombes (92)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.eterritoire.fr/detail/manifestations-aquitaine/fete-de-la-saint-patrick/2918120358/nouvelle-aquitaine,lot-et-garonne,pujols(47300)" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">mars 2022</span><span class="clip__src">eTerritoire</span><span class="clip__txt">Saint-Patrick de Pujols</span><span class="clip__place">Pujols (47)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+                <li><a class="clip" href="https://www.boulognebillancourt.com/information-transversale/agenda/les-dimanches-musicaux-concert-du-groupe-lockins-3360" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date"></span><span class="clip__src">Ville de Boulogne-Billancourt</span><span class="clip__txt">Les Dimanches musicaux du jardin Farman</span><span class="clip__place">Boulogne-Billancourt (92)</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="pros.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">08 / 10</span></span>
+          <span class="page-next__title">Pros</span>
+          <span class="page-next__sub">Formules, temps de jeu, fiche technique</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" aria-current="page" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

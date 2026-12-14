@@ -1,0 +1,287 @@
+/* =========================================================
+   LOCKINS — page Discographie
+   Un vinyle en constellation, puis un disque par section :
+   la forme du disque se dessine dans le carré du lecteur,
+   la pochette s'ouvre au premier clic.
+   ========================================================= */
+
+/* ---------- Héro ---------- */
+.disco-hero {
+  position: relative; display: flex; align-items: center;
+  min-height: 100vh; min-height: 100svh; padding: 118px 0 64px;
+}
+.disco-hero__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(40px, 6vw, 100px); align-items: center;
+}
+.disco-hero__text > * + * { margin-top: 28px; }
+.disco-hero__text > .label + * { margin-top: 22px; }
+.disco-hero__lead { max-width: 28em; color: var(--mist); }
+.disco-hero__viz { position: relative; width: 100%; aspect-ratio: 1.12 / 1; max-height: 74vh; }
+.disco-hero__fallback { display: none; width: 100%; height: 100%; }
+.disco-hero__fallback * { vector-effect: non-scaling-stroke; }
+.no-js .disco-hero__fallback, .no-sky .disco-hero__fallback { display: block; }
+
+/* Le titre attend que la page soit prête pour monter */
+.js:not(.is-ready) .disco-hero [data-split] .w > span { transform: translate3d(0, 108%, 0) rotate(3deg); }
+.is-ready .disco-hero__lead { transition-delay: .12s; }
+
+/* Sommaire des disques */
+.disco-index { margin-top: 44px !important; max-width: 34em; display: grid; }
+.disco-index a {
+  position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto;
+  align-items: baseline; gap: 14px; padding: 12px 0;
+}
+.disco-index__y { font-size: 13px; font-weight: 600; letter-spacing: .05em; color: var(--gold); font-variant-numeric: tabular-nums; }
+.disco-index__t {
+  font-size: clamp(24px, 2.3vw, 33px); font-weight: 400; line-height: 1.15; letter-spacing: -0.035em;
+  transition: color .35s, transform .7s var(--ease-out);
+}
+.disco-index__m {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 400; color: var(--ash); transition: color .35s;
+}
+.disco-index__m .ico { width: 14px; height: 14px; color: var(--gold); transition: transform .6s var(--ease-out); }
+.disco-index a:hover .disco-index__t, .disco-index a:focus-visible .disco-index__t { color: var(--gold); transform: translateX(10px); }
+.disco-index a:hover .disco-index__m { color: var(--mist); }
+.disco-index a:hover .disco-index__m .ico { transform: translateY(3px); }
+.js .disco-index li {
+  opacity: 0; transform: translate3d(0, 18px, 0);
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out);
+}
+.disco-index.is-in li { opacity: 1; transform: none; transition-delay: calc(.15s + var(--i, 0) * 90ms); }
+
+/* ---------- Un disque ---------- */
+.release { position: relative; padding: var(--sec) 0; }
+.release__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "media ." "media head" "media body" "media .";
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: clamp(40px, 6vw, 100px); row-gap: 34px;
+}
+.release--flip .release__grid { grid-template-areas: ". media" "head media" "body media" ". media"; }
+.release__head { grid-area: head; }
+.release__media { grid-area: media; align-self: center; display: grid; gap: 16px; justify-items: center; }
+/* Sur ordinateur, le lecteur reste à l'écran pendant qu'on parcourt les titres */
+@media (min-width: 981px) {
+  .release__media[data-sticky] { position: sticky; top: max(92px, calc(50vh - 300px)); align-self: start; }
+}
+.release__body { grid-area: body; }
+.release__head > * + * { margin-top: 22px; }
+.release__body > * + * { margin-top: 30px; }
+.release__body > .actions, .release__body > .stream { margin-top: 34px; }
+.release__meta { font-size: 14px; font-weight: 400; color: var(--ash); }
+.release__meta span + span::before { content: '·'; margin: 0 .6em; color: var(--gold); }
+
+/* ---------- Le lecteur : la constellation, puis la pochette ---------- */
+.player {
+  position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1;
+  border-radius: var(--r); overflow: hidden; isolation: isolate;
+  background: rgba(var(--bone-rgb), .025);
+}
+.player__start {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: flex-end; padding: clamp(18px, 2.4vw, 28px);
+  border-radius: inherit;
+  transition: opacity .5s var(--ease-out), visibility 0s;
+}
+.player__start::before { /* une ombre douce sous le bouton, pour qu'il reste lisible sur les étoiles */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(90% 46% at 0% 100%, rgba(var(--shade-rgb), .78), rgba(var(--shade-rgb), 0) 72%);
+}
+.player__cta { position: relative; display: flex; align-items: center; gap: 18px; }
+.player__btn {
+  position: relative; flex: none; width: 66px; height: 66px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent);
+  transition: transform .8s var(--ease-out), background-color .4s;
+}
+.player__play { position: relative; z-index: 1; width: 22px; height: 22px; margin-left: 3px; fill: var(--on-accent); }
+.player__wave {
+  position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  fill: none; stroke: var(--gold); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  opacity: 0; animation: player-wave 3.2s var(--ease-out) infinite; pointer-events: none;
+}
+.player__wave + .player__wave { animation-delay: 1.6s; }
+@keyframes player-wave {
+  0% { opacity: .75; transform: scale(.42) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(24deg); }
+}
+.player__lbl { display: grid; gap: 4px; }
+.player__txt { font-size: 14px; font-weight: 600; letter-spacing: .025em; text-transform: uppercase; color: var(--bone); transition: color .35s; }
+.player__sub { font-size: 13px; font-weight: 400; color: var(--ash); }
+.player__start:hover .player__btn, .player__start:focus-visible .player__btn { transform: scale(1.1); background: var(--accent-hi); }
+.player__start:hover .player__txt, .player__start:focus-visible .player__txt { color: var(--gold); }
+.player__start:focus-visible { outline-offset: -6px; }
+
+/* Lecteur ouvert : le bouton s'efface, la pochette s'ouvre depuis le coin du bouton */
+.player.is-covered .player__start { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.player__frame {
+  position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0;
+  clip-path: circle(0% at 12% 88%);
+  transition: clip-path 1.3s var(--ease-out);
+}
+.player__frame.is-shown { clip-path: circle(142% at 12% 88%); }
+/* Changement de titre : le nouveau lecteur se charge par-dessus, l'ancien reste visible en attendant */
+.player__frame.is-swap { clip-path: none; opacity: 0; pointer-events: none; transition: opacity .5s var(--ease-out); }
+.player__frame.is-swap.is-shown { opacity: 1; pointer-events: auto; }
+.player.is-covered:not(.is-loaded)::after {
+  content: 'Chargement du lecteur…'; position: absolute; left: 0; right: 0; bottom: 24px; z-index: 1;
+  text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--ash); animation: player-blink 1.4s ease-in-out infinite alternate;
+}
+@keyframes player-blink { from { opacity: .35; } to { opacity: 1; } }
+.player__note { width: 100%; max-width: 560px; }
+.player__note a { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .3s; }
+.player__note a:hover, .player__note a:focus-visible { color: var(--bone); }
+
+/* ---------- Liste des titres : chaque ligne lance le lecteur sur ce titre ---------- */
+.tracks { margin-top: 34px !important; display: grid; }
+.track {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: baseline; gap: 14px;
+  width: calc(100% + 24px); margin: 0 -12px; padding: 10px 12px; border-radius: 12px;
+  transition: background-color .35s;
+}
+.track__n { position: relative; font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--ash); font-variant-numeric: tabular-nums; }
+.track__num { transition: opacity .3s; }
+.track__n::after { /* le triangle de lecture remplace le numéro au survol */
+  content: ''; position: absolute; left: 1px; top: 50%; width: 9px; height: 10px; margin-top: -5px;
+  background: var(--gold); clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: scale(0); transition: transform .45s var(--ease-out);
+}
+.track__t { font-size: 17px; font-weight: 300; line-height: 1.35; color: var(--mist); transition: color .3s, transform .6s var(--ease-out); }
+.track__d { font-size: 13px; font-weight: 400; color: var(--ash); font-variant-numeric: tabular-nums; }
+.track:hover, .track:focus-visible { background: rgba(var(--bone-rgb), .045); }
+.track:hover .track__t, .track:focus-visible .track__t { color: var(--bone); transform: translateX(6px); }
+.track:hover .track__num, .track:focus-visible .track__num, .track.is-cued .track__num { opacity: 0; }
+.track:hover .track__n::after, .track:focus-visible .track__n::after, .track.is-cued .track__n::after { transform: scale(1); }
+.track.is-cued .track__t { color: var(--bone); }
+.no-js .track { pointer-events: none; }
+.js .tracks li {
+  opacity: 0; transform: translate3d(0, 14px, 0);
+  transition: opacity .8s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 50ms);
+}
+.js .tracks.is-in li { opacity: 1; transform: none; }
+
+/* ---------- Crédits ---------- */
+.credits summary {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 0;
+  list-style: none; cursor: pointer;
+  font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--ash); transition: color .3s;
+}
+.credits summary::-webkit-details-marker { display: none; }
+.credits summary:hover, .credits[open] summary { color: var(--gold); }
+.credits summary .ico { width: 14px; height: 14px; transition: transform .5s var(--ease-out); }
+.credits[open] summary .ico { transform: rotate(45deg); }
+.credits__list { display: grid; gap: 10px; margin-top: 14px; }
+.credits__list div { display: grid; grid-template-columns: minmax(110px, 170px) minmax(0, 1fr); gap: 16px; }
+.credits__list dt { padding-top: 2px; font-size: 13px; font-weight: 400; color: var(--ash); }
+.credits__list dd { font-size: 15px; font-weight: 300; line-height: 1.45; color: var(--mist); }
+.credits[open] .credits__list { animation: credits-in .7s var(--ease-out); }
+@keyframes credits-in { from { opacity: 0; transform: translate3d(0, -8px, 0); } }
+
+/* ---------- Prochainement ---------- */
+.disco-next .actions { margin-top: 40px; }
+
+/* =========================================================
+   Adaptation
+   ========================================================= */
+@media (max-width: 980px) {
+  .disco-hero { display: block; min-height: 0; padding: 100px 0 24px; }
+  .disco-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .disco-hero__viz { order: -1; width: min(100%, 560px); margin: 0 auto; max-height: none; }
+
+  .release__grid, .release--flip .release__grid {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "media" "body";
+    grid-template-rows: auto; row-gap: 36px;
+  }
+  .release__media { justify-items: start; }
+  .player, .player__note { max-width: 520px; }
+}
+
+@media (max-width: 640px) {
+  .disco-index a { grid-template-columns: 50px minmax(0, 1fr); row-gap: 4px; }
+  .disco-index__m { grid-column: 2; }
+  .player__btn { width: 58px; height: 58px; }
+  .credits__list div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .track__t { font-size: 16px; }
+}
+
+/* ---------- Les disques : un menu déroulant par disque, sur la couleur de sa pochette ----------
+   --disc-a (en haut) et --disc-b (en bas), en « R G B » ; le fond de la page prend la même teinte quand le disque est ouvert (data-tint, js/main.js).
+   --disc-a et --disc-b : rouge Back to Church (le bordeaux mat du fond),
+   sable pour Caribbean Bay, vert Dirty Old Town (le vert forêt du fond). */
+.discs { padding-top: clamp(24px, 4vw, 56px); }
+.disc {
+  --disc-a: 74 19 32; --disc-b: 30 7 12;
+  --ash: rgba(var(--bone-rgb), .62); --mist: rgba(var(--bone-rgb), .8);
+  position: relative; border-radius: clamp(20px, 2.4vw, 30px); overflow: clip;
+  background: linear-gradient(165deg, rgb(var(--disc-a) / .62), rgb(var(--disc-b) / .38) 70%);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(var(--bone-rgb), .07);
+}
+.disc + .disc { margin-top: 18px; }
+.disco-hero__actions { margin-top: 30px; }
+.disc--church { --disc-a: 92 24 38;  --disc-b: 40 8 15; }
+.disc--bay    { --disc-a: 150 124 82; --disc-b: 70 56 36; }
+.disc--town   { --disc-a: 16 76 55;  --disc-b: 6 30 22; }
+.disc__sum {
+  display: grid; grid-template-columns: 70px minmax(0, 1fr) auto 44px; align-items: center; gap: 0 24px;
+  padding: clamp(22px, 2.6vw, 34px) clamp(22px, 3.2vw, 44px);
+  list-style: none; cursor: pointer; user-select: none;
+}
+.disc__sum::-webkit-details-marker { display: none; }
+.disc__y { font-size: 14px; font-weight: 500; letter-spacing: .08em; color: var(--gold); }
+.disc__t {
+  font-size: clamp(28px, 3.6vw, 52px); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em;
+  transition: transform .6s var(--ease-out);
+}
+.disc__m { display: grid; justify-items: end; gap: 4px; font-size: 14px; font-weight: 400; color: var(--bone); text-align: right; }
+.disc__m span { font-size: 13px; font-weight: 300; color: var(--ash); }
+.disc__ico {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(var(--bone-rgb), .28); color: var(--gold);
+  transition: transform .6s var(--ease-out), background-color .35s, border-color .35s;
+}
+.disc__ico .ico { width: 16px; height: 16px; }
+.disc__sum:hover .disc__t, .disc__sum:focus-visible .disc__t { transform: translateX(8px); }
+.disc__sum:hover .disc__ico { background: rgba(var(--bone-rgb), .1); border-color: rgba(var(--bone-rgb), .5); }
+.disc[open] .disc__ico { transform: rotate(45deg); }
+.disc__panel { padding: clamp(8px, 1vw, 16px) clamp(22px, 3.2vw, 44px) clamp(44px, 5vw, 72px); }
+.disc[open] .disc__panel { animation: disc-in .8s var(--ease-out); }
+@keyframes disc-in { from { opacity: 0; transform: translate3d(0, -10px, 0); } to { opacity: 1; transform: none; } }
+.disc__panel .release__grid { row-gap: 30px; }
+.disc__photo { margin: 0 0 clamp(36px, 4vw, 56px); border-radius: clamp(14px, 1.6vw, 20px); overflow: hidden; aspect-ratio: 21 / 9; }
+.disc__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+@media (max-width: 640px) {
+  .disc__sum { grid-template-columns: minmax(0, 1fr) 40px; gap: 6px 16px; }
+  .disc__y { grid-column: 1; }
+  .disc__t { grid-column: 1; }
+  .disc__m { grid-column: 1; justify-items: start; text-align: left; grid-auto-flow: column; justify-content: start; gap: 10px; }
+  .disc__ico { grid-column: 2; grid-row: 1 / span 3; width: 40px; height: 40px; }
+  .disc__photo { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .disc[open] .disc__panel { animation: none; } }
+
+/* ---------- Écouter et acheter : les logos des plateformes, sous chaque disque ----------
+   Spotify, Deezer, YouTube Music, Bandcamp. Au survol, chaque logo prend la couleur de sa plateforme. */
+.stream__lbl { font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+.stream__list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.stream__list [hidden] { display: none; }
+.stream__a {
+  --brand: var(--gold);
+  display: grid; justify-items: center; gap: 9px; width: 100px; padding: 15px 4px 11px;
+  border-radius: 18px; border: 1px solid rgba(var(--bone-rgb), .14); background: rgba(var(--bone-rgb), .04);
+  color: var(--bone); transition: border-color .35s, background-color .35s, transform .5s var(--ease-out);
+}
+.stream__ico { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: color .35s, transform .5s var(--ease-out); }
+.stream__ico .fill { fill: currentColor; stroke: none; }
+.stream__n { font-size: 11.5px; font-weight: 400; color: var(--mist); white-space: nowrap; transition: color .35s; }
+.stream__a:hover, .stream__a:focus-visible { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 60%, transparent); background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.stream__a:hover .stream__ico, .stream__a:focus-visible .stream__ico { color: var(--brand); transform: scale(1.08); }
+.stream__a:hover .stream__n { color: var(--bone); }
+.stream__a--spotify  { --brand: #1ed760; }
+.stream__a--deezer   { --brand: #b05cff; }
+.stream__a--ytmusic  { --brand: #ff3b30; }
+.stream__a--bandcamp { --brand: #3ab4d6; }
+@media (max-width: 640px) { .stream__list { gap: 8px; } .stream__a { width: calc((100% - 24px) / 4); min-width: 66px; padding: 12px 2px 9px; } .stream__ico { width: 26px; height: 26px; } .stream__n { font-size: 10px; } }

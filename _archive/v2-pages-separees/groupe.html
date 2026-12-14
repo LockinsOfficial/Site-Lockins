@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="bleu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le groupe — Lockins</title>
+  <meta name="description" content="Les cinq musiciens de Lockins, groupe français de néo-folk celtique, et toutes les scènes qui les ont accueillis depuis 2021 : festivals, pubs et villages, en France et en Europe.">
+  <meta name="theme-color" content="#0b0d26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Le groupe — Lockins">
+  <meta property="og:description" content="Romain, Pierre-Alexis, Elliott, Steph et Hugo, et plus de 100 concerts depuis 2021.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=rouge dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : une barre à roue, puis la carte des scènes -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" aria-current="page" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html" aria-current="page"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="page-hero" id="top" aria-labelledby="page-titre">
+      <div class="container page-hero__grid">
+        <div class="page-hero__text">
+          <p class="label" data-hero-in>Le groupe</p>
+          <h1 class="display" id="page-titre" data-split>Cinq musiciens.</h1>
+          <p class="body page-hero__lead" data-hero-in>À la barre&nbsp;: Romain, Pierre-Alexis et Elliott, rejoints par Steph et Hugo. Ensemble, ils naviguent entre ballades irlandaises, jigs endiablées et reels virevoltants.</p>
+          <ol class="page-index" role="list">
+            <li><a href="#musiciens"><span class="page-index__n">01</span><span class="page-index__t" data-roll>Les musiciens</span><span class="page-index__m">Qui joue quoi<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#scenes"><span class="page-index__n">02</span><span class="page-index__t" data-roll>Nos scènes</span><span class="page-index__m">Plus de 100 concerts<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+          </ol>
+        </div>
+        <div class="page-hero__viz viz" data-shape="helm" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= LES MUSICIENS : le projecteur passe de visage en visage ================= -->
+    <section class="section groupe" id="musiciens">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Les musiciens</p>
+          <h2 class="display" data-split>Qui joue quoi.</h2>
+        </div>
+        <div class="groupe__grid">
+          <figure class="spot" data-spot data-photo>
+            <div class="spot__frame photo__frame">
+              <img src="assets/img/groupe-voilier.jpg" srcset="assets/img/groupe-voilier-1000.jpg 1000w, assets/img/groupe-voilier.jpg 2000w" sizes="(max-width: 980px) 92vw, 60vw" alt="Les cinq musiciens de Lockins posent avec leurs instruments sur le pont d’un voilier à la voile rouge. De gauche à droite : Elliott, Steph, Romain, Hugo et Pierre-Alexis." width="2000" height="1333" loading="lazy" decoding="async">
+              <div class="spot__shade" aria-hidden="true"></div>
+            </div>
+            <figcaption class="caption">De gauche à droite&nbsp;: Elliott, Steph, Romain, Hugo, Pierre-Alexis. Photo&nbsp;: Enora Jourdin.</figcaption>
+          </figure>
+
+          <!-- Positions des visages sur la photo (en %) : data-x / data-y -->
+          <ul class="members" role="list">
+            <li class="member" data-x="27.3" data-y="55.9">
+              <button class="member__btn" type="button" aria-expanded="false">
+                <span class="member__role">Banjo, mandoline · Chant</span>
+                <span class="member__name">Elliott</span>
+              </button>
+              <div class="member__bio"><p>Au détour d’une rue new-yorkaise, il se surprend à n’avoir d’yeux que pour un banjo exposé dans une vitrine. Sans y réfléchir à deux fois, le voilà de retour en France, son banjo sous le bras.</p></div>
+            </li>
+            <li class="member" data-x="40.8" data-y="39.9">
+              <button class="member__btn" type="button" aria-expanded="false">
+                <span class="member__role">Contrebasse · Chœurs</span>
+                <span class="member__name">Steph</span>
+              </button>
+              <div class="member__bio"><p>La contrebasse et les chœurs de Lockins. Steph a rejoint le trio fondateur aux côtés de Hugo.</p></div>
+            </li>
+            <li class="member" data-x="49.1" data-y="51.8">
+              <button class="member__btn" type="button" aria-expanded="false">
+                <span class="member__role">Batterie, bodhrán, percussions · Chant lead</span>
+                <span class="member__name">Romain</span>
+              </button>
+              <div class="member__bio"><p>Batteur de formation, il étudie à l’école Agostini, dont il sort médaillé avec les félicitations du jury. Il donne au groupe son assise rythmique et partage le chant lead avec son frère.</p></div>
+            </li>
+            <li class="member" data-x="61.1" data-y="40.7">
+              <button class="member__btn" type="button" aria-expanded="false">
+                <span class="member__role">Violon · Chœurs</span>
+                <span class="member__name">Hugo</span>
+              </button>
+              <div class="member__bio"><p>Le violon et les chœurs de Lockins. Hugo a rejoint le trio fondateur aux côtés de Steph.</p></div>
+            </li>
+            <li class="member" data-x="72.9" data-y="34.7">
+              <button class="member__btn" type="button" aria-expanded="false">
+                <span class="member__role">Guitare, bouzouki · Chant lead</span>
+                <span class="member__name">Pierre-Alexis</span>
+              </button>
+              <div class="member__bio"><p>Enfant, il attrape la guitare de son père et ne la lâchera plus. «&nbsp;En trois morceaux, l’on peut rire de la Mort, pleurer par Amour et trinquer à l’Avenir.&nbsp;»</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCÈNES (carte-constellation) ================= -->
+    <section class="section scenes" id="scenes">
+      <div class="container split split--media">
+        <div class="split__viz viz viz--map" data-shape="france" data-sticky aria-hidden="true"></div>
+        <div class="split__text">
+          <p class="label" data-reveal>Scènes</p>
+          <h2 class="display" data-split>Ils ont accueilli Lockins.</h2>
+          <p class="body muted" data-reveal>35 à 45 concerts par an, en France et en Europe.</p>
+          <!-- Toutes les scènes dans un seul menu déroulant, d'après la carte Google « LockIns » (noms des particuliers retirés).
+               data-ll : longitude,latitude du lieu (son étoile sur la carte, voir js/shapes.js).
+               gig--major : les grandes scènes, plus grosses sur la carte et présentées tour à tour ; data-route : ordre de la tournée en pointillés. -->
+          <details class="gigs" open>
+            <summary class="gigs__sum">
+              <span class="gigs__lbl">Toutes nos scènes</span>
+              <span class="gigs__meta">Plus de 100 concerts depuis 2021</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <div class="gigs__panel" data-native-scroll>
+              <div class="gigs__year gigs__year--major">
+                <h3 class="gigs__y">Les grandes scènes<span>13</span></h3>
+                <ul class="gigs__list" role="list">
+                  <li class="gig gig--major" data-ll="3.5416583,44.959499" data-route="10" tabindex="0"><span class="gig__date">2022</span><span class="gig__name">Festival Celte en Gévaudan</span><span class="gig__place">Saugues (43)</span></li>
+                  <li class="gig gig--major" data-ll="1.5995557,50.7265563" data-route="1" tabindex="0"><span class="gig__date">2023</span><span class="gig__name">Fêtes de la Mer d’Opale</span><span class="gig__place">Boulogne-sur-Mer (62)</span></li>
+                  <li class="gig gig--major" data-ll="-3.4426246,48.8023546" data-route="3" tabindex="0"><span class="gig__date">2024</span><span class="gig__name">Fêtes Vénitiennes</span><span class="gig__place">Perros-Guirec (22)</span></li>
+                  <li class="gig gig--major" data-ll="2.38967,47.0785064" data-route="7" tabindex="0"><span class="gig__date">2022</span><span class="gig__name">Le Printemps dans la Ville, off du Printemps de Bourges</span><span class="gig__place">Bourges (18)</span></li>
+                  <li class="gig gig--major" data-ll="-3.9125675,47.8716927" data-route="5" tabindex="0"><span class="gig__date">2023</span><span class="gig__name">Celtic à l’Ouest</span><span class="gig__place">Concarneau (29)</span></li>
+                  <li class="gig gig--major" data-ll="-4.1170901,47.9116241" data-route="4" tabindex="0"><span class="gig__date">2023</span><span class="gig__name">Fête de l’Irlande</span><span class="gig__place">Gouesnac’h (29)</span></li>
+                  <li class="gig gig--major" data-ll="-2.7682292,47.5276097" data-route="6" tabindex="0"><span class="gig__date">2023</span><span class="gig__name">Marchés nocturnes</span><span class="gig__place">Sarzeau (56)</span></li>
+                  <li class="gig gig--major" data-ll="3.9071451,47.487394" data-route="8" tabindex="0"><span class="gig__date">2023</span><span class="gig__name">Festivallon</span><span class="gig__place">Avallon (89)</span></li>
+                  <li class="gig gig--major" data-ll="2.2720185,48.921616" data-route="0" tabindex="0"><span class="gig__date">2022</span><span class="gig__name">Le Ouestival, au Captain Fox</span><span class="gig__place">Bois-Colombes (92)</span></li>
+                  <li class="gig gig--major" data-ll="7.3703643,47.279387" data-route="9" tabindex="0"><span class="gig__date">2022</span><span class="gig__name">Festival de la Liberté</span><span class="gig__place">Moutier (Suisse)</span></li>
+                  <li class="gig gig--major" data-ll="-1.8501386,50.297757" data-route="2" tabindex="0"><span class="gig__date">2023–24</span><span class="gig__name">Brittany Ferries, concerts à bord</span><span class="gig__place">Saint-Malo – Portsmouth</span></li>
+                  <li class="gig gig--major" data-star="all" tabindex="0"><span class="gig__date">depuis 2021</span><span class="gig__name">Pubs &amp; bars</span><span class="gig__place">partout en France</span></li>
+                  <li class="gig gig--major" data-star="all" tabindex="0"><span class="gig__date">depuis 2021</span><span class="gig__name">Villages &amp; salles des fêtes</span><span class="gig__place">partout en France</span></li>
+                </ul>
+              </div>
+              <div class="gigs__year">
+                <h3 class="gigs__y">2024<span>28</span></h3>
+                <ul class="gigs__list" role="list">
+                  <li class="gig" data-ll="2.3128338,49.3580839" tabindex="0"><span class="gig__date">12 déc.</span><span class="gig__name">Event2Be, soirée au Chateauform’</span><span class="gig__place">Oise (60)</span></li>
+                  <li class="gig" data-ll="2.8220598,49.4205611" tabindex="0"><span class="gig__date">4 déc.</span><span class="gig__name">Mariage</span><span class="gig__place">Oise (60)</span></li>
+                  <li class="gig" data-ll="0.9408233,48.9535763" tabindex="0"><span class="gig__date">17 nov.</span><span class="gig__name">Festival Celtes-en-Ouche</span><span class="gig__place">Eure (27)</span></li>
+                  <li class="gig" data-ll="-2.1862286,50.1717262" tabindex="0"><span class="gig__date">3–5 nov.</span><span class="gig__name">Brittany Ferries, dernier voyage du Bretagne</span><span class="gig__place">en mer, Manche</span></li>
+                  <li class="gig" data-ll="-0.0064153,49.3221595" tabindex="0"><span class="gig__date">26–27 oct.</span><span class="gig__name">Fête de la Coquille</span><span class="gig__place">Villers-sur-Mer (14)</span></li>
+                  <li class="gig" data-ll="3.3186237,50.6870405" tabindex="0"><span class="gig__date">19 oct.</span><span class="gig__name">Mariage</span><span class="gig__place">Belgique</span></li>
+                  <li class="gig" data-ll="2.3228375,48.6397853" tabindex="0"><span class="gig__date">12 oct.</span><span class="gig__name">Anniversaire, concert privé</span><span class="gig__place">Essonne (91)</span></li>
+                  <li class="gig" data-ll="0.7451989,48.5387954" tabindex="0"><span class="gig__date">5 oct.</span><span class="gig__name">Mariage</span><span class="gig__place">Orne (61)</span></li>
+                  <li class="gig" data-ll="2.1645164,48.7018696" tabindex="0"><span class="gig__date">28 sept.</span><span class="gig__name">Concert pour une association</span><span class="gig__place">Essonne (91)</span></li>
+                  <li class="gig" data-ll="2.1235065,48.7969449" tabindex="0"><span class="gig__date">sept.</span><span class="gig__name">Fête de l’Irlande d’une école</span><span class="gig__place">Yvelines (78)</span></li>
+                  <li class="gig" data-ll="-3.8266353,47.9569827" tabindex="0"><span class="gig__date">23 août</span><span class="gig__name">Marché nocturne</span><span class="gig__place">Rosporden (29)</span></li>
+                  <li class="gig" data-ll="-3.2516804,47.6972547" tabindex="0"><span class="gig__date">21 août</span><span class="gig__name">Marchés nocturnes</span><span class="gig__place">Plouhinec (56)</span></li>
+                  <li class="gig" data-ll="0.6233186,48.9501869" tabindex="0"><span class="gig__date">10 août</span><span class="gig__name">Concert d’été</span><span class="gig__place">Mesnil-en-Ouche (27)</span></li>
+                  <li class="gig" data-ll="-3.4426246,48.8023546" tabindex="0"><span class="gig__date">8 août</span><span class="gig__name">Fêtes Vénitiennes</span><span class="gig__place">Perros-Guirec (22)</span></li>
+                  <li class="gig" data-ll="-0.0058893,49.3237786" tabindex="0"><span class="gig__date">12 juil.</span><span class="gig__name">Les Sables Show, ouverture du festival</span><span class="gig__place">Villers-sur-Mer (14)</span></li>
+                  <li class="gig" data-ll="0.6193417,44.2051361" tabindex="0"><span class="gig__date">25–26 mai</span><span class="gig__name">Festival Les Folies Vocales, 4 concerts</span><span class="gig__place">Agen (47)</span></li>
+                  <li class="gig" data-ll="6.9190121,46.8570266" tabindex="0"><span class="gig__date">24 mai</span><span class="gig__name">Tir en Campagne, fête irlandaise</span><span class="gig__place">Rueyres-les-Prés (Suisse)</span></li>
+                  <li class="gig" data-ll="3.9857922,49.276759" tabindex="0"><span class="gig__date">27 avril</span><span class="gig__name">Concours hippique des Écuries de la Malle</span><span class="gig__place">Saint-Brice-Courcelles (51)</span></li>
+                  <li class="gig" data-ll="0.485925,46.9822789" tabindex="0"><span class="gig__date">20 avril</span><span class="gig__name">Atout Cœur, fête irlandaise</span><span class="gig__place">Luzé (37)</span></li>
+                  <li class="gig" data-ll="3.4176393,49.1600031" tabindex="0"><span class="gig__date">19 avril</span><span class="gig__name">Soirée irlandaise d’Expressions02</span><span class="gig__place">Coincy (02)</span></li>
+                  <li class="gig" data-ll="2.2248742,48.8324319" tabindex="0"><span class="gig__date">13 avril</span><span class="gig__name">Anniversaire sur une péniche</span><span class="gig__place">Saint-Cloud (92)</span></li>
+                  <li class="gig" data-ll="2.9216847,49.2981774" tabindex="0"><span class="gig__date">30 mars</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Morienval (60)</span></li>
+                  <li class="gig" data-ll="-0.5086614,47.1824143" tabindex="0"><span class="gig__date">23 mars</span><span class="gig__name">Saint-Patrick aux Petites Bulles</span><span class="gig__place">Montilliers (49)</span></li>
+                  <li class="gig" data-ll="-0.8659584,47.6974485" tabindex="0"><span class="gig__date">22 mars</span><span class="gig__name">Saint-Patrick chez V and B</span><span class="gig__place">Segré-en-Anjou-Bleu (49)</span></li>
+                  <li class="gig" data-ll="2.2473163,48.8827076" tabindex="0"><span class="gig__date">21 mars</span><span class="gig__name">Saint-Patrick, soirée d’entreprise</span><span class="gig__place">La Défense (92)</span></li>
+                  <li class="gig" data-ll="2.3722217,48.8331356" tabindex="0"><span class="gig__date">17 mars</span><span class="gig__name">Saint-Patrick à La Felicità</span><span class="gig__place">Paris</span></li>
+                  <li class="gig" data-ll="2.8480501,50.4607667" tabindex="0"><span class="gig__date">16 mars</span><span class="gig__name">Saint-Patrick au Trait d’Union</span><span class="gig__place">Vendin-le-Vieil (62)</span></li>
+                  <li class="gig" data-ll="3.5504717,50.3483097" tabindex="0"><span class="gig__date">15 mars</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Marly (59)</span></li>
+                </ul>
+              </div>
+              <div class="gigs__year">
+                <h3 class="gigs__y">2023<span>36</span></h3>
+                <ul class="gigs__list" role="list">
+                  <li class="gig" data-ll="2.5580142,48.5373531" tabindex="0"><span class="gig__date">21 déc.</span><span class="gig__name">Event2Be, soirée prohibition au Chateauform’</span><span class="gig__place">Seine-et-Marne (77)</span></li>
+                  <li class="gig" data-ll="-1.8501386,50.297757" tabindex="0"><span class="gig__date">15–18 déc.</span><span class="gig__name">Brittany Ferries, concerts à bord du Bretagne</span><span class="gig__place">Saint-Malo – Portsmouth</span></li>
+                  <li class="gig" data-ll="2.2227123,49.1883619" tabindex="0"><span class="gig__date">5 déc.</span><span class="gig__name">Event2Be, soirée prohibition au Chateauform’</span><span class="gig__place">Val-d’Oise (95)</span></li>
+                  <li class="gig" data-ll="-0.0064156,49.3221662" tabindex="0"><span class="gig__date">28–29 oct.</span><span class="gig__name">Fête de la Coquille</span><span class="gig__place">Villers-sur-Mer (14)</span></li>
+                  <li class="gig" data-ll="3.3110994,48.1500445" tabindex="0"><span class="gig__date">10 sept.</span><span class="gig__name">Concert privé</span><span class="gig__place">Yonne (89)</span></li>
+                  <li class="gig" data-ll="2.7034759,48.1818563" tabindex="0"><span class="gig__date">9 sept.</span><span class="gig__name">Mariage</span><span class="gig__place">Seine-et-Marne (77)</span></li>
+                  <li class="gig" data-ll="-2.7682292,47.5276097" tabindex="0"><span class="gig__date">24 août</span><span class="gig__name">Marché nocturne</span><span class="gig__place">Sarzeau (56)</span></li>
+                  <li class="gig" data-ll="3.9071451,47.487394" tabindex="0"><span class="gig__date">19 août</span><span class="gig__name">Festivallon, au bar L’Horloge</span><span class="gig__place">Avallon (89)</span></li>
+                  <li class="gig" data-ll="3.8625557,47.6246227" tabindex="0"><span class="gig__date">18 août</span><span class="gig__name">Festivallon, à Autour d’un verre</span><span class="gig__place">Yonne (89)</span></li>
+                  <li class="gig" data-ll="3.9784134,47.4818842" tabindex="0"><span class="gig__date">17 août</span><span class="gig__name">Festivallon, à L’Embuscade</span><span class="gig__place">Yonne (89)</span></li>
+                  <li class="gig" data-ll="4.1220437,47.49912" tabindex="0"><span class="gig__date">16 août</span><span class="gig__name">Festivallon, au Saint-Valentin</span><span class="gig__place">Yonne (89)</span></li>
+                  <li class="gig" data-ll="3.9490181,47.605267" tabindex="0"><span class="gig__date">15 août</span><span class="gig__name">Festivallon, au Hameau du Pierreux</span><span class="gig__place">Yonne (89)</span></li>
+                  <li class="gig" data-ll="3.9128059,47.4915383" tabindex="0"><span class="gig__date">14 août</span><span class="gig__name">Festivallon, à la Crêp’80</span><span class="gig__place">Avallon (89)</span></li>
+                  <li class="gig" data-ll="-4.1170901,47.9116241" tabindex="0"><span class="gig__date">5 août</span><span class="gig__name">Fête de l’Irlande</span><span class="gig__place">Gouesnac’h (29)</span></li>
+                  <li class="gig" data-ll="1.5995557,50.7265563" tabindex="0"><span class="gig__date">14 juil.</span><span class="gig__name">Fêtes de la Mer d’Opale</span><span class="gig__place">Boulogne-sur-Mer (62)</span></li>
+                  <li class="gig" data-ll="-3.9125675,47.8716927" tabindex="0"><span class="gig__date">9 juil.</span><span class="gig__name">Festival Eddy Claybard</span><span class="gig__place">Concarneau (29)</span></li>
+                  <li class="gig" data-ll="2.9564541,48.1835618" tabindex="0"><span class="gig__date">8 juil.</span><span class="gig__name">Mariage</span><span class="gig__place">Seine-et-Marne (77)</span></li>
+                  <li class="gig" data-ll="3.2616111,47.4537506" tabindex="0"><span class="gig__date">17 juin</span><span class="gig__name">Mariage au Domaine du Réveillon</span><span class="gig__place">Nièvre (58)</span></li>
+                  <li class="gig" data-ll="3.9112839,47.4917645" tabindex="0"><span class="gig__date">juin</span><span class="gig__name">Mariage à L’Avallonnaise</span><span class="gig__place">Avallon (89)</span></li>
+                  <li class="gig" data-ll="1.8437671,48.976774" tabindex="0"><span class="gig__date">28 mai</span><span class="gig__name">Fête des associations</span><span class="gig__place">Aubergenville (78)</span></li>
+                  <li class="gig" data-ll="1.7079755,49.119028" tabindex="0"><span class="gig__date">13 mai</span><span class="gig__name">Apéro-concert au Domaine de Villarceaux</span><span class="gig__place">Chaussy (95)</span></li>
+                  <li class="gig" data-ll="-0.3782806,49.1991722" tabindex="0"><span class="gig__date">11 mai</span><span class="gig__name">Live pour Normandie Tourisme</span><span class="gig__place">Caen (14)</span></li>
+                  <li class="gig" data-ll="4.6604063,46.0148634" tabindex="0"><span class="gig__date">6 mai</span><span class="gig__name">Mariage sur le thème de l’Irlande</span><span class="gig__place">Rhône (69)</span></li>
+                  <li class="gig" data-ll="2.6822897,48.5090375" tabindex="0"><span class="gig__date">22 avril</span><span class="gig__name">Soirée irlandaise</span><span class="gig__place">Livry-sur-Seine (77)</span></li>
+                  <li class="gig" data-ll="2.9214836,49.2980397" tabindex="0"><span class="gig__date">1er avril</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Morienval (60)</span></li>
+                  <li class="gig" data-ll="3.4148801,50.327976" tabindex="0"><span class="gig__date">31 mars</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Wavrechain-sous-Denain (59)</span></li>
+                  <li class="gig" data-ll="2.5145366,48.9480577" tabindex="0"><span class="gig__date">30 mars</span><span class="gig__name">Saint-Patrick des sapeurs-pompiers</span><span class="gig__place">Aulnay-sous-Bois (93)</span></li>
+                  <li class="gig" data-ll="2.7401204,48.7425498" tabindex="0"><span class="gig__date">25 mars</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Gretz-Armainvilliers (77)</span></li>
+                  <li class="gig" data-ll="2.7335394,47.9764379" tabindex="0"><span class="gig__date">24 mars</span><span class="gig__name">Saint-Patrick au Bureau</span><span class="gig__place">Montargis (45)</span></li>
+                  <li class="gig" data-ll="3.0488906,50.6252125" tabindex="0"><span class="gig__date">19 mars</span><span class="gig__name">Saint-Patrick aux Sarrazins</span><span class="gig__place">Lille (59)</span></li>
+                  <li class="gig" data-ll="3.3915487,50.2999878" tabindex="0"><span class="gig__date">18 mars</span><span class="gig__name">Saint-Patrick à L’Imaginaire</span><span class="gig__place">Douchy-les-Mines (59)</span></li>
+                  <li class="gig" data-ll="2.2157227,48.755037" tabindex="0"><span class="gig__date">17 mars</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Bièvres (91)</span></li>
+                  <li class="gig" data-ll="5.9315308,49.429468" tabindex="0"><span class="gig__date">11 mars</span><span class="gig__name">Saint-Patrick</span><span class="gig__place">Crusnes (54)</span></li>
+                  <li class="gig" data-ll="6.2410614,49.4061478" tabindex="0"><span class="gig__date">10 mars</span><span class="gig__name">Saint-Patrick, bar éphémère</span><span class="gig__place">Cattenom (57)</span></li>
+                  <li class="gig" data-ll="2.7846298,48.8691316" tabindex="0"><span class="gig__date">1er mars</span><span class="gig__name">Saint-Patrick au Billy Bob’s</span><span class="gig__place">Disneyland Paris (77)</span></li>
+                  <li class="gig" data-ll="1.922371,48.910838" tabindex="0"><span class="gig__date">11 févr.</span><span class="gig__name">Fête médiévale</span><span class="gig__place">Les Alluets-le-Roi (78)</span></li>
+                </ul>
+              </div>
+              <div class="gigs__year">
+                <h3 class="gigs__y">2022<span>24</span></h3>
+                <ul class="gigs__list" role="list">
+                  <li class="gig" data-ll="2.4923692,47.6215556" tabindex="0"><span class="gig__date">26 nov.</span><span class="gig__name">Concert d’automne, église Saint-Étienne</span><span class="gig__place">Loiret (45)</span></li>
+                  <li class="gig" data-ll="2.3896513,47.0785073" tabindex="0"><span class="gig__date">19 nov.</span><span class="gig__name">O’Brian’s Irish Pub</span><span class="gig__place">Bourges (18)</span></li>
+                  <li class="gig" data-ll="2.3512614,49.146465" tabindex="0"><span class="gig__date">automne</span><span class="gig__name">Inauguration d’usine, avec Event2Be</span><span class="gig__place">Oise (60)</span></li>
+                  <li class="gig" data-ll="2.2999732,48.5805502" tabindex="0"><span class="gig__date">29 sept.</span><span class="gig__name">Au Bureau</span><span class="gig__place">Brétigny-sur-Orge (91)</span></li>
+                  <li class="gig" data-ll="-0.4216401,44.729" tabindex="0"><span class="gig__date">24 sept.</span><span class="gig__name">Mariage au Château Sentout</span><span class="gig__place">Gironde (33)</span></li>
+                  <li class="gig" data-ll="2.2999732,48.5805502" tabindex="0"><span class="gig__date">14 sept.</span><span class="gig__name">Au Bureau</span><span class="gig__place">Brétigny-sur-Orge (91)</span></li>
+                  <li class="gig" data-ll="1.9840326,47.5871091" tabindex="0"><span class="gig__date">26 août</span><span class="gig__name">Mariage</span><span class="gig__place">Loir-et-Cher (41)</span></li>
+                  <li class="gig" data-ll="3.5416583,44.959499" tabindex="0"><span class="gig__date">14 août</span><span class="gig__name">Festival en Gévaudan, 15e édition</span><span class="gig__place">Saugues (43)</span></li>
+                  <li class="gig" data-ll="3.9207106,44.8907566" tabindex="0"><span class="gig__date">12 août</span><span class="gig__name">Rock’n’Camp</span><span class="gig__place">Lozère (48)</span></li>
+                  <li class="gig" data-ll="2.6038936,46.3381102" tabindex="0"><span class="gig__date">11 août</span><span class="gig__name">Orge et Houblon</span><span class="gig__place">Montluçon (03)</span></li>
+                  <li class="gig" data-ll="2.8036083,48.1399547" tabindex="0"><span class="gig__date">6 août</span><span class="gig__name">Mariage</span><span class="gig__place">Seine-et-Marne (77)</span></li>
+                  <li class="gig" data-ll="2.2999732,48.5805502" tabindex="0"><span class="gig__date">24 juil.</span><span class="gig__name">Au Bureau</span><span class="gig__place">Brétigny-sur-Orge (91)</span></li>
+                  <li class="gig" data-ll="2.2720185,48.921616" tabindex="0"><span class="gig__date">16 juil.</span><span class="gig__name">Le Ouestival, au Captain Fox</span><span class="gig__place">Bois-Colombes (92)</span></li>
+                  <li class="gig" data-ll="-1.582825,49.0669812" tabindex="0"><span class="gig__date">21 juin</span><span class="gig__name">Fête de la musique</span><span class="gig__place">Blainville-sur-Mer (50)</span></li>
+                  <li class="gig" data-ll="2.38967,47.0785064" tabindex="0"><span class="gig__date">23 avril</span><span class="gig__name">O’Brian’s Irish Pub, OFF du Printemps de Bourges</span><span class="gig__place">Bourges (18)</span></li>
+                  <li class="gig" data-ll="7.3703643,47.279387" tabindex="0"><span class="gig__date">mars</span><span class="gig__name">Festival de la Liberté, première scène à l’étranger</span><span class="gig__place">Moutier (Suisse)</span></li>
+                  <li class="gig" data-ll="2.7335394,47.9764379" tabindex="0"><span class="gig__date">25 mars</span><span class="gig__name">Saint-Patrick au Bureau</span><span class="gig__place">Montargis (45)</span></li>
+                  <li class="gig" data-ll="0.6863515,44.3858881" tabindex="0"><span class="gig__date">19 mars</span><span class="gig__name">Saint-Patrick, festival Couleurs du monde</span><span class="gig__place">Pujols (47)</span></li>
+                  <li class="gig" data-ll="2.3896928,47.0785094" tabindex="0"><span class="gig__date">17 mars</span><span class="gig__name">Saint-Patrick au O’Brian’s Irish Pub</span><span class="gig__place">Bourges (18)</span></li>
+                  <li class="gig" data-ll="-0.8658873,47.6976006" tabindex="0"><span class="gig__date">mars</span><span class="gig__name">Saint-Patrick chez V and B</span><span class="gig__place">Segré (49)</span></li>
+                  <li class="gig" data-ll="0.4623283,44.8408662" tabindex="0"><span class="gig__date">mars</span><span class="gig__name">Saint-Patrick chez V and B</span><span class="gig__place">Bergerac (24)</span></li>
+                  <li class="gig" data-ll="2.1068615,48.2303197" tabindex="0"><span class="gig__date">mars</span><span class="gig__name">Saint-Patrick avec Génération Charmont</span><span class="gig__place">Charmont-en-Beauce (45)</span></li>
+                  <li class="gig" data-ll="2.08474,49.043145" tabindex="0"><span class="gig__date">mars</span><span class="gig__name">Saint-Patrick du restaurant universitaire</span><span class="gig__place">Cergy (95)</span></li>
+                  <li class="gig" data-ll="2.2561719,48.7271938" tabindex="0"><span class="gig__date">1er janv.</span><span class="gig__name">Nouvel an en EHPAD</span><span class="gig__place">Massy (91)</span></li>
+                </ul>
+              </div>
+              <div class="gigs__year">
+                <h3 class="gigs__y">Les débuts<span>10</span></h3>
+                <ul class="gigs__list" role="list">
+                  <li class="gig" data-ll="2.1585946,48.8894041" tabindex="0"><span class="gig__date">2021</span><span class="gig__name">Saint-Patrick 2021 et autres soirées à L’Époque</span><span class="gig__place">Chatou (78)</span></li>
+                  <li class="gig" data-ll="2.4752211,48.8198497" tabindex="0"><span class="gig__name">The Soul Cat, notre pub QG : 5 concerts et un tournage</span><span class="gig__place">Val-de-Marne (94)</span></li>
+                  <li class="gig" data-ll="2.1548387,48.8865588" tabindex="0"><span class="gig__name">Le Berteaux, 3 concerts</span><span class="gig__place">Chatou (78)</span></li>
+                  <li class="gig" data-ll="2.3710594,48.8762032" tabindex="0"><span class="gig__name">Le Vicq d’Azir</span><span class="gig__place">Paris</span></li>
+                  <li class="gig" data-ll="2.8131693,48.8638086" tabindex="0"><span class="gig__name">Le Code Bar, 2 concerts</span><span class="gig__place">Seine-et-Marne (77)</span></li>
+                  <li class="gig" data-ll="1.695102,48.9818664" tabindex="0"><span class="gig__name">Fête de quartier, en duo</span><span class="gig__place">Mantes-la-Ville (78)</span></li>
+                  <li class="gig" data-ll="2.4853585,48.6102111" tabindex="0"><span class="gig__name">Concert pour les professeurs</span><span class="gig__place">Collège Saint-Spire, Corbeil-Essonnes (91)</span></li>
+                  <li class="gig" data-ll="2.5352133,48.6120576" tabindex="0"><span class="gig__name">Concert pour les professeurs</span><span class="gig__place">Lycée Saint-Léon, Corbeil-Essonnes (91)</span></li>
+                  <li class="gig" data-ll="-4.1493838,47.9075468" tabindex="0"><span class="gig__name">Premier mariage du groupe</span><span class="gig__place">Finistère (29)</span></li>
+                  <li class="gig" data-ll="2.1365765,48.8487534" tabindex="0"><span class="gig__name">Fête de la Sainte-Barbe des pompiers</span><span class="gig__place">La Celle-Saint-Cloud (78)</span></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <p class="map-label" aria-hidden="true"><span class="map-label__name"></span><span class="map-label__place"></span></p>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="medias.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">06 / 10</span></span>
+          <span class="page-next__title">Photos & vidéos</span>
+          <span class="page-next__sub">Lockins en images</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" aria-current="page" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

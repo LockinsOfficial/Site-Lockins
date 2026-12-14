@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="rouge">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Actualité : Back to Church — Lockins</title>
+  <meta name="description" content="Back to Church, l’album live de Lockins enregistré dans une église (mars 2025), à écouter ici même. Un nouvel album studio est en préparation.">
+  <meta name="theme-color" content="#0a0607">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Back to Church — Lockins">
+  <meta property="og:description" content="L’album live de Lockins, enregistré dans une église : l’énergie du concert, l’acoustique de la nef.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/discographie.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=bleu dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/players.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : une rosace dans le lecteur de l’album, puis un triquetra -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" aria-current="page" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html" aria-current="page"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO : BACK TO CHURCH (l'église s'ouvre au défilement) ================= -->
+    <section class="album album--hero" id="top" aria-labelledby="album-titre">
+      <div class="album__pin">
+        <div class="album__stage">
+          <figure class="album__media">
+            <img src="assets/img/back-to-church-2200.jpg" srcset="assets/img/back-to-church-1100.jpg 1100w, assets/img/back-to-church-2200.jpg 2200w" sizes="100vw" alt="Les musiciens de Lockins assis en rang dans la nef d’une église, sous les voûtes éclairées de rouge." width="2200" height="1467" fetchpriority="high" decoding="async">
+          </figure>
+          <div class="album__shade" aria-hidden="true"></div>
+          <p class="label album__kicker" data-hero-in>Actualité · Album live · Mars 2025</p>
+          <h1 class="album__title" id="album-titre"><span class="album__w album__w--l">Back to</span> <span class="album__w album__w--r">Church</span></h1>
+          <div class="album__cue"><a class="hero__scroll" href="#ecouter" data-hero-in><span>Défiler</span><i aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉCOUTER : le lecteur et les sept titres ================= -->
+    <section class="release release--flip album-listen" id="ecouter" aria-labelledby="t-ecouter">
+      <div class="container release__grid">
+        <header class="release__head">
+          <p class="label" data-reveal>Écouter</p>
+          <h2 class="h-lg" id="t-ecouter" data-split>L’énergie du concert, l’acoustique de la&nbsp;nef.</h2>
+        </header>
+        <div class="release__media" data-sticky>
+          <!-- data-bc : identifiant du lecteur Bandcamp (le même que sur la page Discographie) -->
+          <div class="player viz" data-shape="rose" data-bc="album=3248699489" data-name="Back to Church">
+            <a class="player__start" href="https://lockins.bandcamp.com/album/back-to-church-live" target="_blank" rel="noopener" data-cursor="Écouter" data-reveal>
+              <span class="player__cta">
+                <span class="player__btn" aria-hidden="true">
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg>
+                </span>
+                <span class="player__lbl"><span class="player__txt">Écouter l’album</span><span class="player__sub">7 titres · 27 min</span></span>
+              </span>
+            </a>
+          </div>
+          <p class="player__note caption" aria-live="polite">Lecteur Bandcamp&nbsp;: rien n’est chargé, cookies compris, avant que vous lanciez l’écoute.</p>
+        </div>
+        <div class="release__body">
+          <p class="body" data-reveal>Le groupe défend aujourd’hui <em>Back to Church,</em> un album enregistré en live dans une église, en France, devant un public.</p>
+          <p class="body muted" data-reveal>Chaque morceau a été réarrangé pour épouser le lieu et son atmosphère&nbsp;: des chants de marins et des ballades que l’on croyait connaître, et quelques surprises.</p>
+          <ol class="tracks" role="list">
+            <li><button class="track" type="button" data-t="1"><span class="track__n" aria-hidden="true"><span class="track__num">01</span></span><span class="track__t"><span class="sr-only">Écouter </span>Northwest Passage</span><span class="track__d">4:29</span></button></li>
+            <li><button class="track" type="button" data-t="2"><span class="track__n" aria-hidden="true"><span class="track__num">02</span></span><span class="track__t"><span class="sr-only">Écouter </span>The Parting Glass</span><span class="track__d">3:46</span></button></li>
+            <li><button class="track" type="button" data-t="3"><span class="track__n" aria-hidden="true"><span class="track__num">03</span></span><span class="track__t"><span class="sr-only">Écouter </span>Poem – Time Passes</span><span class="track__d">1:35</span></button></li>
+            <li><button class="track" type="button" data-t="4"><span class="track__n" aria-hidden="true"><span class="track__num">04</span></span><span class="track__t"><span class="sr-only">Écouter </span>The Auld Triangle</span><span class="track__d">3:00</span></button></li>
+            <li><button class="track" type="button" data-t="5"><span class="track__n" aria-hidden="true"><span class="track__num">05</span></span><span class="track__t"><span class="sr-only">Écouter </span>Raglan Road</span><span class="track__d">6:58</span></button></li>
+            <li><button class="track" type="button" data-t="6"><span class="track__n" aria-hidden="true"><span class="track__num">06</span></span><span class="track__t"><span class="sr-only">Écouter </span>Old Maui</span><span class="track__d">3:08</span></button></li>
+            <li><button class="track" type="button" data-t="7"><span class="track__n" aria-hidden="true"><span class="track__num">07</span></span><span class="track__t"><span class="sr-only">Écouter </span>Mandoline Suite n°&nbsp;1</span><span class="track__d">4:09</span></button></li>
+          </ol>
+          <p class="release__meta" data-reveal><span>7 titres</span><span>27 min</span><span>Enregistré en public</span></p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--ghost" href="https://open.spotify.com/intl-fr/album/7sEmZkWdcOMCFm5dy9z4vD" target="_blank" rel="noopener" data-cursor="Spotify">
+              <span data-roll>Écouter sur Spotify</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://lockins.bandcamp.com/album/back-to-church-live" target="_blank" rel="noopener" data-cursor="Bandcamp">
+              <span data-roll>Acheter sur Bandcamp</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+          <details class="credits" data-reveal>
+            <summary>Crédits<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <dl class="credits__list">
+              <div><dt>Musiciens</dt><dd>Romain Courty, Pierre-Alexis Courty, Elliott Stoltz, Stephanie Colin, Hugo Van Rechem, David Suzanne</dd></div>
+              <div><dt>Arrangements</dt><dd>Romain Courty, Pierre-Alexis Courty, Elliott Stoltz</dd></div>
+              <div><dt>Mixage et mastering</dt><dd>Studio le Canyon</dd></div>
+              <div><dt>Pochette et livret</dt><dd>Shamime Garenne</dd></div>
+              <div><dt>Photographie</dt><dd>Enora Jourdin</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LE PROCHAIN ================= -->
+    <section class="section news-next" id="prochain">
+      <div class="container split">
+        <div class="split__text">
+          <p class="label" data-reveal>2026</p>
+          <h2 class="display" data-split>Le prochain est en route.</h2>
+          <p class="body" data-reveal>Un nouvel album studio est en préparation.</p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--primary" href="calendrier.html" data-magnetic data-cursor="Dates"><span data-roll>Les prochaines dates</span></a>
+            <a class="btn btn--ghost" href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-cursor="Bandcamp">
+              <span data-roll>Suivre Lockins sur Bandcamp</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="split__viz viz" data-shape="triquetra" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="calendrier.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">03 / 10</span></span>
+          <span class="page-next__title">Calendrier</span>
+          <span class="page-next__sub">Les prochaines dates</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" aria-current="page" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

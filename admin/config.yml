@@ -1,0 +1,1136 @@
+# =========================================================
+# LOCKINS — configuration de l'espace d'administration (/admin)
+# Outil : Sveltia CMS (compatible Decap CMS). Il modifie les fichiers
+# du dossier contenu/ et envoie les photos dans assets/img/envois/.
+#
+# À FAIRE une fois le site sur GitHub : remplacer COMPTE-GITHUB/site-lockins
+# ci-dessous par « votre-compte/nom-du-depot » (voir MODE-D-EMPLOI-ADMIN.md).
+# =========================================================
+backend:
+  name: github
+  repo: COMPTE-GITHUB/site-lockins
+  branch: main
+  commit_messages:
+    create: 'Ajout : {{collection}} « {{slug}} »'
+    update: 'Mise à jour : {{collection}} « {{slug}} »'
+    delete: 'Suppression : {{collection}} « {{slug}} »'
+    uploadMedia: Envoi de « {{path}} »
+    deleteMedia: Suppression de « {{path}} »
+media_folder: assets/img/envois
+public_folder: assets/img/envois
+media_libraries:
+  default:
+    config:
+      max_file_size: 30000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+collections:
+- name: actualites
+  label: Actualités
+  editor:
+    preview: false
+  files:
+  - name: actualites
+    label: Les actualités
+    file: contenu/actualites.json
+    fields:
+    - name: actualites
+      label: Actualités
+      label_singular: actualité
+      widget: list
+      hint: La première de la liste s’affiche en premier sur le site. Faites glisser pour changer l’ordre.
+      summary: "{{fields.date}} · {{fields.titre}}"
+      fields:
+      - name: date
+        label: Date
+        widget: string
+        hint: Écrite comme elle doit apparaître, ex. « Mars 2025 ».
+      - name: categorie
+        label: Catégorie
+        widget: string
+        hint: ex. « Nouvel album », « Concert », « Clip ».
+        required: false
+      - name: titre
+        label: Titre
+        widget: string
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: image
+        label: Image
+        widget: image
+        hint: Une photo en JPEG ou WebP. Les grandes photos sont réduites automatiquement à l’envoi.
+        required: false
+      - name: alt
+        label: Description de l’image
+        widget: string
+        hint: 'Ce que montre l’image, en une phrase : lue aux personnes malvoyantes et par Google.'
+        required: false
+      - name: texte
+        label: Texte
+        widget: text
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte2
+        label: Texte complémentaire (en gris)
+        widget: text
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+        required: false
+      - name: boutons
+        label: Boutons
+        label_singular: bouton
+        widget: list
+        summary: "{{fields.texte}}"
+        fields:
+        - name: texte
+          label: Texte du bouton
+          widget: string
+        - name: lien
+          label: Lien
+          widget: string
+          hint: 'Une adresse complète (https://…), ou un passage du site : #discographie, #calendrier, #back-to-church…'
+        required: false
+      - name: lien_image
+        label: Lien de l’image
+        widget: string
+        hint: 'Facultatif : où mène un clic sur l’image. Vide = le lien du premier bouton.'
+        required: false
+      - name: miniature
+        label: miniature
+        widget: hidden
+      - name: miniature_largeur
+        label: miniature_largeur
+        widget: hidden
+      - name: largeur
+        label: largeur
+        widget: hidden
+      - name: hauteur
+        label: hauteur
+        widget: hidden
+- name: scenes
+  label: Scènes
+  editor:
+    preview: false
+  files:
+  - name: scenes
+    label: Toutes nos scènes
+    file: contenu/scenes.json
+    fields:
+    - name: resume
+      label: Résumé
+      widget: string
+      hint: Le texte à droite du titre du menu, ex. « Plus de 100 concerts depuis 2021 ».
+    - name: grandes
+      label: Les grandes scènes
+      label_singular: grande scène
+      widget: list
+      summary: "{{fields.nom}} · {{fields.date}}"
+      hint: Présentées tour à tour sur la carte, avec une étoile plus grosse.
+      fields:
+      - name: date
+        label: Année(s)
+        widget: string
+        hint: ex. « 2023 » ou « 2023–24 ».
+        required: false
+      - name: nom
+        label: Nom de l’événement ou du lieu
+        widget: string
+      - name: lieu
+        label: Ville (département)
+        widget: string
+        hint: ex. « Brest (29) ».
+      - name: partout
+        label: Sans lieu précis
+        widget: boolean
+        default: false
+        hint: 'Coché : pas d’étoile à un endroit précis, la carte s’illumine en entier (ex. « Pubs & bars »).'
+        required: false
+      - name: gps
+        label: Coordonnées GPS
+        widget: string
+        hint: 'Position du lieu, pour son étoile sur la carte. Dans Google Maps : clic droit sur le lieu, puis clic sur les chiffres en haut du menu (ils sont copiés). Collez-les ici, ex. « 48.3904, -4.4861 ».'
+        required: false
+      - name: ordre
+        label: Place dans la tournée
+        widget: number
+        value_type: int
+        min: 1
+        hint: 'Facultatif : l’ordre de l’étape dans la tournée tracée en pointillés sur la carte (1, 2, 3…).'
+        required: false
+    - name: annees
+      label: Par année
+      label_singular: année
+      widget: list
+      summary: "{{fields.annee}}"
+      hint: Ajoutez une année en haut de la liste quand elle commence.
+      fields:
+      - name: annee
+        label: Année
+        widget: string
+        hint: ex. « 2026 », ou un titre comme « Les débuts ».
+      - name: nombre
+        label: Nombre de concerts
+        widget: number
+        value_type: int
+        min: 0
+        hint: 'Facultatif : vide = le nombre de lignes ci-dessous. Utile quand une ligne compte plusieurs concerts.'
+        required: false
+      - name: concerts
+        label: Concerts
+        label_singular: concert
+        widget: list
+        summary: "{{fields.date}} · {{fields.nom}}"
+        fields:
+        - name: date
+          label: Date
+          widget: string
+          hint: ex. « 12 déc. » ou « 3–5 nov. ».
+          required: false
+        - name: nom
+          label: Nom de l’événement ou du lieu
+          widget: string
+        - name: lieu
+          label: Ville (département)
+          widget: string
+          hint: ex. « Brest (29) ».
+        - name: gps
+          label: Coordonnées GPS
+          widget: string
+          hint: 'Position du lieu, pour son étoile sur la carte. Dans Google Maps : clic droit sur le lieu, puis clic sur les chiffres en haut du menu (ils sont copiés). Collez-les ici, ex. « 48.3904, -4.4861 ».'
+          required: false
+- name: videos
+  label: Vidéos
+  editor:
+    preview: false
+  files:
+  - name: videos
+    label: Les vidéos
+    file: contenu/videos.json
+    fields:
+    - name: live
+      label: 01 · En live
+      label_singular: vidéo ou liste
+      widget: list
+      types: &2
+      - name: video
+        label: Une vidéo
+        widget: object
+        summary: "{{fields.titre}}"
+        fields: &1
+        - name: titre
+          label: Titre
+          widget: string
+        - name: video
+          label: Adresse YouTube
+          widget: string
+          hint: Copiez l’adresse de la vidéo sur YouTube (bouton Partager, ou la barre d’adresse) et collez-la ici.
+        - name: info
+          label: Précision
+          widget: string
+          hint: La ligne sous le titre, ex. « Live au Soul Cat · 2021 ».
+          required: false
+      - name: liste
+        label: Une liste déroulante de vidéos
+        widget: object
+        summary: "{{fields.titre}} (liste)"
+        fields:
+        - name: titre
+          label: Titre de la liste
+          widget: string
+        - name: info
+          label: Précision
+          widget: string
+          hint: ex. « Le concert dans l’église ». Le nombre de vidéos s’ajoute tout seul.
+          required: false
+        - name: image
+          label: Image de la liste
+          widget: image
+          required: false
+          hint: 'Facultatif : une photo pour illustrer la liste. Vide = l’image d’une des vidéos (voir Vignette).'
+        - name: vignette
+          label: Vignette
+          widget: string
+          hint: 'Facultatif, si aucune image n’est choisie : l’adresse de la vidéo dont l’image sert de vignette. Vide = la première.'
+          required: false
+        - name: videos
+          label: Vidéos
+          label_singular: vidéo
+          widget: list
+          summary: "{{fields.titre}}"
+          fields: *1
+      hint: La première vidéo de la liste est celle affichée dans le grand lecteur.
+    - name: clips
+      label: 02 · Clips & coulisses
+      label_singular: vidéo ou liste
+      widget: list
+      types: *2
+      hint: La première vidéo de la liste est celle affichée dans le grand lecteur.
+- name: photos
+  label: Photos
+  editor:
+    preview: false
+  files:
+  - name: photos
+    label: Les photos
+    file: contenu/photos.json
+    fields:
+    - name: scene
+      label: Sur scène (défilement horizontal)
+      label_singular: photo
+      widget: list
+      summary: "{{fields.legende}}"
+      fields:
+      - name: image
+        label: Photo
+        widget: image
+        hint: Une photo en JPEG ou WebP. Les grandes photos sont réduites automatiquement à l’envoi.
+      - name: alt
+        label: Description de la photo
+        widget: string
+        hint: 'Ce que montre la photo, en une phrase : lue aux personnes malvoyantes et par Google.'
+      - name: legende
+        label: Légende
+        widget: string
+        hint: 'Le petit texte sous la photo. Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+        required: false
+      - name: format
+        label: Format
+        widget: select
+        default: paysage
+        options:
+        - label: Paysage (horizontale)
+          value: paysage
+        - label: Portrait (verticale)
+          value: portrait
+      - name: miniature
+        label: miniature
+        widget: hidden
+      - name: miniature_largeur
+        label: miniature_largeur
+        widget: hidden
+      - name: largeur
+        label: largeur
+        widget: hidden
+      - name: hauteur
+        label: hauteur
+        widget: hidden
+- name: presse
+  label: Revue de presse
+  editor:
+    preview: false
+  files:
+  - name: presse
+    label: La revue de presse
+    file: contenu/presse.json
+    fields:
+    - name: resume
+      label: Résumé
+      widget: string
+      hint: Le texte à droite de « Toute la revue de presse ». Vide = calculé tout seul (nombre d’articles, première année).
+      required: false
+    - name: une
+      label: À la une
+      label_singular: article à la une
+      widget: list
+      summary: "{{fields.nom}} · {{fields.contexte}}"
+      fields:
+      - name: nom
+        label: Journal ou média
+        widget: string
+      - name: contexte
+        label: Contexte
+        widget: string
+        hint: ex. « Pop au Parc, Sablé-sur-Sarthe · avril 2024 ».
+      - name: lien
+        label: Lien de l’article
+        widget: string
+    - name: rubriques
+      label: Toute la revue de presse
+      label_singular: rubrique
+      widget: list
+      summary: "{{fields.titre}}"
+      fields:
+      - name: titre
+        label: Rubrique
+        widget: string
+      - name: articles
+        label: Articles
+        label_singular: article
+        widget: list
+        summary: "{{fields.date}} · {{fields.source}} · {{fields.texte}}"
+        fields:
+        - name: date
+          label: Date
+          widget: string
+          hint: ex. « juin 2024 ».
+          required: false
+        - name: source
+          label: Source
+          widget: string
+        - name: texte
+          label: Titre ou résumé
+          widget: string
+        - name: lieu
+          label: Lieu
+          widget: string
+          required: false
+        - name: lien
+          label: Lien
+          widget: string
+- name: textes
+  label: Textes du site
+  editor:
+    preview: false
+  files:
+  - name: le-lock-in
+    label: Le Lock In (accueil)
+    file: contenu/textes/le-lock-in.json
+    fields:
+    - name: top
+      label: Accueil
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre — « Lockins, néo-folk celtique »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette
+        label: Petit titre — « Néo-folk celtique »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Chansons de pubs, ballades irlandaises, jigs, re… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: manifeste
+      label: Biographie
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Biographie »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Lockins est le groupe français emblématique du n… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: esprit
+      label: L’esprit du Lock In
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « D’où vient le nom »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « L’esprit du Lock In. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Le nom du groupe s’inspire directement du « Lock… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2
+        label: 'Texte — « C’est la promesse de Lockins : transmettre cette… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: barre
+      label: À la barre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « À la barre »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Romain, Pierre-Alexis et Elliott. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Deux frères, Romain et Pierre-Alexis Courty, nou… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2
+        label: Texte — « Ils y retrouvent Elliott Stoltz, l’ami de longue… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: route
+      label: Sur la route
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Sur la route »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Des pubs aux grandes scènes. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Né dans l’atmosphère épaisse et chaleureuse des… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2
+        label: Texte — « Cependant, c’est sur les grandes scènes de festi… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+  - name: calendrier
+    label: Calendrier & Actu
+    file: contenu/textes/calendrier.json
+    fields:
+    - name: entete
+      label: En-tête du chapitre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Calendrier & Actu »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Les prochaines dates. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Tous nos concerts dans un agenda en ligne. Abonn… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2
+        label: Texte — « Tous nos concerts, bientôt dans un agenda en lig… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: dates
+      label: Agenda (en attendant le calendrier)
+      widget: object
+      collapsed: true
+      fields:
+      - name: sous_titre
+        label: Sous-titre — « L’agenda arrive très bientôt. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « En attendant, suivez Lockins sur Instagram et Fa… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: abonner
+      label: S’abonner à l’agenda
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « S’abonner »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Toutes les dates, dans votre agenda. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « L’abonnement est gratuit. Les nouvelles dates et… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_2
+        label: Petit titre — « Google Agenda »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_2
+        label: 'Texte — « Sur Android et sur ordinateur : l’agenda de Lock… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_3
+        label: Petit titre — « Apple Calendrier »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_3
+        label: 'Texte — « Sur iPhone, iPad et Mac : confirmez l’abonnement… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_4
+        label: Petit titre — « Outlook »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_4
+        label: 'Texte — « Outlook.com et Outlook sur le Web : l’agenda s’a… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_5
+        label: Petit titre — « Autre agenda »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_5
+        label: Texte — « Copiez le lien iCal, puis ajoutez un agenda « pa… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: actu
+      label: Actualités
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Actualités »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Les dernières nouvelles. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+  - name: discographie
+    label: Discographie
+    file: contenu/textes/discographie.json
+    fields:
+    - name: entete
+      label: En-tête du chapitre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Discographie · 2019–2025 »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Trois disques, à écouter ici. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Du premier EP, enregistré par le groupe lui-même… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: back-to-church
+      label: 'Disque : Back to Church'
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Album live · Mars 2025 »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre
+        label: Sous-titre — « L’énergie du concert, l’acoustique de la nef. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Le groupe défend aujourd’hui Back to Church, un… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2
+        label: Texte — « Chaque morceau a été réarrangé pour épouser le l… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: caribbean-bay
+      label: 'Disque : Caribbean Bay'
+      widget: object
+      collapsed: true
+      fields:
+      - name: texte
+        label: Texte — « La première composition originale du groupe. Car… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: dirty-old-town
+      label: 'Disque : Dirty Old Town'
+      widget: object
+      collapsed: true
+      fields:
+      - name: texte
+        label: Texte — « Le premier disque de Lockins, joué, enregistré e… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+  - name: photos-videos
+    label: Vidéos & photos
+    file: contenu/textes/photos-videos.json
+    fields:
+    - name: entete
+      label: En-tête du chapitre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Vidéos »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Lockins en images. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: 'Texte — « Sur scène ou devant la caméra : nos concerts fil… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: en-live
+      label: 'Vidéos : En live'
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre — « Comme si vous y étiez. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: 'Texte — « Pas de seconde prise, pas de filet : Lockins tel… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: clips
+      label: 'Vidéos : Clips & coulisses'
+      widget: object
+      collapsed: true
+      fields:
+      - name: titre
+        label: Titre — « Moteur… action ! »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Quand Lockins passe de l’autre côté de la caméra… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: live
+      label: 'Photos : Sur scène'
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Sur scène »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Une énergie incroyable. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: citation
+        label: Citation — « « Un concert de Lockins, c’est une énergie incro… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_2
+        label: Petit titre — « Sur Instagram »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre
+        label: Sous-titre — « Lockins en concert, dans les stories à la une. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+  - name: le-groupe
+    label: Le groupe
+    file: contenu/textes/le-groupe.json
+    fields:
+    - name: entete
+      label: En-tête du chapitre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Le groupe »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Cinq musiciens. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: 'Texte — « À la barre : Romain, Pierre-Alexis et Elliott, r… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: musiciens
+      label: Les musiciens
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Les musiciens »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Qui joue quoi. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+    - name: scenes
+      label: Scènes
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Scènes »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Ils ont accueilli Lockins. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « 35 à 45 concerts par an, en France et en Europe.… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: presse
+      label: Revue de presse
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Revue de presse »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Ils parlent de nous… »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Et de ces scènes, on garde aussi quelques traces… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_2
+        label: Petit titre — « À la une »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+  - name: pros
+    label: Pros
+    file: contenu/textes/pros.json
+    fields:
+    - name: entete
+      label: En-tête du chapitre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Pros · Organisateurs & programmateurs »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Accueillir Lockins. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Du trio acoustique au quintette des grandes scèn… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: formules
+      label: Les formules
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Les formules »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « De 3 à 6 musiciens. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Né dans les pubs, à son meilleur sur les grandes… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: sous_titre
+        label: Sous-titre — « Le trio acoustique »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_2
+        label: Texte — « Romain, Pierre-Alexis et Elliott, le trio fondat… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_3
+        label: 'Texte — « Le format né dans les pubs : des chansons dansan… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: sous_titre_2
+        label: Sous-titre — « Le quintette »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_4
+        label: Texte — « Romain, Pierre-Alexis et Elliott, rejoints par S… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_5
+        label: Texte — « La formation complète, celle des grandes scènes… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: sous_titre_3
+        label: Sous-titre — « Le spectacle clés en main »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_6
+        label: Texte — « Les musiciens de Lockins, accompagnés de danseus… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_7
+        label: Texte — « Un spectacle complet, prêt à jouer. Écrivez-nous… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: duree
+      label: Temps de jeu
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Temps de jeu »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « 90, 120 ou 150 minutes. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: 'Texte — « Concert et rappel compris : la durée est convenu… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: instruments
+      label: Les instruments
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Les instruments »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Cinq musiciens, cinq voix. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: note
+        label: Note — « Le groupe fournit ses instruments et leurs câble… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: technique
+      label: Infos techniques
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Infos techniques · Formation 5-tet »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Ce qu’il faut prévoir. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre
+        label: Sous-titre — « Le groupe tourne sans technicien. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Sonorisation complète, ingénieur du son, éclaira… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: note
+        label: Note — « Le détail du patch, le plan de scène, les loges… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+  - name: contact
+    label: Contact
+    file: contenu/textes/contact.json
+    fields:
+    - name: entete
+      label: Contact
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Contact »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Programmer Lockins. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_2
+        label: Petit titre — « Booking / Management »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Romain Courty & Pierre-Alexis Courty »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: etiquette_3
+        label: Petit titre — « Régie technique »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte_2
+        label: Texte — « Elliott Stoltz »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_3
+        label: Texte — « Lockins est une invitation au voyage pour les cœ… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+  - name: boutique
+    label: Boutique
+    file: contenu/textes/boutique.json
+    fields:
+    - name: entete
+      label: En-tête du chapitre
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Boutique »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Bientôt en ligne. »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Texte — « La boutique de Lockins arrive. En attendant, CD,… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: don
+      label: Faire un don
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Soutenir Lockins »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Faire un don »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: 'Texte — « Lockins est un groupe indépendant : pas de label… »'
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2
+        label: Texte — « Si nos chansons vous ont fait taper du pied ou s… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: note
+        label: Note — « Paiement sécurisé par PayPal. Merci ! »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+- name: reglages
+  label: Réglages
+  editor:
+    preview: false
+  files:
+  - name: reglages
+    label: Agenda et dons
+    file: contenu/reglages.json
+    fields:
+    - name: agenda_id
+      label: Identifiant de l’agenda Google
+      widget: string
+      hint: 'Dans Google Agenda : Paramètres de l’agenda Lockins → « Intégrer l’agenda » → « ID de l’agenda » (se termine par @group.calendar.google.com). L’agenda doit être public.'
+      required: false
+    - name: agenda_cle
+      label: Clé d’accès Google (API)
+      widget: string
+      hint: La clé qui permet au site de lire l’agenda. Voir le mode d’emploi.
+      required: false
+    - name: paypal
+      label: Lien PayPal (bouton « Je soutiens »)
+      widget: string
+      hint: ex. https://www.paypal.com/donate/?hosted_button_id=… ou https://paypal.me/…
+      required: false

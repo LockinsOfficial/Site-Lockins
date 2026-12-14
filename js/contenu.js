@@ -1,0 +1,250 @@
+/* =========================================================
+   LOCKINS — le contenu modifiable depuis l'espace d'administration
+   Les textes, actualités, scènes, presse, photos et vidéos sont rangés
+   dans le dossier contenu/ (fichiers JSON écrits par /admin).
+   Ce script les lit, remplit la page, puis charge les autres scripts
+   (data-suite) : animations, constellation, lecteurs… trouvent ainsi
+   la page déjà à jour.
+
+   Si les fichiers ne peuvent pas être lus (site ouvert en double-clic
+   depuis le disque), la page garde le contenu écrit dans le HTML.
+
+   Mise en forme possible dans les textes : *italique*, et un retour
+   à la ligne pour aller à la ligne.
+   ========================================================= */
+(function () {
+  'use strict';
+  const me = document.currentScript;
+  const suite = ((me && me.dataset.suite) || '').split(/\s+/).filter(Boolean);
+  const page = document.body.dataset.page || 'accueil';
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+
+  // ---------- Petits outils ----------
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // texte → HTML : échappé, *italique*, retours à la ligne, espaces insécables à la française
+  function txt(s) {
+    return esc(String(s == null ? '' : s).trim())
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+      .replace(/ ([;:!?»])/g, ' $1')
+      .replace(/« /g, '« ')
+      .replace(/\n/g, '<br>');
+  }
+  const ext = u => /^https?:\/\//.test(u || '');
+  const blank = u => ext(u) ? ' target="_blank" rel="noopener"' : '';
+  const CURSORS = { 'bandcamp.com': 'Bandcamp', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'spotify.com': 'Spotify', 'deezer.com': 'Deezer', 'paypal.com': 'PayPal', 'paypal.me': 'PayPal' };
+  function cursor(u) {
+    if (!ext(u)) return '';
+    const h = u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+    const k = Object.keys(CURSORS).find(d => h === d || h.endsWith('.' + d));
+    return k ? ' data-cursor="' + CURSORS[k] + '"' : '';
+  }
+  // une adresse YouTube (watch, youtu.be, shorts, embed) ou un identifiant seul → l'identifiant
+  function ytId(v) {
+    v = String(v || '').trim();
+    const m = v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);
+    return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
+  }
+  // « 48.85, 2.35 » (copié depuis Google Maps) → « 2.35,48.85 » (longitude,latitude pour la carte)
+  function ll(gps) {
+    const m = String(gps || '').match(/(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)/);
+    return m ? m[2] + ',' + m[1] : '';
+  }
+  const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'liste';
+  const plural = (n, one, many) => n + ' ' + (n > 1 ? many : one);
+  // miniature et dimensions : seulement pour les images d’origine ; une photo envoyée depuis /admin (assets/img/envois) a les siennes
+  const orig = o => !/^\/?assets\/img\/envois\//.test(o.image || "");
+  const dims = o => (o.largeur && o.hauteur && orig(o)) ? ' width="' + o.largeur + '" height="' + o.hauteur + '"' : '';
+  const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>';
+
+  // ---------- Les textes (data-txt="chapitre/section/champ") ----------
+  function textes(T) {
+    $$('[data-txt]').forEach(el => {
+      const p = el.dataset.txt.split('/');
+      const v = T[p[0]] && T[p[0]][p[1]] && T[p[0]][p[1]][p[2]];
+      if (typeof v === 'string' && v.trim()) el.innerHTML = txt(v);
+    });
+  }
+
+  // ---------- Actualités ----------
+  function actualites(d) {
+    const box = $('.news-list');
+    if (!box || !d || !Array.isArray(d.actualites)) return;
+    box.innerHTML = d.actualites.map(a => {
+      const img = a.image ? (a.miniature && a.largeur && orig(a)
+        ? '<img src="' + esc(a.image) + '" srcset="' + esc(a.miniature) + ' ' + (a.miniature_largeur || Math.round(a.largeur / 2)) + 'w, ' + esc(a.image) + ' ' + a.largeur + 'w" sizes="(max-width: 980px) 92vw, 44vw"'
+        : '<img src="' + esc(a.image) + '"') + ' alt="' + esc(a.alt) + '"' + dims(a) + ' loading="lazy" decoding="async">' : '';
+      const lien = a.lien_image || (a.boutons && a.boutons[0] && a.boutons[0].lien) || '';
+      const cover = img ? (lien ? '<a class="news__cover" href="' + esc(lien) + '"' + blank(lien) + ' data-cursor="Voir">' + img + '</a>' : '<div class="news__cover">' + img + '</div>') : '';
+      const meta = [a.date, a.categorie].filter(Boolean).map(s => '<span>' + esc(s) + '</span>').join('');
+      const btns = (a.boutons || []).filter(b => b && b.texte && b.lien).map(b =>
+        '<a class="btn btn--primary" href="' + esc(b.lien) + '"' + blank(b.lien) + ' data-magnetic' + cursor(b.lien) + '><span data-roll>' + txt(b.texte) + '</span></a>').join('');
+      return '<article class="news" data-reveal>' + cover + '<div class="news__body">' +
+        (meta ? '<p class="news__meta">' + meta + '</p>' : '') +
+        '<h3 class="news__t">' + txt(a.titre) + '</h3>' +
+        (a.texte ? '<p class="body">' + txt(a.texte) + '</p>' : '') +
+        (a.texte2 ? '<p class="body muted">' + txt(a.texte2) + '</p>' : '') +
+        (btns ? '<div class="actions">' + btns + '</div>' : '') + '</div></article>';
+    }).join('');
+  }
+
+  // ---------- Scènes (et leurs étoiles sur la carte) ----------
+  function scenes(d) {
+    const det = $('#scenes details.gigs'), panel = det && $('.gigs__panel', det);
+    if (!panel || !d) return;
+    const gig = (g, major) => {
+      const pos = g.partout ? ' data-star="all"' : (ll(g.gps) ? ' data-ll="' + ll(g.gps) + '"' : '');
+      const route = major && g.ordre ? ' data-route="' + (Number(g.ordre) - 1) + '"' : '';
+      return '<li class="gig' + (major ? ' gig--major' : '') + '"' + pos + route + ' tabindex="0">' +
+        (g.date ? '<span class="gig__date">' + esc(g.date) + '</span>' : '') +
+        '<span class="gig__name">' + esc(g.nom) + '</span><span class="gig__place">' + esc(g.lieu) + '</span></li>';
+    };
+    const year = (title, n, list, major) => '<div class="gigs__year' + (major ? ' gigs__year--major' : '') + '">' +
+      '<h3 class="gigs__y">' + esc(title) + '<span>' + n + '</span></h3><ul class="gigs__list" role="list">' + list + '</ul></div>';
+    const G = d.grandes || [];
+    let h = G.length ? year('Les grandes scènes', G.length, G.map(g => gig(g, true)).join(''), true) : '';
+    (d.annees || []).forEach(y => { const c = y.concerts || []; h += year(y.annee, y.nombre || c.length, c.map(g => gig(g)).join('')); });
+    panel.innerHTML = h;
+    const meta = $('.gigs__meta', det);
+    if (meta && d.resume) meta.textContent = d.resume;
+  }
+
+  // ---------- Presse ----------
+  function presse(d) {
+    if (!d) return;
+    const une = $('#presse ul.press');
+    if (une && Array.isArray(d.une)) une.innerHTML = d.une.map(a =>
+      '<li><a class="press__item" href="' + esc(a.lien) + '" target="_blank" rel="noopener" data-cursor="Lire"><span class="press__name" data-roll>' + esc(a.nom) +
+      '</span><span class="press__ctx">' + esc(a.contexte) + '</span><svg class="ico press__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>').join('');
+    const rev = $('#revue'), panel = rev && $('.gigs__panel', rev);
+    if (!panel || !Array.isArray(d.rubriques)) return;
+    let total = 0, first = 9999;
+    panel.innerHTML = d.rubriques.map(r => {
+      const A = r.articles || [];
+      total += A.length;
+      A.forEach(a => { const y = String(a.date || '').match(/\b(19|20)\d{2}\b/); if (y) first = Math.min(first, +y[0]); });
+      return '<div class="gigs__year"><h3 class="gigs__y">' + esc(r.titre) + '<span>' + A.length + '</span></h3><ul class="gigs__list" role="list">' +
+        A.map(a => '<li><a class="clip" href="' + esc(a.lien) + '" target="_blank" rel="noopener" data-cursor="Lire"><span class="clip__date">' + esc(a.date) +
+          '</span><span class="clip__src">' + esc(a.source) + '</span><span class="clip__txt">' + esc(a.texte) + '</span><span class="clip__place">' + esc(a.lieu) +
+          '</span><svg class="ico clip__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>').join('') + '</ul></div>';
+    }).join('');
+    const meta = $('.gigs__meta', rev);
+    if (meta) meta.textContent = d.resume || plural(total, 'article ou annonce', 'articles et annonces') + (first < 9999 ? ' depuis ' + first : '');
+  }
+
+  // ---------- Photos ----------
+  function photos(d) {
+    if (!d) return;
+    const track = $('#live .live__track'), outro = track && $('.live__outro', track);
+    if (track && Array.isArray(d.scene)) {
+      $$('.shot', track).forEach(el => el.remove());
+      d.scene.filter(p => p.image).forEach(p => {
+        const port = p.format === 'portrait';
+        const f = document.createElement('figure');
+        f.className = 'shot shot--' + (port ? 'port' : 'land');
+        f.setAttribute('data-cursor', 'Agrandir');
+        const src = (orig(p) && p.miniature) || p.image;
+        f.innerHTML = '<a class="shot__frame" href="' + esc(p.image) + '" data-lightbox="photos"><img src="' + esc(src) + '"' +
+          (p.miniature && p.largeur && orig(p) ? ' srcset="' + esc(p.miniature) + ' ' + (p.miniature_largeur || (port ? 800 : 1000)) + 'w, ' + esc(p.image) + ' ' + p.largeur + 'w"' : '') +
+          ' sizes="' + (port ? '(max-width: 640px) 52vw, (max-width: 980px) 36vw, 26vw' : '(max-width: 640px) 82vw, (max-width: 980px) 62vw, 48vw') + '" alt="' + esc(p.alt) + '"' + dims(p) + ' loading="lazy" decoding="async"></a>' +
+          (p.legende ? '<figcaption class="caption">' + txt(p.legende) + '</figcaption>' : '');
+        track.insertBefore(f, outro || null);
+      });
+    }
+  }
+
+  // ---------- Vidéos ----------
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const thumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+  function reel(sec, items) {
+    const list = sec && $('.reel__list', sec), screen = sec && $('.reel__start', sec);
+    if (!list || !screen || !Array.isArray(items)) return;
+    let first = null, html = '';
+    const used = {};
+    items.forEach(it => {
+      if (it.type === 'liste') {
+        const vids = (it.videos || []).map(v => Object.assign({}, v, { id: ytId(v.video) })).filter(v => v.id);
+        if (!vids.length) return;
+        let gid = 'pl-' + slug(it.titre); while (used[gid]) gid += '-2'; used[gid] = 1;
+        const subs = vids.map(v => {
+          const on = !first; if (on) first = { id: v.id, t: v.titre, m: v.info || it.titre };
+          return '<li><button class="reel__sub' + (on ? ' is-on' : '') + '" type="button" data-yt="' + v.id + '" data-m="' + esc(v.info || it.titre) + '" aria-pressed="' + on + '">' +
+            '<span class="reel__sub-n"></span><span class="reel__sub-t">' + esc(v.titre) + '</span><svg class="reel__sub-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></li>';
+        }).join('');
+        html += '<li class="reel__group"><button class="reel__item reel__item--group" type="button" aria-expanded="false" aria-controls="' + gid + '">' +
+          '<span class="reel__thumb"><img src="' + (it.image ? esc(it.image) : thumb(ytId(it.vignette) || vids[0].id)) + '" alt=""' + (it.image ? '' : ' width="480" height="360"') + ' loading="lazy" decoding="async"></span>' +
+          '<span class="reel__txt"><span class="reel__t">' + esc(it.titre) + '</span><span class="reel__m">' + esc([it.info, plural(vids.length, 'vidéo', 'vidéos')].filter(Boolean).join(' · ')) + '</span></span>' +
+          '<svg class="reel__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' +
+          '<div class="reel__drawer" id="' + gid + '"><ol class="reel__subs" role="list">' + subs + '</ol></div></li>';
+      } else {
+        const id = ytId(it.video);
+        if (!id) return;
+        const on = !first; if (on) first = { id, t: it.titre, m: it.info || '' };
+        html += '<li><button class="reel__item' + (on ? ' is-on' : '') + '" type="button" data-yt="' + id + '" aria-pressed="' + on + '">' +
+          '<span class="reel__thumb"><img src="' + thumb(id) + '" alt="" width="480" height="360" loading="lazy" decoding="async"></span>' +
+          '<span class="reel__txt"><span class="reel__t">' + esc(it.titre) + '</span><span class="reel__m">' + esc(it.info) + '</span></span></button></li>';
+      }
+    });
+    if (!first) return;
+    list.innerHTML = html;
+    screen.setAttribute('aria-label', 'Lancer la vidéo : ' + first.t);
+    screen.innerHTML = '<img class="reel__poster" src="' + thumb(first.id) + '" alt="" width="480" height="360" decoding="async">' +
+      '<span class="reel__play" aria-hidden="true">' + PLAY + '</span>' +
+      '<span class="reel__now"><span class="reel__now-t">' + esc(first.t) + '</span><span class="reel__now-m">' + esc(first.m) + '</span></span>';
+  }
+  function videos(d) {
+    if (!d) return;
+    reel($('#en-live'), d.live);
+    reel($('#clips'), d.clips);
+  }
+
+  // ---------- Réglages : agenda Google, PayPal ----------
+  function reglages(d) {
+    if (!d) return;
+    const setMeta = (n, v) => { const m = $('meta[name="lockins:' + n + '"]'); if (m && v) m.setAttribute('content', String(v).trim()); };
+    setMeta('gcal-id', d.agenda_id);
+    setMeta('gcal-key', d.agenda_cle);
+    const don = $('.don__btn');
+    if (don && ext(d.paypal)) { don.href = d.paypal; don.target = '_blank'; don.rel = 'noopener'; }
+  }
+
+  // ---------- Lecture des fichiers, puis le reste du site ----------
+  const FILES = page === 'boutique'
+    ? { reglages: 'reglages', t_boutique: 'textes/boutique' }
+    : { reglages: 'reglages', actualites: 'actualites', scenes: 'scenes', presse: 'presse', photos: 'photos', videos: 'videos',
+        t_le_lock_in: 'textes/le-lock-in', t_calendrier: 'textes/calendrier', t_discographie: 'textes/discographie', t_photos_videos: 'textes/photos-videos',
+        t_le_groupe: 'textes/le-groupe', t_pros: 'textes/pros', t_contact: 'textes/contact' };
+  const get = path => fetch('contenu/' + path + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+
+  function run(D) {
+    const T = {};
+    Object.keys(D).forEach(k => { if (k.indexOf('t_') === 0 && D[k]) T[k.slice(2).replace(/_/g, '-')] = D[k]; });
+    const steps = [() => textes(T), () => reglages(D.reglages), () => actualites(D.actualites), () => scenes(D.scenes),
+      () => presse(D.presse), () => photos(D.photos), () => videos(D.videos)];
+    steps.forEach(fn => { try { fn(); } catch (e) { console.warn('Lockins, contenu :', e); } });  // une erreur dans un bloc n'empêche pas les autres
+  }
+
+  function next() {
+    const late = document.readyState === 'complete';
+    let left = suite.length;
+    if (!left) return;
+    suite.forEach(src => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;   // dans l'ordre
+      s.onload = s.onerror = () => {
+        // la page avait fini de charger avant les scripts : on leur rejoue l'événement « load »
+        if (--left === 0 && late) window.dispatchEvent(new Event('load'));
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  if (location.protocol === 'file:') { next(); return; }   // ouvert depuis le disque : on garde le HTML tel quel
+  const keys = Object.keys(FILES);
+  Promise.all(keys.map(k => get(FILES[k]))).then(vals => {
+    const D = {};
+    keys.forEach((k, i) => { D[k] = vals[i]; });
+    run(D);
+  }).catch(() => {}).then(next);
+})();

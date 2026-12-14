@@ -1,0 +1,29 @@
+{
+  "entete": {
+    "etiquette": "Calendrier & Actu",
+    "titre": "Les prochaines dates.",
+    "texte": "Tous nos concerts dans un agenda en ligne. Abonnez-vous une fois : chaque nouvelle date s’ajoute ensuite d’elle-même à votre agenda, sur votre téléphone comme sur votre ordinateur.",
+    "texte_2": "Tous nos concerts, bientôt dans un agenda en ligne auquel vous pourrez vous abonner : chaque nouvelle date s’ajoutera d’elle-même à votre agenda."
+  },
+  "dates": {
+    "sous_titre": "L’agenda arrive très bientôt.",
+    "texte": "En attendant, suivez Lockins sur Instagram et Facebook, ou écrivez-nous pour connaître nos prochaines dates."
+  },
+  "abonner": {
+    "etiquette": "S’abonner",
+    "titre": "Toutes les dates, dans votre agenda.",
+    "texte": "L’abonnement est gratuit. Les nouvelles dates et les changements apparaissent ensuite d’eux-mêmes dans votre agenda, et vous pouvez vous désabonner à tout moment.",
+    "etiquette_2": "Google Agenda",
+    "texte_2": "Sur Android et sur ordinateur : l’agenda de Lockins s’ajoute à votre compte Google.",
+    "etiquette_3": "Apple Calendrier",
+    "texte_3": "Sur iPhone, iPad et Mac : confirmez l’abonnement quand Calendrier vous le propose.",
+    "etiquette_4": "Outlook",
+    "texte_4": "Outlook.com et Outlook sur le Web : l’agenda s’ajoute à vos calendriers.",
+    "etiquette_5": "Autre agenda",
+    "texte_5": "Copiez le lien iCal, puis ajoutez un agenda « par URL » ou « depuis Internet » dans votre application."
+  },
+  "actu": {
+    "etiquette": "Actualités",
+    "titre": "Les dernières nouvelles."
+  }
+}

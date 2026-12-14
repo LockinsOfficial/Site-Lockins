@@ -1,0 +1,251 @@
+{
+  "resume": "35 articles et annonces depuis 2022",
+  "une": [
+    {
+      "nom": "Ouest-France",
+      "contexte": "Pop au Parc, Sablé-sur-Sarthe · avril 2024",
+      "lien": "https://www.ouest-france.fr/festivals/pop-au-parc-a-sable-sur-sarthe-avec-lockins-un-air-dirlande-soufflera-sur-ledition-2024-64bdacda-f10b-11ee-b9d6-e26e1f1545b0"
+    },
+    {
+      "nom": "L’Observateur",
+      "contexte": "Saint-Patrick de Marly · mars 2025",
+      "lien": "https://www.lobservateur.fr/nord-valenciennois-marly-fete-saint-patrick"
+    },
+    {
+      "nom": "Le Télégramme",
+      "contexte": "Fête de l’Irlande, Gouesnac’h · août 2023",
+      "lien": "https://www.letelegramme.fr/finistere/gouesnach-29950/la-fete-irlandaise-aura-lieu-samedi-5-aout-a-partir-de-19-h-a-gouesnach-6405293.php"
+    },
+    {
+      "nom": "La Voix du Nord",
+      "contexte": "Wavrechain-sous-Denain · mars 2023",
+      "lien": "https://www.lavoixdunord.fr/1301059/article/2023-03-10/wavrechain-sous-denain-un-concert-de-musique-irlandaise-gratuit-la-salle-des"
+    },
+    {
+      "nom": "L’Yonne Républicaine",
+      "contexte": "Festivallon, Avallon",
+      "lien": "https://www.lyonne.fr/avallon-89200/actualites/lockins-amene-lirlande-dans-les-bars_14356519/"
+    },
+    {
+      "nom": "Le Progrès",
+      "contexte": "Festival en Gévaudan · mai 2022",
+      "lien": "https://www.leprogres.fr/culture-loisirs/2022/05/29/festival-en-gevaudan-le-spectacle-se-joue-aussi-dans-les-rues-du-village"
+    },
+    {
+      "nom": "RFJ (Suisse)",
+      "contexte": "Festival de la Liberté, Moutier · mars 2022",
+      "lien": "https://www.rfj.ch/rfj/Actualite/Region/20220330-La-liberte-en-festival-a-Moutier.html"
+    },
+    {
+      "nom": "The AU Review (Australie)",
+      "contexte": "Caribbean Bay, découverte de la semaine · avril 2022",
+      "lien": "https://www.theaureview.com/music/new-music-discoveries-29th-april-teenage-joans-memory-motel-kian-and-more/"
+    }
+  ],
+  "rubriques": [
+    {
+      "titre": "Presse écrite & radio",
+      "articles": [
+        {
+          "date": "juin 2024",
+          "source": "Ouest-France",
+          "texte": "Pop au Parc en images : Lockins sous le chapiteau-bar",
+          "lieu": "Sablé-sur-Sarthe (72)",
+          "lien": "https://www.ouest-france.fr/festivals/en-images-pop-au-parc-a-sable-maelle-et-le-groupe-mpl-ont-dejoue-la-meteo-orageuse-c1ba77b0-36c5-11ef-9c89-e0b91afbddff"
+        },
+        {
+          "date": "mai 2024",
+          "source": "Ouest-France",
+          "texte": "Ce qu’il faut savoir sur la 3e édition de Pop au Parc",
+          "lieu": "Sablé-sur-Sarthe (72)",
+          "lien": "https://www.ouest-france.fr/festivals/ce-quil-faut-savoir-sur-le-3e-festival-pop-au-parc-a-sable-sur-sarthe-les-28-29-et-30-juin-2024-5d6a3df6-112f-11ef-9468-f1ca8c573b21"
+        },
+        {
+          "date": "avril 2024",
+          "source": "Le Maine Libre",
+          "texte": "Lockins rejoint la programmation de Pop au Parc",
+          "lieu": "Sablé-sur-Sarthe (72)",
+          "lien": "https://www.ouest-france.fr/festivals/festival-pop-au-parc-a-sable-sur-sarthe-le-trio-irlandais-lockins-rejoint-la-programmation-2024-bb4cbd90-f0ff-11ee-bc38-55f66082c1a5"
+        },
+        {
+          "date": "mars 2024",
+          "source": "L’Observateur",
+          "texte": "Annonce de la Saint-Patrick au stade Denayer",
+          "lieu": "Marly (59)",
+          "lien": "https://www.lobservateur.fr/nord-feter-saint-patrick-stade-denayer-marly/"
+        },
+        {
+          "date": "août 2023",
+          "source": "Le Télégramme",
+          "texte": "Le marché nocturne et ses concerts font le plein",
+          "lieu": "Sarzeau (56)",
+          "lien": "https://www.letelegramme.fr/morbihan/sarzeau-56370/a-sarzeau-le-marche-nocturne-et-ses-concerts-rencontrent-toujours-le-meme-succes-6415639.php"
+        },
+        {
+          "date": "juil. 2023",
+          "source": "Ouest-France",
+          "texte": "Celtic à l’Ouest, concerts gratuits en Ville-Close",
+          "lieu": "Concarneau (29)",
+          "lien": "https://www.ouest-france.fr/bretagne/concarneau-29900/concarneau-des-concerts-gratuits-dimanche-soir-en-ville-close-avec-celtic-a-louest-ed0fc9e0-19b3-11ee-aaf5-482802f84508"
+        },
+        {
+          "date": "avril 2023",
+          "source": "Bulletin municipal",
+          "texte": "Saint-Patrick : 200 personnes au concert malgré la météo",
+          "lieu": "Morienval (60)",
+          "lien": "http://cdn2_3.reseaudescommunes.fr/cities/542/documents/yiyxritmceecb6.pdf"
+        },
+        {
+          "date": "juin 2022",
+          "source": "RJB (Suisse)",
+          "texte": "Festival de la Liberté : un festival apolitique",
+          "lieu": "Moutier (Suisse)",
+          "lien": "https://www.rjb.ch/rjb/Actualite/Region/20220603-Un-festival-apolitique-a-Moutier.html"
+        },
+        {
+          "date": "2022",
+          "source": "La Commère 43",
+          "texte": "Le Festival en Gévaudan s’invite dans les rues",
+          "lieu": "Saugues (43)",
+          "lien": "https://www.lacommere43.fr/loisirs/item/47639-festival-en-gevaudan-le-spectacle-sera-aussi-dans-les-rues-de-saugues.html"
+        },
+        {
+          "date": "mars 2022",
+          "source": "Le Petit Journal",
+          "texte": "Saint-Patrick avec Celtic Addiction et Lockins",
+          "lieu": "Pujols (47)",
+          "lien": "https://www.lepetitjournal.net/47-lot-et-garonne/2022/03/14/fete-de-la-saint-patrick-9/"
+        }
+      ]
+    },
+    {
+      "titre": "Musiques trad",
+      "articles": [
+        {
+          "date": "",
+          "source": "TradLor",
+          "texte": "Fiche de l’EP Dirty Old Town",
+          "lieu": "CDthèque trad de Lorraine",
+          "lien": "https://tradlor.org/cdtheque/album/A01712.html"
+        },
+        {
+          "date": "",
+          "source": "AgendaTrad",
+          "texte": "Fiche du groupe",
+          "lieu": "Agenda des musiques trad",
+          "lien": "https://agendatrad.org/group/lockins.7bgvC2eF"
+        }
+      ]
+    },
+    {
+      "titre": "Annonces & agendas",
+      "articles": [
+        {
+          "date": "avril 2026",
+          "source": "maCommune.info",
+          "texte": "Soirée celtique festive, avec le Bagad Les Sonneurs du Lion et Black Sheep",
+          "lieu": "Thise (25)",
+          "lien": "https://www.macommune.info/agenda/soiree-celtique-festive-a-thise/"
+        },
+        {
+          "date": "déc. 2025",
+          "source": "Ville de Montreuil",
+          "texte": "Concert à la bibliothèque Robert-Desnos",
+          "lieu": "Montreuil (93)",
+          "lien": "https://www.montreuil.fr/agenda/concert-de-musique-irlandaise-lockins"
+        },
+        {
+          "date": "août 2025",
+          "source": "Le Petit Festival",
+          "texte": "Soirée irlandaise, avec le groupe au complet",
+          "lieu": "Vançais (79)",
+          "lien": "https://www.culture2chenes.fr/"
+        },
+        {
+          "date": "juil. 2025",
+          "source": "Rolex Fastnet Race",
+          "texte": "Concert au programme des temps forts",
+          "lieu": "Cherbourg (50)",
+          "lien": "https://www.rolexfastnetrace.com/fr/temps-forts"
+        },
+        {
+          "date": "juin 2025",
+          "source": "Ville de Salbris",
+          "texte": "Fête de la musique au festival Salera",
+          "lieu": "Salbris (41)",
+          "lien": "https://salbris.fr/actualites/fete-de-la-musique-2-concerts-gratuits-lors-du-festival-salera/"
+        },
+        {
+          "date": "mars 2025",
+          "source": "Versailles Grand Parc",
+          "texte": "Concert au bar de La Grange",
+          "lieu": "Bois-d’Arcy (78)",
+          "lien": "https://www.versaillesgrandparc.fr/27-1441/agenda/fiche/lockins.htm"
+        },
+        {
+          "date": "août 2024",
+          "source": "JDS",
+          "texte": "L’été sur la place",
+          "lieu": "Rosporden (29)",
+          "lien": "https://www.jds.fr/quimper/soirees/l-ete-sur-la-place-546302_A"
+        },
+        {
+          "date": "juil. 2024",
+          "source": "JDS",
+          "texte": "Festival Sable Show",
+          "lieu": "Villers-sur-Mer (14)",
+          "lien": "https://www.jds.fr/trouville-sur-mer/manifestations/festival/36e-festival-sable-show-concert-de-lockins-501504_A"
+        },
+        {
+          "date": "mai 2023",
+          "source": "Région Île-de-France",
+          "texte": "Apéro-concert au Domaine de Villarceaux",
+          "lieu": "Chaussy (95)",
+          "lien": "https://www.iledefrance.fr/tous-les-evenements/apero-concert-avec-le-groupe-lockins"
+        },
+        {
+          "date": "mars 2023",
+          "source": "Cœur du Pays-Haut",
+          "texte": "Saint-Patrick d’En Fer",
+          "lieu": "Crusnes (54)",
+          "lien": "https://coeurdupayshaut.fr/actualites/article/Relais-d-info---Saint-Patrick-D-En-Fer-par-l-Assoc--D-En-Fer-a-Crusnes"
+        },
+        {
+          "date": "août 2022",
+          "source": "VoltBass",
+          "texte": "Festival en Gévaudan",
+          "lieu": "Saugues (43)",
+          "lien": "https://voltbass.fr/evenement/festival-en-gevaudan/"
+        },
+        {
+          "date": "août 2022",
+          "source": "VoltBass",
+          "texte": "Orge et Houblon",
+          "lieu": "Montluçon (03)",
+          "lien": "https://voltbass.fr/evenement/lockins/"
+        },
+        {
+          "date": "juin 2022",
+          "source": "eTerritoire",
+          "texte": "Ouestival, concert au Captain Fox",
+          "lieu": "Bois-Colombes (92)",
+          "lien": "https://www.eterritoire.fr/evenements/ile-de-france/hauts-de-seine/bois-colombes(92270)/ouestival:+concert+de+lockins+au+captain+fox+!/51354"
+        },
+        {
+          "date": "mars 2022",
+          "source": "eTerritoire",
+          "texte": "Saint-Patrick de Pujols",
+          "lieu": "Pujols (47)",
+          "lien": "https://www.eterritoire.fr/detail/manifestations-aquitaine/fete-de-la-saint-patrick/2918120358/nouvelle-aquitaine,lot-et-garonne,pujols(47300)"
+        },
+        {
+          "date": "",
+          "source": "Ville de Boulogne-Billancourt",
+          "texte": "Les Dimanches musicaux du jardin Farman",
+          "lieu": "Boulogne-Billancourt (92)",
+          "lien": "https://www.boulognebillancourt.com/information-transversale/agenda/les-dimanches-musicaux-concert-du-groupe-lockins-3360"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "entete": {
+    "etiquette": "Vidéos",
+    "titre": "Lockins en images.",
+    "texte": "Sur scène ou devant la caméra : nos concerts filmés, nos clips et nos coulisses, à regarder ici même. Et, plus bas, quelques photos."
+  },
+  "en-live": {
+    "titre": "Comme si vous y étiez.",
+    "texte": "Pas de seconde prise, pas de filet : Lockins tel qu’on le vit au premier rang, des voûtes d’une église au comptoir d’un pub. Montez le son."
+  },
+  "clips": {
+    "titre": "Moteur… action !",
+    "texte": "Quand Lockins passe de l’autre côté de la caméra : des clips tournés au fil de nos voyages… et les prises ratées qu’on n’a pas eu le cœur de jeter."
+  },
+  "live": {
+    "etiquette": "Sur scène",
+    "titre": "Une énergie incroyable.",
+    "citation": "« Un concert de Lockins, c’est une énergie incroyable, des histoires pleines d’humour, et de sublimes ballades qui serrent les cœurs. »",
+    "etiquette_2": "Sur Instagram",
+    "sous_titre": "Lockins en concert, dans les stories à la une."
+  }
+}

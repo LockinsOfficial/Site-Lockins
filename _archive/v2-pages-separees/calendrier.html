@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="bleu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calendrier : les prochaines dates — Lockins</title>
+  <meta name="description" content="Les prochains concerts de Lockins, groupe français de néo-folk celtique, dans un agenda public auquel s’abonner pour recevoir les nouvelles dates.">
+  <meta name="theme-color" content="#0b0d26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Les prochaines dates — Lockins">
+  <meta property="og:description" content="Tous les concerts de Lockins dans un agenda auquel s’abonner : les nouvelles dates arrivent d’elles-mêmes.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Agenda Google des concerts : l'identifiant de l'agenda (et, si vous en avez une, la clé d'API).
+       Mode d'emploi en tête de js/calendrier.js. Laissés vides, la page annonce que l'agenda arrive. -->
+  <meta name="lockins:gcal-id" content="">
+  <meta name="lockins:gcal-key" content="">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=rouge dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); var g = document.querySelector('meta[name="lockins:gcal-id"]'); d.classList.add(g && g.content.trim() ? 'gcal-on' : 'gcal-off'); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/calendrier.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : un calendrier dont les dates de concert s’allument -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" aria-current="page" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html" aria-current="page"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="page-hero" id="top" aria-labelledby="page-titre">
+      <div class="container page-hero__grid">
+        <div class="page-hero__text">
+          <p class="label" data-hero-in>Calendrier · Dates à venir</p>
+          <h1 class="display" id="page-titre" data-split>Les prochaines dates.</h1>
+          <!-- Deux versions du texte : avec l'agenda (gcal-only) et en attendant qu'il soit en place (gcal-none) -->
+          <p class="body page-hero__lead gcal-only" data-hero-in>Tous nos concerts dans un agenda en ligne. Abonnez-vous une fois&nbsp;: chaque nouvelle date s’ajoute ensuite d’elle-même à votre agenda, sur votre téléphone comme sur votre ordinateur.</p>
+          <p class="body page-hero__lead gcal-none" data-hero-in>Tous nos concerts, bientôt dans un agenda en ligne auquel vous pourrez vous abonner&nbsp;: chaque nouvelle date s’ajoutera d’elle-même à votre agenda.</p>
+          <div class="actions gcal-only" data-hero-in>
+            <a class="btn btn--primary" href="#abonner" data-magnetic><span data-roll>S’abonner à l’agenda</span></a>
+            <a class="btn btn--ghost" href="#dates"><span data-roll>Voir les dates</span></a>
+          </div>
+          <div class="actions gcal-none" data-hero-in>
+            <a class="btn btn--ghost" href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-cursor="Instagram">
+              <span data-roll>Suivre Lockins sur Instagram</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="page-hero__viz viz" data-shape="calendar" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= LES DATES ================= -->
+    <section class="section agenda" id="dates" aria-labelledby="t-dates">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Dates à venir</p>
+          <h2 class="display" id="t-dates" data-split>Où nous voir.</h2>
+        </div>
+        <!-- En attendant l'agenda (lockins:gcal-id vide, dans l'en-tête de cette page) -->
+        <div class="agenda__soon gcal-none" data-reveal>
+          <p class="h-xs">L’agenda arrive très bientôt.</p>
+          <p class="body muted">En attendant, suivez Lockins sur Instagram et Facebook, ou écrivez-nous pour connaître nos prochaines dates.</p>
+          <div class="actions">
+            <a class="btn btn--ghost" href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-cursor="Instagram">
+              <span data-roll>Instagram</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-cursor="Facebook">
+              <span data-roll>Facebook</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="contact.html"><span data-roll>Nous écrire</span></a>
+          </div>
+        </div>
+        <!-- Avec l'agenda (js/calendrier.js) : la liste des dates aux couleurs du site si une clé d'API est fournie,
+             sinon l'agenda Google lui-même, chargé seulement au clic -->
+        <div class="agenda__live gcal-only" data-agenda>
+          <p class="agenda__state caption" aria-live="polite"></p>
+          <div class="agenda__list" hidden></div>
+          <div class="agenda__frame" hidden>
+            <button class="agenda__start" type="button">
+              <span class="agenda__start-t">Afficher l’agenda</span>
+              <span class="caption">Agenda Google&nbsp;: rien n’est chargé, cookies compris, avant ce clic.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= S'ABONNER ================= -->
+    <section class="section abonner gcal-only" id="abonner" aria-labelledby="t-abonner">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>S’abonner</p>
+          <h2 class="h-lg" id="t-abonner" data-split>Toutes les dates, dans votre agenda.</h2>
+          <p class="body muted" data-reveal>L’abonnement est gratuit. Les nouvelles dates et les changements apparaissent ensuite d’eux-mêmes dans votre agenda, et vous pouvez vous désabonner à tout moment.</p>
+        </div>
+        <ul class="subs" role="list">
+          <li class="sub" data-reveal>
+            <p class="sub__app">Google Agenda</p>
+            <p class="sub__txt">Sur Android et sur ordinateur&nbsp;: l’agenda de Lockins s’ajoute à votre compte Google.</p>
+            <a class="btn btn--ghost" href="#abonner" data-gcal-link="google" target="_blank" rel="noopener" data-cursor="Google">
+              <span data-roll>Ajouter à Google Agenda</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </li>
+          <li class="sub" data-reveal>
+            <p class="sub__app">Apple Calendrier</p>
+            <p class="sub__txt">Sur iPhone, iPad et Mac&nbsp;: confirmez l’abonnement quand Calendrier vous le propose.</p>
+            <a class="btn btn--ghost" href="#abonner" data-gcal-link="apple">
+              <span data-roll>S’abonner sur iPhone ou Mac</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </li>
+          <li class="sub" data-reveal>
+            <p class="sub__app">Outlook</p>
+            <p class="sub__txt">Outlook.com et Outlook sur le Web&nbsp;: l’agenda s’ajoute à vos calendriers.</p>
+            <a class="btn btn--ghost" href="#abonner" data-gcal-link="outlook" target="_blank" rel="noopener" data-cursor="Outlook">
+              <span data-roll>Ajouter à Outlook</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </li>
+          <li class="sub" data-reveal>
+            <p class="sub__app">Autre agenda</p>
+            <p class="sub__txt">Copiez le lien iCal, puis ajoutez un agenda «&nbsp;par URL&nbsp;» ou «&nbsp;depuis Internet&nbsp;» dans votre application.</p>
+            <button class="btn btn--ghost" type="button" data-copy="" data-gcal-copy><span class="mail__copy-txt">Copier le lien iCal</span></button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="discographie.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">04 / 10</span></span>
+          <span class="page-next__title">Discographie</span>
+          <span class="page-next__sub">Trois disques, à écouter</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" aria-current="page" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

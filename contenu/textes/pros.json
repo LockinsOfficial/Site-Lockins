@@ -1,0 +1,38 @@
+{
+  "entete": {
+    "etiquette": "Pros · Organisateurs & programmateurs",
+    "titre": "Accueillir Lockins.",
+    "texte": "Du trio acoustique au quintette des grandes scènes, de 90 à 150 minutes de concert : les formules, les instruments et la fiche technique, réunis sur une page."
+  },
+  "formules": {
+    "etiquette": "Les formules",
+    "titre": "De 3 à 6 musiciens.",
+    "texte": "Né dans les pubs, à son meilleur sur les grandes scènes de festivals : Lockins se joue en petit comité comme en grand format.",
+    "sous_titre": "Le trio acoustique",
+    "texte_2": "Romain, Pierre-Alexis et Elliott, le trio fondateur.",
+    "texte_3": "Le format né dans les pubs : des chansons dansantes, au plus près du public.",
+    "sous_titre_2": "Le quintette",
+    "texte_4": "Romain, Pierre-Alexis et Elliott, rejoints par Steph à la contrebasse et Hugo au violon.",
+    "texte_5": "La formation complète, celle des grandes scènes de festivals.",
+    "sous_titre_3": "Le spectacle clés en main",
+    "texte_6": "Les musiciens de Lockins, accompagnés de danseuses.",
+    "texte_7": "Un spectacle complet, prêt à jouer. Écrivez-nous pour en recevoir le détail."
+  },
+  "duree": {
+    "etiquette": "Temps de jeu",
+    "titre": "90, 120 ou 150 minutes.",
+    "texte": "Concert et rappel compris : la durée est convenue à la signature du contrat. Si plusieurs formations se succèdent, prévoir au moins 15 minutes de changement de plateau."
+  },
+  "instruments": {
+    "etiquette": "Les instruments",
+    "titre": "Cinq musiciens, cinq voix.",
+    "note": "Le groupe fournit ses instruments et leurs câbles ; micros, pieds, DI, retours et façade sont fournis par le sonorisateur. Batteur gaucher, kit monté en miroir. Tout le détail est dans la fiche technique."
+  },
+  "technique": {
+    "etiquette": "Infos techniques · Formation 5-tet",
+    "titre": "Ce qu’il faut prévoir.",
+    "sous_titre": "Le groupe tourne sans technicien.",
+    "texte": "Sonorisation complète, ingénieur du son, éclairage et régisseur lumière sont à prévoir par l’organisateur.",
+    "note": "Le détail du patch, le plan de scène, les loges et le catering sont dans la fiche technique et le rider (version 4, octobre 2026)."
+  }
+}

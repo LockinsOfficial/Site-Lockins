@@ -1,0 +1,408 @@
+/* =========================================================
+   LOCKINS — base : jetons, typographie, composants
+   Direction : « constellation sur velours » (réf. Dala)
+   Deux ambiances, une par page, choisies sur la balise <html> :
+     data-theme="bleu"  → bleu nuit et or, sur la mer du backdrop de scène (par défaut)
+     data-theme="rouge" → rouge et or, les couleurs de Back to Church
+   Elles partagent l'or, l'ivoire, la typographie et la constellation.
+   Pour comparer sans rien modifier : ajouter ?theme=rouge ou ?theme=bleu
+   à l'adresse de n'importe quelle page.
+   ========================================================= */
+
+/* ---------- Bleu nuit et or ---------- */
+:root {
+  --void: #0b0d26;          /* bleu nuit profond, pris dans le backdrop */
+  --void-rgb: 11, 13, 38;
+  --night: #04050e;         /* le noir de passage entre deux pages */
+  --shade-rgb: 5, 6, 18;    /* ombre posée sur les photos */
+  /* Le fond : la mer en tempête du backdrop, tournée comme sur scène
+     (profondeurs à gauche, écume à droite), déjà voilée de noir à 38 % */
+  --backdrop: url(../assets/img/backdrop-paysage-2400.webp);
+  --veil:
+    linear-gradient(90deg, rgba(4, 5, 18, 0) 30%, rgba(4, 5, 18, .3) 100%),  /* l'écume, à droite, un ton plus bas */
+    linear-gradient(rgba(12, 30, 150, .2), rgba(12, 30, 150, .2));           /* une pointe de bleu électrique */
+  --surface: #151931;       /* cadres photo pendant le chargement */
+  --dim: #2c3152;           /* repères éteints */
+  --bone: #f4ece2;          /* texte principal, ivoire */
+  --bone-rgb: 244, 236, 226;
+  --ash: #a3abd0;           /* texte secondaire */
+  --mist: #cacee5;          /* texte tertiaire */
+  --gold: #f2c062;          /* étiquettes, accents : l'or des guirlandes */
+  --accent: #f2c062;        /* la pilule pleine, une par vue */
+  --accent-hi: #f8d488;
+  --on-accent: #0b0d26;
+  --sail: #e8485f;          /* rouge, en touches */
+  --verdant: #2bb594;       /* vert celte */
+  --taupe: #d8c39a;         /* le taupe du logo, tiré vers le champagne */
+  --logo-filter: sepia(1) saturate(2) brightness(1.1);  /* le logo (image taupe) passe à l'or */
+  /* constellation : crème, or, rouge, vert, bleu, taupe, cuivre, violet */
+  --sky-cream: #f6efe4; --sky-gold: #f2c062; --sky-red: #ee5069; --sky-green: #3cc4a0;
+  --sky-blue: #86a9ff;  --sky-taupe: #dcc79e; --sky-copper: #ea8b4c; --sky-violet: #a88dff;
+}
+/* Sur un écran en hauteur, la mer reste dans son sens d'origine : écume en haut */
+@media (orientation: portrait) {
+  :root {
+    --backdrop: url(../assets/img/backdrop-portrait-1000.webp);
+    --veil:
+      linear-gradient(180deg, rgba(4, 5, 18, .3) 0%, rgba(4, 5, 18, 0) 70%),
+      linear-gradient(rgba(12, 30, 150, .2), rgba(12, 30, 150, .2));
+  }
+}
+
+/* ---------- Les teintes des chapitres ----------
+   La mer du fond change de couleur selon le chapitre à l'écran (data-tint de
+   chaque .chapitre, recopié sur <html> par js/backdrop.js) : bleu par défaut,
+   bordeaux pour Actualité (Back to Church), vert pour le Calendrier.
+   Les fonds unis (barre de navigation, menu…) suivent la même teinte. */
+:root[data-tint="bordeaux"] { --void: #17060c; --void-rgb: 23, 6, 12; --shade-rgb: 16, 4, 8; --surface: #241018; }
+:root[data-tint="vert"]     { --void: #05130d; --void-rgb: 5, 19, 13;  --shade-rgb: 3, 12, 8;  --surface: #0d1f18; }
+
+/* ---------- Rouge et or ---------- */
+:root[data-theme="rouge"] {
+  --void: #0a0607;          /* velours noir, à peine bordeaux */
+  --void-rgb: 10, 6, 7;
+  --night: #050304;
+  --shade-rgb: 10, 6, 7;
+  --backdrop: none;         /* pas de mer : le velours seul */
+  --veil: none;
+  --surface: #140d0f;
+  --dim: #3b3133;
+  --ash: #9b938c;
+  --mist: #c4bbb2;
+  --gold: #e8b04a;
+  --accent: #d6384f;        /* la voile rouge */
+  --accent-hi: #e5485e;
+  --on-accent: #fff;
+  --sail: #d6384f;
+  --verdant: #22a884;
+  --taupe: #c8b19c;
+  --logo-filter: none;
+  --sky-cream: #f4ece2; --sky-gold: #e8b04a; --sky-red: #e44a60; --sky-green: #2bb48e;
+  --sky-blue: #5f8cf2;  --sky-taupe: #c8b19c; --sky-copper: #df7b3e; --sky-violet: #9d70ff;
+}
+
+/* ---------- Papier ancien (page Boutique) ----------
+   D'après l'affiche de Caribbean Bay : un papier gris-beige, vieilli et taché,
+   imprimé à l'encre vert sombre. Un ton plus chaud et plus doux que l'affiche,
+   pour ne pas éblouir en venant de la nuit bleue de la page d'accueil.
+   Le texte, la constellation et les boutons passent à l'encre.
+   La texture est une image fixe : la générer en direct (filtres SVG) pesait lourd sur la carte graphique. */
+:root[data-theme="papier"] {
+  --void: #d4cdbd;  --void-rgb: 212, 205, 189;
+  --shade-rgb: 60, 48, 30;
+  --surface: #c9c1ae; --dim: #b3a990;
+  --bone: #26331f;  --bone-rgb: 38, 51, 31;      /* l'encre verte de l'affiche */
+  --ash: #5e5a49;   --mist: #3d4434;
+  --gold: #8b5a1d;                                 /* une encre bistre, pour les étiquettes */
+  --accent: #2b3b25; --accent-hi: #3b5133; --on-accent: #ece5d4;
+  --sail: #9b3a2b; --verdant: #2f5a40; --taupe: #76623f;
+  --logo-filter: brightness(.32) sepia(.5) hue-rotate(45deg) saturate(1.4);
+  --sky-cream: #26331f; --sky-gold: #8b5a1d; --sky-red: #8f3828; --sky-green: #2f5a40;
+  --sky-blue: #35506a;  --sky-taupe: #6d5b3f; --sky-copper: #9a5a28; --sky-violet: #574a72;
+  --backdrop: none;
+  --veil:
+    radial-gradient(ellipse 120% 95% at 50% 45%, rgba(110, 80, 40, 0) 55%, rgba(110, 80, 40, .32) 100%),   /* les bords brunis */
+    radial-gradient(ellipse 34% 28% at 4% 88%, rgba(168, 118, 58, .34), rgba(168, 118, 58, 0) 70%),        /* les taches, comme sur l'affiche */
+    radial-gradient(ellipse 26% 18% at 97% 6%, rgba(168, 118, 58, .26), rgba(168, 118, 58, 0) 70%),
+    radial-gradient(ellipse 60% 12% at 50% 100%, rgba(150, 105, 50, .3), rgba(150, 105, 50, 0) 75%),
+    url(../assets/img/papier.jpg?v=2) 0 0 / 1024px 1024px;   /* le grain, les fibres et les marbrures : une image calculée une fois (assets/img/papier.jpg), qui se répète */
+}
+:root[data-theme="papier"] .backdrop { background: var(--veil) var(--void); }
+:root[data-theme="papier"] .backdrop::before, :root[data-theme="papier"] .backdrop::after { display: none; }
+
+:root {
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 24px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+  --pad: clamp(20px, 4.2vw, 60px);
+  --maxw: 1280px;
+  --sec: clamp(96px, 11vw, 168px);
+}
+
+/* ---------- Remise à zéro ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.is-smooth { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--bone);
+  font: 200 18px/1.5 var(--font);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  animation: night-in .9s var(--ease-out) backwards;  /* la page s'allume en arrivant */
+  transition: background-color 1.2s var(--ease-io);   /* suit la teinte du chapitre */
+}
+/* Le backdrop de l'ambiance (rien en rouge et or), fixe sous la constellation.
+   Un peu plus haut que l'écran : il remonte doucement au fil de la page (main.js). */
+.backdrop {
+  position: fixed; left: 0; top: 0; z-index: 0; width: 100%; height: 112vh;
+  pointer-events: none;
+  background: var(--veil), var(--backdrop) 50% 50% / cover no-repeat var(--void);
+  will-change: transform;
+  animation: backdrop-in 1.4s var(--ease-out) backwards;
+}
+:root[data-theme="rouge"] .backdrop { display: none; }
+@keyframes night-in { from { background-color: var(--night); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+h1, h2, h3, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+em { font-style: normal; }
+strong { font-weight: 600; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: fixed; z-index: 200; top: 12px; left: 12px;
+  padding: 12px 18px; border-radius: var(--r);
+  background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px;
+  transform: translateY(-160%); transition: transform .3s var(--ease-out);
+}
+.skip:focus { transform: none; }
+
+/* ---------- Mise en page ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--pad) * 2);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+main, .footer { position: relative; z-index: 1; }
+
+/* ---------- Typographie : l'échelle, pas la graisse ---------- */
+.display {
+  font-weight: 400;
+  font-size: clamp(50px, 7.85vw, 113px);
+  line-height: .98;
+  letter-spacing: -0.04em;
+}
+.h-lg {
+  font-weight: 400;
+  font-size: clamp(38px, 5.42vw, 78px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+.h-sm {
+  font-weight: 400;
+  font-size: clamp(26px, 2.92vw, 42px);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+}
+.h-xs {
+  font-weight: 400;
+  font-size: clamp(22px, 1.875vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.body { font-size: 18px; font-weight: 200; line-height: 1.5; max-width: 33em; }
+/* Sur téléphone et tablette, le trait très fin se perd sur le fond étoilé (petit écran, lumière du jour) : un cran plus épais */
+@media (max-width: 1024px) { .body { font-weight: 300; } }
+.muted { color: var(--mist); }
+.label {
+  font-size: 14px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .025em; text-transform: uppercase;
+  color: var(--gold);
+}
+.caption { font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--ash); }
+
+/* ---------- Icônes au trait (1,5 px) ---------- */
+.ico {
+  width: 16px; height: 16px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.tri {
+  width: 14px; height: 14px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+.tri--gold { color: var(--gold); }
+.tri--red { color: var(--sail); }
+.tri--green { color: var(--verdant); }
+
+/* ---------- Boutons : une seule pilule pleine par vue ---------- */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 46px; padding: 14px 22px;
+  border-radius: var(--r);
+  font-size: 14px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .025em; text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color .45s var(--ease-out), color .45s var(--ease-out);
+}
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:hover, .btn--primary:focus-visible { background: var(--accent-hi); }
+.btn--primary .ico { transition: transform .6s var(--ease-out); }
+.btn--primary:hover .ico { transform: translate(2px, -2px); }
+
+.btn--ghost { padding-left: 0; padding-right: 0; color: var(--bone); }
+.btn--ghost::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px;
+  background: currentColor; transform: scaleX(.18); transform-origin: 0 50%;
+  transition: transform .7s var(--ease-out);
+}
+.btn--ghost:hover::after, .btn--ghost:focus-visible::after { transform: scaleX(1); }
+.btn--ghost .ico { color: var(--gold); transition: transform .6s var(--ease-out); }
+.btn--ghost:hover .ico { transform: translate(2px, -2px) rotate(45deg); }
+
+/* ---------- Lettres qui roulent au survol ---------- */
+.roll { position: relative; display: inline-block; overflow: hidden; vertical-align: top; line-height: 1.2; }
+.roll__row { display: block; white-space: nowrap; }
+.roll__row--b { position: absolute; left: 0; top: 100%; }
+.roll__ch {
+  display: inline-block; white-space: pre;
+  transition: transform .6s var(--ease-out);
+  transition-delay: calc(var(--i) * 16ms);
+}
+.roll-host:hover .roll__ch,
+.roll-host:focus-visible .roll__ch { transform: translateY(-100%); }
+
+/* ---------- Apparitions ---------- */
+.js [data-reveal] {
+  opacity: 0; transform: translate3d(0, 26px, 0);
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+.js [data-split] .w {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  padding-bottom: .1em; margin-bottom: -.1em;
+}
+.js [data-split] .w > span {
+  display: inline-block; transform: translate3d(0, 108%, 0) rotate(3deg); transform-origin: 0 100%;
+  transition: transform 1.15s var(--ease-out);
+  transition-delay: calc(var(--i) * 55ms + var(--d, 0ms));
+}
+.js [data-split].is-in .w > span { transform: none; }
+
+/* Texte qui s'allume mot à mot au défilement */
+.js [data-scrub] .sw { opacity: var(--o, .14); transition: opacity .25s linear; }
+[data-scrub] em { color: var(--gold); }
+
+/* ---------- Curseur ---------- */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.cursor { position: fixed; inset: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; display: none; }
+.has-cursor .cursor { display: block; }
+.cursor__dot, .cursor__ring { position: absolute; left: 0; top: 0; will-change: transform; }
+.cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; }
+.cursor__ring {
+  width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .55);
+  display: grid; place-items: center;
+  transition: width .5s var(--ease-out), height .5s var(--ease-out), margin .5s var(--ease-out),
+              background-color .4s, border-color .4s, opacity .3s;
+}
+.cursor.is-hover .cursor__ring { width: 66px; height: 66px; margin: -33px 0 0 -33px; border-color: #fff; }
+.cursor.has-label .cursor__ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #fff; border-color: #fff; }
+.cursor__label {
+  font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: #000; opacity: 0; transition: opacity .25s;
+}
+.cursor.has-label .cursor__label { opacity: 1; }
+.cursor.has-label .cursor__dot { opacity: 0; }
+.cursor.is-hidden .cursor__ring, .cursor.is-hidden .cursor__dot { opacity: 0; }
+
+/* ---------- Barre de progression ---------- */
+.progress { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 2px; pointer-events: none; }
+.progress span { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* ---------- Constellation ---------- */
+.sky { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.no-js .sky { display: none; }
+
+/* ---------- Navigation : pilule flottante ---------- */
+.nav {
+  position: fixed; z-index: 50; top: 12px; left: 12px; right: 12px;
+  height: 64px; padding: 0 9px 0 22px;
+  display: flex; align-items: center; gap: 28px;
+  border-radius: var(--r);
+  transition: transform .8s var(--ease-out), background-color .5s;
+}
+.nav.is-scrolled {
+  background: rgba(var(--void-rgb), .78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.menu-open .nav { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; } /* le menu a déjà son fond */
+.nav.is-hidden { transform: translate3d(0, calc(-100% - 20px), 0); }
+.nav__logo img { height: 30px; width: auto; filter: var(--logo-filter); }
+.nav__links { display: flex; gap: clamp(16px, 2vw, 30px); margin-left: auto; }
+.nav__links a {
+  position: relative; padding: 6px 0;
+  font-size: 14px; font-weight: 600; letter-spacing: .025em; text-transform: uppercase;
+  color: var(--ash); transition: color .35s;
+}
+.nav__links a:hover, .nav__links a.is-active, .nav__links a[aria-current] { color: var(--bone); }
+.nav__links a::before {
+  content: ''; position: absolute; left: 50%; bottom: -4px; width: 5px; height: 5px; margin-left: -2.5px;
+  border-radius: 50%; background: var(--gold);
+  transform: scale(0); transition: transform .5s var(--ease-out);
+}
+.nav__links a.is-active::before, .nav__links a[aria-current]::before { transform: scale(1); }
+/* Une seule pilule pleine par vue : « Booking » reste discret et ne s'allume qu'au survol */
+.nav__cta { background: rgba(var(--bone-rgb), .09); color: var(--bone); }
+.nav__cta:hover, .nav__cta:focus-visible { background: var(--accent); color: var(--on-accent); }
+/* Boutique : le même bouton que Contact, sur un doré léger ; collé à lui */
+.nav__shop { margin-right: -18px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
+.nav__shop[aria-current] { background: color-mix(in srgb, var(--gold) 28%, transparent); }
+
+.burger { display: none; width: 46px; height: 46px; margin-left: 4px; border-radius: var(--r); position: relative; }
+.burger span {
+  position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--bone);
+  transition: transform .6s var(--ease-out), top .6s var(--ease-out);
+}
+.burger span:first-child { top: 19px; }
+.burger span:last-child { top: 26px; }
+.menu-open .burger span:first-child { top: 22.5px; transform: rotate(45deg); }
+.menu-open .burger span:last-child { top: 22.5px; transform: rotate(-45deg); }
+
+/* ---------- Menu plein écran (mobile) ---------- */
+.menu {
+  position: fixed; z-index: 45; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 110px var(--pad) 36px;
+  background: var(--veil), var(--backdrop) 50% 50% / cover no-repeat var(--void);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path .9s var(--ease-io), visibility 0s .9s;
+}
+.menu-open .menu { clip-path: inset(0); visibility: visible; transition: clip-path .9s var(--ease-io), visibility 0s; }
+.menu__links { display: grid; gap: 4px; }
+.menu__links a {
+  display: flex; align-items: baseline; gap: 14px;
+  font-size: clamp(38px, 10.5vw, 64px); font-weight: 400; line-height: 1.1; letter-spacing: -0.04em;
+  opacity: 0; transform: translate3d(0, 30px, 0);
+  transition: opacity .6s var(--ease-out), transform .9s var(--ease-out);
+}
+.menu-open .menu__links a { opacity: 1; transform: none; transition-delay: calc(.25s + var(--i, 0) * 60ms); }
+.menu__n { font-size: 12px; font-weight: 600; letter-spacing: .05em; color: var(--gold); }
+.menu__links a[aria-current] { color: var(--gold); }
+.menu__foot { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 15px; font-weight: 300; color: var(--mist); }
+
+/* ---------- Changement de page : tout s'efface, on passe par la nuit ----------
+   (les deux ambiances se relaient sans à-coup) */
+.is-leaving main, .is-leaving .footer, .is-leaving .nav, .is-leaving .sky, .is-leaving .menu, .is-leaving .backdrop {
+  opacity: 0; transition: opacity .34s var(--ease-io);
+}
+.is-leaving body { background-color: var(--night); transition: background-color .34s var(--ease-io); }
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .js [data-reveal], .js [data-split] .w > span { opacity: 1; transform: none; }
+  .js [data-scrub] .sw { opacity: 1; }
+}

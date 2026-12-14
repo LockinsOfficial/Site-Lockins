@@ -1,0 +1,14 @@
+{
+  "entete": {
+    "etiquette": "Boutique",
+    "titre": "Bientôt en ligne.",
+    "texte": "La boutique de Lockins arrive. En attendant, CD, t-shirts et gobelets vous attendent à la table de merchandising, après le concert ou à l’entracte."
+  },
+  "don": {
+    "etiquette": "Soutenir Lockins",
+    "titre": "Faire un don",
+    "texte": "Lockins est un groupe indépendant : pas de label, pas de mécène, juste des musiciens qui croient en leur musique. Chaque disque, chaque clip, chaque kilomètre de tournée, nous le finançons nous-mêmes.",
+    "texte_2": "Si nos chansons vous ont fait taper du pied ou serré le cœur, vous pouvez nous aider à enregistrer le prochain album. Un petit geste, et la musique continue de voyager.",
+    "note": "Paiement sécurisé par PayPal. Merci !"
+  }
+}

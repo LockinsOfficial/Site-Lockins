@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="rouge">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Photos et vidéos — Lockins</title>
+  <meta name="description" content="Lockins en images : photos de scène et portraits du groupe. Les nouvelles vidéos live sont en cours de montage.">
+  <meta name="theme-color" content="#0a0607">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photos et vidéos — Lockins">
+  <meta property="og:description" content="Lockins en images, sur scène et en portraits. Les nouvelles vidéos live arrivent très bientôt.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=bleu dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : une bobine de film qui déroule photos et vidéos -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" aria-current="page" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html" aria-current="page"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="page-hero" id="top" aria-labelledby="page-titre">
+      <div class="container page-hero__grid">
+        <div class="page-hero__text">
+          <p class="label" data-hero-in>Photos &amp; vidéos</p>
+          <h1 class="display" id="page-titre" data-split>Lockins en images.</h1>
+          <p class="body page-hero__lead" data-hero-in>Photos de scène et portraits du groupe. Les nouvelles vidéos live sont en cours de montage&nbsp;: elles arrivent très bientôt.</p>
+          <ol class="page-index" role="list">
+            <li><a href="#live"><span class="page-index__n">01</span><span class="page-index__t" data-roll>Sur scène</span><span class="page-index__m">En concert<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#photos"><span class="page-index__n">02</span><span class="page-index__t" data-roll>Portraits</span><span class="page-index__m">Le groupe<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#videos"><span class="page-index__n">03</span><span class="page-index__t" data-roll>Vidéos</span><span class="page-index__m">Bientôt<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+          </ol>
+        </div>
+        <div class="page-hero__viz viz" data-shape="reel" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= SUR SCÈNE (défilement horizontal) ================= -->
+    <section class="live" id="live" aria-label="Sur scène">
+      <div class="live__pin">
+        <div class="live__stage">
+          <div class="live__track">
+            <div class="live__intro">
+              <p class="label">Sur scène</p>
+              <h2 class="display" data-split>Une énergie incroyable.</h2>
+              <blockquote class="live__quote"><p>«&nbsp;Un concert de Lockins, c’est une énergie incroyable, des histoires pleines d’humour, et de sublimes ballades qui serrent les cœurs.&nbsp;»</p></blockquote>
+            </div>
+            <figure class="shot shot--land" data-cursor="Agrandir">
+              <a class="shot__frame" href="assets/img/scene-verte.jpg" data-lightbox="photos"><img src="assets/img/scene-verte-1000.jpg" srcset="assets/img/scene-verte-1000.jpg 1000w, assets/img/scene-verte.jpg 2000w" sizes="(max-width: 980px) 86vw, 48vw" alt="Lockins en trio sur scène sous des projecteurs verts : guitare, bodhrán et mandoline." width="2000" height="1333" loading="lazy" decoding="async"></a>
+              <figcaption class="caption">Sur scène, en trio</figcaption>
+            </figure>
+            <figure class="shot shot--port" data-cursor="Agrandir">
+              <a class="shot__frame" href="assets/img/scene-rouge.jpg" data-lightbox="photos"><img src="assets/img/scene-rouge-800.jpg" srcset="assets/img/scene-rouge-800.jpg 800w, assets/img/scene-rouge.jpg 1333w" sizes="(max-width: 980px) 70vw, 28vw" alt="Vue plongeante sur Lockins en concert, scène baignée de lumière rouge et orangée, public attablé au premier plan." width="1333" height="2000" loading="lazy" decoding="async"></a>
+              <figcaption class="caption">Face au public</figcaption>
+            </figure>
+            <figure class="shot shot--land" data-cursor="Agrandir">
+              <a class="shot__frame" href="assets/img/scene-stdavid.jpg" data-lightbox="photos"><img src="assets/img/scene-stdavid-1000.jpg" srcset="assets/img/scene-stdavid-1000.jpg 1000w, assets/img/scene-stdavid.jpg 2000w" sizes="(max-width: 980px) 86vw, 48vw" alt="Lockins en trio sous des lumières bleues et violettes, devant un écran affichant le drapeau gallois pour la Saint-David." width="2000" height="1333" loading="lazy" decoding="async"></a>
+              <figcaption class="caption">St David’s Day 2023</figcaption>
+            </figure>
+            <div class="live__outro">
+              <p class="label">Sur Instagram</p>
+              <p class="h-sm">Lockins en concert, dans les stories à la une.</p>
+              <a class="btn btn--ghost" href="https://www.instagram.com/stories/highlights/17854835526371194/" target="_blank" rel="noopener" data-cursor="Instagram">
+                <span data-roll>Lockins en concert sur Instagram</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="live__bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTRAITS ================= -->
+    <section class="section photos" id="photos" aria-labelledby="t-photos">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Portraits</p>
+          <h2 class="display" id="t-photos" data-split>Le groupe.</h2>
+        </div>
+        <!-- Chaque photo s'ouvre en grand (data-lightbox) ; sans JavaScript, le lien mène à l'image -->
+        <ul class="gallery" role="list">
+          <li class="gallery__item gallery__item--wide" data-reveal>
+            <figure>
+              <a class="gallery__link" href="assets/img/groupe-voilier.jpg" data-lightbox="photos" data-cursor="Agrandir">
+                <img src="assets/img/groupe-voilier-1000.jpg" srcset="assets/img/groupe-voilier-1000.jpg 1000w, assets/img/groupe-voilier.jpg 2000w" sizes="(max-width: 980px) 92vw, 1280px" alt="Les cinq musiciens de Lockins posent avec leurs instruments sur le pont d’un voilier à la voile rouge. De gauche à droite : Elliott, Steph, Romain, Hugo et Pierre-Alexis." width="2000" height="1333" loading="lazy" decoding="async">
+              </a>
+              <figcaption class="caption">De gauche à droite&nbsp;: Elliott, Steph, Romain, Hugo, Pierre-Alexis. Photo&nbsp;: Enora Jourdin.</figcaption>
+            </figure>
+          </li>
+          <li class="gallery__item" data-reveal>
+            <figure>
+              <a class="gallery__link" href="assets/img/trio-falaises.jpg" data-lightbox="photos" data-cursor="Agrandir">
+                <img src="assets/img/trio-falaises-1000.jpg" srcset="assets/img/trio-falaises-1000.jpg 1000w, assets/img/trio-falaises.jpg 2000w" sizes="(max-width: 640px) 92vw, 46vw" alt="Trois musiciens de Lockins jouent de la guitare et du banjo sur une plage, au pied des falaises, dans la lumière du soir." width="2000" height="1125" loading="lazy" decoding="async">
+              </a>
+              <figcaption class="caption">Au pied des falaises, dans la lumière du soir.</figcaption>
+            </figure>
+          </li>
+          <li class="gallery__item" data-reveal>
+            <figure>
+              <a class="gallery__link" href="assets/img/back-to-church-2200.jpg" data-lightbox="photos" data-cursor="Agrandir">
+                <img src="assets/img/back-to-church-1100.jpg" srcset="assets/img/back-to-church-1100.jpg 1100w, assets/img/back-to-church-2200.jpg 2200w" sizes="(max-width: 640px) 92vw, 46vw" alt="Les musiciens de Lockins assis en rang dans la nef d’une église, sous les voûtes éclairées de rouge." width="2200" height="1467" loading="lazy" decoding="async">
+              </a>
+              <figcaption class="caption"><em>Back to Church</em>, dans la nef.</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= VIDÉOS ================= -->
+    <section class="section videos" id="videos" aria-labelledby="t-videos">
+      <div class="container split">
+        <div class="split__text">
+          <p class="label" data-reveal>Vidéos</p>
+          <h2 class="display" id="t-videos" data-split>Bientôt ici.</h2>
+          <p class="body" data-reveal>Nouvelles vidéos live en cours de montage, disponibles très bientôt.</p>
+          <p class="body muted" data-reveal>Pour ne pas les manquer, suivez Lockins sur Instagram et Facebook.</p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--ghost" href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-cursor="Instagram">
+              <span data-roll>Instagram</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-cursor="Facebook">
+              <span data-roll>Facebook</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="screen" data-reveal aria-hidden="true">
+          <span class="screen__play">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+          </span>
+          <span class="screen__lbl">En cours de montage</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="presse.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">07 / 10</span></span>
+          <span class="page-next__title">Presse</span>
+          <span class="page-next__sub">Ils parlent de nous</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" aria-current="page" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

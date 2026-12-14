@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="bleu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lockins — Néo-folk celtique</title>
+  <meta name="description" content="Lockins, groupe français de néo-folk celtique, de 3 à 6 musiciens sur scène : chansons de pubs, ballades irlandaises, jigs, reels et sea shanties. 35 à 45 concerts par an en France et en Europe. Album live Back to Church (2025).">
+  <meta name="theme-color" content="#0b0d26">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lockins — Néo-folk celtique">
+  <meta property="og:description" content="Chansons de pubs, ballades irlandaises, jigs, reels et sea shanties. Des pubs aux grandes scènes de festivals, en France et en Europe.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=rouge dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/logo-points.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : des milliers de petits triangles qui dessinent le logo, une clé et un triquetra -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Lockins, retour en haut">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html" aria-current="page"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="hero" id="top" aria-label="Lockins">
+      <h1 class="sr-only">Lockins, néo-folk celtique</h1>
+      <div class="hero__viz viz" data-shape="logo" aria-hidden="true">
+        <!-- Le logo d'origine : visible dès l'arrivée, il se dissout ensuite en constellation (js/constellation.js) -->
+        <div class="hero__mark"><img src="assets/img/logo-bordeaux.webp" alt="" width="2000" height="732" fetchpriority="high" decoding="async"></div>
+      </div>
+      <div class="hero__ui container">
+        <div class="hero__top">
+          <p class="label" data-hero-in>Néo-folk celtique</p>
+        </div>
+        <div class="hero__bottom">
+          <p class="hero__lead" data-hero-in>Chansons de pubs, ballades irlandaises, jigs, reels et sea shanties. Des pubs aux grandes scènes de festivals.</p>
+          <a class="hero__scroll" href="#manifeste" data-hero-in><span>Défiler</span><i aria-hidden="true"></i></a>
+          <div class="hero__actions" data-hero-in>
+            <a class="btn btn--primary" href="https://open.spotify.com/intl-fr/album/7sEmZkWdcOMCFm5dy9z4vD" target="_blank" rel="noopener" data-magnetic data-cursor="Spotify">
+              <span data-roll>Écouter Back to Church</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="contact.html"><span data-roll>Programmer Lockins</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MANIFESTE (texte qui s'allume au défilement) ================= -->
+    <section class="manifesto" id="manifeste" aria-label="Biographie">
+      <div class="container">
+        <p class="label" data-reveal>Biographie</p>
+        <p class="manifesto__text" data-scrub>Lockins est le groupe français emblématique du <em>néo-folk celtique.</em> Leur musique navigue avec subtilité entre <em>tradition</em> et <em>modernité,</em> embrassant au fil de leurs <em>voyages</em> mélodies et rythmes venus d’ailleurs.</p>
+      </div>
+    </section>
+
+    <!-- ================= L'ESPRIT DU LOCK IN ================= -->
+    <section class="section esprit" id="esprit">
+      <div class="container split">
+        <div class="split__text">
+          <p class="label" data-reveal>D’où vient le nom</p>
+          <h2 class="display" data-split>L’esprit du Lock&nbsp;In.</h2>
+          <p class="body" data-reveal>Le nom du groupe s’inspire directement du «&nbsp;Lock&nbsp;In&nbsp;», une tradition irlandaise où un pub se transforme en lieu privé, permettant à la fête de se poursuivre jusqu’au petit matin.</p>
+          <p class="body muted" data-reveal>C’est la promesse de Lockins&nbsp;: apporter cette complicité, cet esprit de famille et d’union, au plus grand nombre.</p>
+        </div>
+        <div class="split__viz viz" data-shape="key" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= À LA BARRE ================= -->
+    <section class="section barre" id="barre" aria-label="Les fondateurs">
+      <div class="container split split--media">
+        <figure class="photo" data-photo>
+          <div class="photo__frame" data-cursor="Lockins">
+            <img src="assets/img/trio-falaises.jpg" srcset="assets/img/trio-falaises-1000.jpg 1000w, assets/img/trio-falaises.jpg 2000w" sizes="(max-width: 980px) 92vw, 46vw" alt="Trois musiciens de Lockins jouent de la guitare et du banjo sur une plage, au pied des falaises, dans la lumière du soir." width="2000" height="1125" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <div class="split__text">
+          <p class="label" data-reveal>À la barre</p>
+          <h2 class="h-lg" data-split>Romain, Pierre-Alexis et&nbsp;Elliott.</h2>
+          <p class="body" data-reveal>Unis par une amitié solide et une passion commune pour la musique celtique, ils ont naturellement été rejoints par les non moins passionnés et talentueux Steph et Hugo.</p>
+          <p class="body muted" data-reveal>C’est désormais ensemble qu’ils ont choisi de jeter l’ancre dans la pureté des ballades irlandaises, les jigs endiablées et les reels virevoltants.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RÉPERTOIRE (bandeau défilant) ================= -->
+    <section class="marquee" aria-label="Répertoire : chansons de pubs, ballades irlandaises, jigs, reels et sea shanties">
+      <div class="marquee__row" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Chansons de pubs</span><svg class="tri tri--gold" viewBox="0 0 24 24"><path d="M12 3.5 21 19.5H3Z"/></svg>
+          <span>Ballades irlandaises</span><svg class="tri tri--red" viewBox="0 0 24 24"><path d="M12 3.5 21 19.5H3Z"/></svg>
+          <span>Jigs</span><svg class="tri tri--green" viewBox="0 0 24 24"><path d="M12 3.5 21 19.5H3Z"/></svg>
+          <span>Reels</span><svg class="tri tri--gold" viewBox="0 0 24 24"><path d="M12 3.5 21 19.5H3Z"/></svg>
+          <span>Sea shanties</span><svg class="tri tri--red" viewBox="0 0 24 24"><path d="M12 3.5 21 19.5H3Z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DES PUBS AUX FESTIVALS ================= -->
+    <section class="section route" id="route" aria-label="Des pubs aux festivals">
+      <div class="container split">
+        <div class="split__text">
+          <p class="label" data-reveal>Sur la route</p>
+          <h2 class="display" data-split>Des pubs aux grandes scènes.</h2>
+          <p class="body" data-reveal>Né dans l’atmosphère épaisse et chaleureuse des pubs, Lockins incarne cet esprit de fête où rires et chants font place à la joie.</p>
+          <p class="body muted" data-reveal>Cependant, c’est sur les grandes scènes de festivals, ces arènes géantes, que le groupe défend le mieux sa musique, marquant au fer rouge l’esprit et le cœur du public.</p>
+        </div>
+        <div class="split__viz viz" data-shape="triquetra" aria-hidden="true"></div>
+      </div>
+      <div class="container">
+        <dl class="stats" data-stats>
+          <div class="stat"><dt><span data-count="35">35</span>–<span data-count="45">45</span></dt><dd>concerts par an, en France et en Europe</dd></div>
+          <div class="stat"><dt><span data-count="3">3</span>–<span data-count="6">6</span></dt><dd>musiciens sur scène, selon la formule</dd></div>
+          <div class="stat"><dt><span data-count="90">90</span>–<span data-count="150">150</span>′</dt><dd>de concert&nbsp;: formules 90, 120 ou 150&nbsp;min</dd></div>
+          <div class="stat"><dt><span data-count="2025" data-from="1999">2025</span></dt><dd><em>Back to Church</em>, album live enregistré dans une église</dd></div>
+          <div class="stat"><dt><span data-count="2026" data-from="1999">2026</span></dt><dd>nouvel album studio en préparation</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="actualite.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">02 / 10</span></span>
+          <span class="page-next__title">Actualité</span>
+          <span class="page-next__sub">Back to Church, l’album live</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" aria-current="page" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

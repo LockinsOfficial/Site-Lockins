@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="rouge">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Discographie — Lockins</title>
+  <meta name="description" content="Les trois sorties de Lockins, groupe français de néo-folk celtique, à écouter en ligne : Back to Church (album live, 2025), Caribbean Bay (single, 2022) et Dirty Old Town (EP, 2019).">
+  <meta name="theme-color" content="#0a0607">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Discographie — Lockins">
+  <meta property="og:description" content="Back to Church, Caribbean Bay, Dirty Old Town : les disques de Lockins, à écouter ici même.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/discographie.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=bleu dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/players.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : un vinyle qui tourne, une rosace, un galion, une ville au bord du canal -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" aria-current="page" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html" aria-current="page"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="disco-hero" id="top" aria-labelledby="disco-titre">
+      <div class="container disco-hero__grid">
+        <div class="disco-hero__text">
+          <p class="label" data-hero-in>Discographie · 2019–2025</p>
+          <h1 class="display" id="disco-titre" data-split>Trois disques, à&nbsp;écouter ici.</h1>
+          <p class="body disco-hero__lead" data-hero-in>Du premier EP, enregistré par le groupe lui-même, à l’album live capté dans une église&nbsp;: les trois sorties de Lockins, avec un lecteur pour chacune.</p>
+          <ol class="disco-index" role="list">
+            <li><a href="#back-to-church"><span class="disco-index__y">2025</span><span class="disco-index__t" data-roll>Back to Church</span><span class="disco-index__m">Album live<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#caribbean-bay"><span class="disco-index__y">2022</span><span class="disco-index__t" data-roll>Caribbean Bay</span><span class="disco-index__m">Single<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#dirty-old-town"><span class="disco-index__y">2019</span><span class="disco-index__t" data-roll>Dirty Old Town</span><span class="disco-index__m">EP<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+          </ol>
+        </div>
+        <div class="disco-hero__viz viz" data-shape="vinyl" aria-hidden="true">
+          <svg class="disco-hero__fallback" viewBox="-1 -0.893 2 1.786" fill="none" stroke-width="1">
+            <circle cx="-0.12" cy="0" r="0.82" stroke="#f4ece2" opacity=".8"/>
+            <circle cx="-0.12" cy="0" r="0.72" stroke="#c8b19c" opacity=".35"/>
+            <circle cx="-0.12" cy="0" r="0.6" stroke="#c8b19c" opacity=".35"/>
+            <circle cx="-0.12" cy="0" r="0.48" stroke="#c8b19c" opacity=".35"/>
+            <circle cx="-0.12" cy="0" r="0.29" fill="#d6384f" stroke="#e8b04a"/>
+            <circle cx="-0.12" cy="0" r="0.03" fill="#0a0607" stroke="none"/>
+            <circle cx="0.83" cy="-0.64" r="0.075" stroke="#e8b04a"/>
+            <path d="M.83 -.76 .79 .12 .47 .37" stroke="#f4ece2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2025 · BACK TO CHURCH ================= -->
+    <section class="release" id="back-to-church" aria-labelledby="t-church">
+      <div class="container release__grid">
+        <header class="release__head">
+          <p class="label" data-reveal>Album live · 2025</p>
+          <h2 class="display" id="t-church" data-split>Back to Church</h2>
+        </header>
+        <div class="release__media" data-sticky>
+          <!-- data-bc : identifiant du lecteur Bandcamp (Partager / Intégrer sur Bandcamp) -->
+          <div class="player viz" data-shape="rose" data-bc="album=3248699489" data-name="Back to Church">
+            <a class="player__start" href="https://lockins.bandcamp.com/album/back-to-church-live" target="_blank" rel="noopener" data-cursor="Écouter" data-reveal>
+              <span class="player__cta">
+                <span class="player__btn" aria-hidden="true">
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg>
+                </span>
+                <span class="player__lbl"><span class="player__txt">Écouter l’album</span><span class="player__sub">7 titres · 27 min</span></span>
+              </span>
+            </a>
+          </div>
+          <p class="player__note caption" aria-live="polite">Lecteur Bandcamp&nbsp;: rien n’est chargé, cookies compris, avant que vous lanciez l’écoute.</p>
+        </div>
+        <div class="release__body">
+          <p class="body" data-reveal>Enregistré dans une église, en France, devant un public. Chaque morceau a été réarrangé pour épouser le lieu et son atmosphère&nbsp;: des chants de marins et des ballades que l’on croyait connaître, et quelques surprises.</p>
+          <ol class="tracks" role="list">
+            <li><button class="track" type="button" data-t="1"><span class="track__n" aria-hidden="true"><span class="track__num">01</span></span><span class="track__t"><span class="sr-only">Écouter </span>Northwest Passage</span><span class="track__d">4:29</span></button></li>
+            <li><button class="track" type="button" data-t="2"><span class="track__n" aria-hidden="true"><span class="track__num">02</span></span><span class="track__t"><span class="sr-only">Écouter </span>The Parting Glass</span><span class="track__d">3:46</span></button></li>
+            <li><button class="track" type="button" data-t="3"><span class="track__n" aria-hidden="true"><span class="track__num">03</span></span><span class="track__t"><span class="sr-only">Écouter </span>Poem – Time Passes</span><span class="track__d">1:35</span></button></li>
+            <li><button class="track" type="button" data-t="4"><span class="track__n" aria-hidden="true"><span class="track__num">04</span></span><span class="track__t"><span class="sr-only">Écouter </span>The Auld Triangle</span><span class="track__d">3:00</span></button></li>
+            <li><button class="track" type="button" data-t="5"><span class="track__n" aria-hidden="true"><span class="track__num">05</span></span><span class="track__t"><span class="sr-only">Écouter </span>Raglan Road</span><span class="track__d">6:58</span></button></li>
+            <li><button class="track" type="button" data-t="6"><span class="track__n" aria-hidden="true"><span class="track__num">06</span></span><span class="track__t"><span class="sr-only">Écouter </span>Old Maui</span><span class="track__d">3:08</span></button></li>
+            <li><button class="track" type="button" data-t="7"><span class="track__n" aria-hidden="true"><span class="track__num">07</span></span><span class="track__t"><span class="sr-only">Écouter </span>Mandoline Suite n°&nbsp;1</span><span class="track__d">4:09</span></button></li>
+          </ol>
+          <p class="release__meta" data-reveal><span>7 titres</span><span>27 min</span><span>Enregistré en public</span></p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--ghost" href="https://lockins.bandcamp.com/album/back-to-church-live" target="_blank" rel="noopener" data-cursor="Bandcamp">
+              <span data-roll>Acheter sur Bandcamp</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://open.spotify.com/intl-fr/album/7sEmZkWdcOMCFm5dy9z4vD" target="_blank" rel="noopener" data-cursor="Spotify">
+              <span data-roll>Écouter sur Spotify</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+          <details class="credits" data-reveal>
+            <summary>Crédits<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <dl class="credits__list">
+              <div><dt>Musiciens</dt><dd>Romain Courty, Pierre-Alexis Courty, Elliott Stoltz, Stephanie Colin, Hugo Van Rechem, David Suzanne</dd></div>
+              <div><dt>Arrangements</dt><dd>Romain Courty, Pierre-Alexis Courty, Elliott Stoltz</dd></div>
+              <div><dt>Mixage et mastering</dt><dd>Studio le Canyon</dd></div>
+              <div><dt>Pochette et livret</dt><dd>Shamime Garenne</dd></div>
+              <div><dt>Photographie</dt><dd>Enora Jourdin</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2022 · CARIBBEAN BAY ================= -->
+    <section class="release release--flip" id="caribbean-bay" aria-labelledby="t-bay">
+      <div class="container release__grid">
+        <header class="release__head">
+          <p class="label" data-reveal>Single · 2022</p>
+          <h2 class="display" id="t-bay" data-split>Caribbean Bay</h2>
+        </header>
+        <div class="release__media" data-sticky>
+          <div class="player viz" data-shape="ship" data-bc="track=4025151659" data-name="Caribbean Bay">
+            <a class="player__start" href="https://lockins.bandcamp.com/track/caribbean-bay" target="_blank" rel="noopener" data-cursor="Écouter" data-reveal>
+              <span class="player__cta">
+                <span class="player__btn" aria-hidden="true">
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg>
+                </span>
+                <span class="player__lbl"><span class="player__txt">Écouter le single</span><span class="player__sub">1 titre · 5 min</span></span>
+              </span>
+            </a>
+          </div>
+          <p class="player__note caption" aria-live="polite">Lecteur Bandcamp&nbsp;: rien n’est chargé, cookies compris, avant que vous lanciez l’écoute.</p>
+        </div>
+        <div class="release__body">
+          <p class="body" data-reveal>La première composition originale du groupe. <em>Caribbean Bay</em> embarque l’auditeur avec le pire équipage de pirates qui ait jamais navigué sur les sept mers. Une bière fraîche, et place à la danse et aux rires&nbsp;!</p>
+          <ol class="tracks" role="list">
+            <li><button class="track" type="button" data-t="1"><span class="track__n" aria-hidden="true"><span class="track__num">01</span></span><span class="track__t"><span class="sr-only">Écouter </span>Caribbean Bay</span><span class="track__d">5:09</span></button></li>
+          </ol>
+          <p class="release__meta" data-reveal><span>1 titre</span><span>5 min</span><span>Sorti le 25 mars 2022</span></p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--ghost" href="https://lockins.bandcamp.com/track/caribbean-bay" target="_blank" rel="noopener" data-cursor="Bandcamp">
+              <span data-roll>Acheter sur Bandcamp</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://open.spotify.com/intl-fr/album/0EUDWBhuYKvA184kl69wXB" target="_blank" rel="noopener" data-cursor="Spotify">
+              <span data-roll>Écouter sur Spotify</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+          <details class="credits" data-reveal>
+            <summary>Crédits<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <dl class="credits__list">
+              <div><dt>Pierre-Alexis Courty</dt><dd>Chant, guitare, bouzouki</dd></div>
+              <div><dt>Romain Courty</dt><dd>Chant, batterie, guiro macho</dd></div>
+              <div><dt>Elliott Stoltz</dt><dd>Chant, banjo, guitare</dd></div>
+              <div><dt>Invité</dt><dd>Elliot Langlois, contrebasse</dd></div>
+              <div><dt>Mixage et mastering</dt><dd>Urban Groove Studio</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2019 · DIRTY OLD TOWN ================= -->
+    <section class="release" id="dirty-old-town" aria-labelledby="t-town">
+      <div class="container release__grid">
+        <header class="release__head">
+          <p class="label" data-reveal>EP · 2019</p>
+          <h2 class="display" id="t-town" data-split>Dirty Old Town</h2>
+        </header>
+        <div class="release__media" data-sticky>
+          <div class="player viz" data-shape="town" data-bc="album=1574380359" data-name="Dirty Old Town">
+            <a class="player__start" href="https://lockins.bandcamp.com/album/dirty-old-town-ep" target="_blank" rel="noopener" data-cursor="Écouter" data-reveal>
+              <span class="player__cta">
+                <span class="player__btn" aria-hidden="true">
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__wave" viewBox="0 0 24 24"><path d="M12 3 19.8 16.5H4.2Z"/></svg>
+                  <svg class="player__play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg>
+                </span>
+                <span class="player__lbl"><span class="player__txt">Écouter l’EP</span><span class="player__sub">8 titres · 30 min</span></span>
+              </span>
+            </a>
+          </div>
+          <p class="player__note caption" aria-live="polite">Lecteur Bandcamp&nbsp;: rien n’est chargé, cookies compris, avant que vous lanciez l’écoute.</p>
+        </div>
+        <div class="release__body">
+          <p class="body" data-reveal>Le premier disque de Lockins, joué, enregistré et monté par le groupe lui-même&nbsp;: huit standards irlandais et écossais, de <em>Whiskey in the Jar</em> à <em>Loch Lomond,</em> avec Pierre Laffitte au violoncelle.</p>
+          <ol class="tracks" role="list">
+            <li><button class="track" type="button" data-t="1"><span class="track__n" aria-hidden="true"><span class="track__num">01</span></span><span class="track__t"><span class="sr-only">Écouter </span>Whiskey in the Jar</span><span class="track__d">3:52</span></button></li>
+            <li><button class="track" type="button" data-t="2"><span class="track__n" aria-hidden="true"><span class="track__num">02</span></span><span class="track__t"><span class="sr-only">Écouter </span>Phil the Fluter’s Ball</span><span class="track__d">3:01</span></button></li>
+            <li><button class="track" type="button" data-t="3"><span class="track__n" aria-hidden="true"><span class="track__num">03</span></span><span class="track__t"><span class="sr-only">Écouter </span>Wild Rover</span><span class="track__d">2:49</span></button></li>
+            <li><button class="track" type="button" data-t="4"><span class="track__n" aria-hidden="true"><span class="track__num">04</span></span><span class="track__t"><span class="sr-only">Écouter </span>The Town I Loved So Well</span><span class="track__d">5:56</span></button></li>
+            <li><button class="track" type="button" data-t="5"><span class="track__n" aria-hidden="true"><span class="track__num">05</span></span><span class="track__t"><span class="sr-only">Écouter </span>Scotland the Brave</span><span class="track__d">2:59</span></button></li>
+            <li><button class="track" type="button" data-t="6"><span class="track__n" aria-hidden="true"><span class="track__num">06</span></span><span class="track__t"><span class="sr-only">Écouter </span>Star of the County Down</span><span class="track__d">3:28</span></button></li>
+            <li><button class="track" type="button" data-t="7"><span class="track__n" aria-hidden="true"><span class="track__num">07</span></span><span class="track__t"><span class="sr-only">Écouter </span>Loch Lomond</span><span class="track__d">4:49</span></button></li>
+            <li><button class="track" type="button" data-t="8"><span class="track__n" aria-hidden="true"><span class="track__num">08</span></span><span class="track__t"><span class="sr-only">Écouter </span>Holy Ground</span><span class="track__d">3:09</span></button></li>
+          </ol>
+          <p class="release__meta" data-reveal><span>8 titres</span><span>30 min</span><span>Fait maison</span></p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--ghost" href="https://lockins.bandcamp.com/album/dirty-old-town-ep" target="_blank" rel="noopener" data-cursor="Bandcamp">
+              <span data-roll>Acheter sur Bandcamp</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://open.spotify.com/intl-fr/album/20QRGscaJC3beIztvA2Ed1" target="_blank" rel="noopener" data-cursor="Spotify">
+              <span data-roll>Écouter sur Spotify</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+          <details class="credits" data-reveal>
+            <summary>Crédits<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <dl class="credits__list">
+              <div><dt>Romain Courty</dt><dd>Chant, guitare, percussions</dd></div>
+              <div><dt>Pierre-Alexis Courty</dt><dd>Chant, guitare</dd></div>
+              <div><dt>Elliott Stoltz</dt><dd>Chant, banjo</dd></div>
+              <div><dt>Invité</dt><dd>Pierre Laffitte, violoncelle</dd></div>
+              <div><dt>Mastering</dt><dd>David Lafay</dd></div>
+            </dl>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCHAINEMENT ================= -->
+    <section class="section disco-next" id="prochainement">
+      <div class="container split">
+        <div class="split__text">
+          <p class="label" data-reveal>2026</p>
+          <h2 class="display" data-split>Le prochain est en route.</h2>
+          <p class="body" data-reveal>Un nouvel album studio est en préparation.</p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--primary" href="contact.html" data-magnetic data-cursor="Booking"><span data-roll>Programmer Lockins</span></a>
+            <a class="btn btn--ghost" href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-cursor="Bandcamp">
+              <span data-roll>Suivre Lockins sur Bandcamp</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="split__viz viz" data-shape="triquetra" aria-hidden="true"></div>
+      </div>
+    </section>
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="groupe.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">05 / 10</span></span>
+          <span class="page-next__title">Le groupe</span>
+          <span class="page-next__sub">Cinq musiciens et toutes nos scènes</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" aria-current="page" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

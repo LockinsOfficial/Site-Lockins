@@ -1,0 +1,7 @@
+# Lockins — consignes pour les moteurs de recherche
+User-agent: *
+Disallow: /admin/
+Disallow: /_archive/
+Disallow: /_captures-mobile/
+
+Sitemap: https://www.lockins.fr/sitemap.xml

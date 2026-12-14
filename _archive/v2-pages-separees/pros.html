@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js" data-theme="rouge">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pros : formules et fiche technique — Lockins</title>
+  <meta name="description" content="Programmer Lockins : les formules (trio acoustique, quintette, spectacle avec danseuses), les temps de jeu de 90 à 150 minutes, les instruments et la fiche technique.">
+  <meta name="theme-color" content="#0a0607">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Programmer Lockins : formules et fiche technique">
+  <meta property="og:description" content="Formules, temps de jeu, instruments et fiche technique de Lockins, pour les organisateurs et programmateurs.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <!-- Ambiance : data-theme="bleu" ou "rouge" ci-dessus ; ?theme=bleu dans l'adresse pour comparer -->
+  <script>(function (d) { d.classList.replace('no-js', 'js'); var t = /[?&]theme=(bleu|rouge)\b/.exec(location.search); if (t) d.setAttribute('data-theme', t[1]); })(document.documentElement);</script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/shapes.js" defer></script>
+  <script src="js/constellation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Constellation : un plan de scène, vu depuis la salle, puis une clé -->
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav">
+    <a class="nav__logo" href="index.html" aria-label="Lockins, page d’accueil">
+      <img src="assets/img/logo-taupe-800.webp" alt="Lockins" width="800" height="293">
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="index.html" data-roll>Le Lock In</a>
+      <a href="actualite.html" data-roll>Actualité</a>
+      <a href="calendrier.html" data-roll>Calendrier</a>
+      <a href="discographie.html" data-roll>Discographie</a>
+      <a href="groupe.html" data-roll>Le groupe</a>
+      <a href="medias.html" data-roll>Photos/Vidéos</a>
+      <a href="presse.html" data-roll>Presse</a>
+      <a href="pros.html" aria-current="page" data-roll>Pros</a>
+      <a href="boutique.html" data-roll>Boutique</a>
+    </nav>
+    <a class="btn nav__cta" href="contact.html" data-magnetic><span data-roll>Contact</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" data-native-scroll>
+    <nav class="menu__links" aria-label="Menu">
+      <a href="index.html"><span class="menu__n">01</span>Le Lock In</a>
+      <a href="actualite.html"><span class="menu__n">02</span>Actualité</a>
+      <a href="calendrier.html"><span class="menu__n">03</span>Calendrier</a>
+      <a href="discographie.html"><span class="menu__n">04</span>Discographie</a>
+      <a href="groupe.html"><span class="menu__n">05</span>Le groupe</a>
+      <a href="medias.html"><span class="menu__n">06</span>Photos & vidéos</a>
+      <a href="presse.html"><span class="menu__n">07</span>Presse</a>
+      <a href="pros.html" aria-current="page"><span class="menu__n">08</span>Pros</a>
+      <a href="boutique.html"><span class="menu__n">09</span>Boutique</a>
+      <a href="contact.html"><span class="menu__n">10</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a>
+      <a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+      <a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener">Spotify ↗</a>
+      <a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ================= HÉRO ================= -->
+    <section class="page-hero" id="top" aria-labelledby="page-titre">
+      <div class="container page-hero__grid">
+        <div class="page-hero__text">
+          <p class="label" data-hero-in>Pros · Organisateurs &amp; programmateurs</p>
+          <h1 class="display" id="page-titre" data-split>Accueillir Lockins.</h1>
+          <p class="body page-hero__lead" data-hero-in>Du trio acoustique au quintette des grandes scènes, de 90 à 150&nbsp;minutes de concert&nbsp;: les formules, les instruments et la fiche technique, réunis sur une page.</p>
+          <div class="actions" data-hero-in>
+            <a class="btn btn--primary" href="contact.html" data-magnetic data-cursor="Booking"><span data-roll>Nous programmer</span></a>
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-cursor="Rider">
+              <span data-roll>Fiche technique &amp; rider</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+          <ol class="page-index" role="list">
+            <li><a href="#formules"><span class="page-index__n">01</span><span class="page-index__t" data-roll>Les formules</span><span class="page-index__m">De 3 à 6 musiciens<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#duree"><span class="page-index__n">02</span><span class="page-index__t" data-roll>Temps de jeu</span><span class="page-index__m">90 à 150 min<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#instruments"><span class="page-index__n">03</span><span class="page-index__t" data-roll>Les instruments</span><span class="page-index__m">Cinq voix<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+            <li><a href="#technique"><span class="page-index__n">04</span><span class="page-index__t" data-roll>Fiche technique</span><span class="page-index__m">Formation 5-tet<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+          </ol>
+        </div>
+        <div class="page-hero__viz viz" data-shape="stage" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= LES FORMULES ================= -->
+    <section class="section formules" id="formules" aria-labelledby="t-formules">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Les formules</p>
+          <h2 class="display" id="t-formules" data-split>De 3 à 6 musiciens.</h2>
+          <p class="body muted" data-reveal>Né dans les pubs, à son meilleur sur les grandes scènes de festivals&nbsp;: Lockins se joue en petit comité comme en grand format.</p>
+        </div>
+        <div class="formules__grid">
+          <article class="formule" data-reveal>
+            <p class="formule__n">3<span>musiciens</span></p>
+            <h3 class="formule__t">Le trio acoustique</h3>
+            <p class="formule__who">Romain, Pierre-Alexis et Elliott, le trio fondateur.</p>
+            <p class="formule__txt">Le format né dans les pubs&nbsp;: des chansons dansantes, au plus près du public.</p>
+            <ul class="formule__list" role="list">
+              <li>Autonome en sonorisation</li>
+              <li>Concert de 1&nbsp;h&nbsp;30</li>
+            </ul>
+          </article>
+          <article class="formule" data-reveal>
+            <p class="formule__n">5<span>musiciens</span></p>
+            <h3 class="formule__t">Le quintette</h3>
+            <p class="formule__who">Romain, Pierre-Alexis et Elliott, rejoints par Steph à la contrebasse et Hugo au violon.</p>
+            <p class="formule__txt">La formation complète, celle des grandes scènes de festivals.</p>
+            <ul class="formule__list" role="list">
+              <li>Concert de 90, 120 ou 150&nbsp;min</li>
+              <li>Son et lumière fournis par l’organisateur</li>
+              <li>Fiche technique et rider complets</li>
+            </ul>
+          </article>
+          <article class="formule" data-reveal>
+            <p class="formule__n">+<span>danseuses</span></p>
+            <h3 class="formule__t">Le spectacle clés en main</h3>
+            <p class="formule__who">Les musiciens de Lockins, accompagnés de danseuses.</p>
+            <p class="formule__txt">Un spectacle complet, prêt à jouer. Écrivez-nous pour en recevoir le détail.</p>
+          </article>
+        </div>
+        <p class="note formules__note" data-reveal><svg class="tri tri--gold" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 19.5H3Z"/></svg><span>De 3 à 6 musiciens sur scène, selon la formule. <a href="contact.html">Écrivez-nous pour en parler.</a></span></p>
+      </div>
+    </section>
+
+    <!-- ================= TEMPS DE JEU ================= -->
+    <section class="section temps" id="duree" aria-labelledby="t-duree">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Temps de jeu</p>
+          <h2 class="display" id="t-duree" data-split>90, 120 ou 150&nbsp;minutes.</h2>
+        </div>
+        <!-- --w : longueur de la barre, 150 min = 1 -->
+        <div class="durees" data-durees>
+          <div class="duree" style="--w: .6"><span class="duree__v">90′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">1&nbsp;h&nbsp;30</span></div>
+          <div class="duree" style="--w: .8"><span class="duree__v">120′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">2&nbsp;h</span></div>
+          <div class="duree" style="--w: 1"><span class="duree__v">150′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">2&nbsp;h&nbsp;30</span></div>
+        </div>
+        <p class="body muted duree__note" data-reveal>Concert et rappel compris&nbsp;: la durée est convenue à la signature du contrat. Si plusieurs formations se succèdent, prévoir au moins 15&nbsp;minutes de changement de plateau.</p>
+      </div>
+    </section>
+
+    <!-- ================= LES INSTRUMENTS ================= -->
+    <section class="section instruments" id="instruments" aria-labelledby="t-instruments">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Les instruments</p>
+          <h2 class="display" id="t-instruments" data-split>Cinq musiciens, cinq voix.</h2>
+        </div>
+        <ul class="lineup" role="list">
+          <li class="lineup__p" data-reveal><p class="lineup__name">Romain</p><p class="lineup__inst">Batterie, bodhrán, percussions</p><p class="lineup__voice">Chant lead</p></li>
+          <li class="lineup__p" data-reveal><p class="lineup__name">Pierre-Alexis</p><p class="lineup__inst">Guitare, bouzouki</p><p class="lineup__voice">Chant lead</p></li>
+          <li class="lineup__p" data-reveal><p class="lineup__name">Elliott</p><p class="lineup__inst">Banjo, mandoline</p><p class="lineup__voice">Chant</p></li>
+          <li class="lineup__p" data-reveal><p class="lineup__name">Steph</p><p class="lineup__inst">Contrebasse</p><p class="lineup__voice">Chœurs</p></li>
+          <li class="lineup__p" data-reveal><p class="lineup__name">Hugo</p><p class="lineup__inst">Violon</p><p class="lineup__voice">Chœurs</p></li>
+        </ul>
+        <p class="caption lineup__note" data-reveal>Le groupe fournit ses instruments et leurs câbles&nbsp;; micros, pieds, DI, retours et façade sont fournis par le sonorisateur. Batteur gaucher, kit monté en miroir. Tout le détail est dans la fiche technique.</p>
+      </div>
+    </section>
+
+    <!-- ================= FICHE TECHNIQUE ================= -->
+    <section class="section pro" id="technique">
+      <div class="container">
+        <div class="head">
+          <p class="label" data-reveal>Infos techniques · Formation 5-tet</p>
+          <h2 class="display" data-split>Ce qu’il faut prévoir.</h2>
+        </div>
+        <div class="pro__grid">
+          <dl class="specs">
+            <div class="spec"><dt>Scène minimum</dt><dd>8&nbsp;m d’ouverture × 4&nbsp;m de profondeur</dd></div>
+            <div class="spec"><dt>Plateau</dt><dd>En formule complète, 4 musiciens debout, batteur assis (gaucher)</dd></div>
+            <div class="spec"><dt>Patch</dt><dd>19 lignes · 7 circuits de retours (IEM et wedges)</dd></div>
+            <div class="spec"><dt>Électricité</dt><dd>2 prises 230&nbsp;V sur scène</dd></div>
+            <div class="spec"><dt>Durée</dt><dd>90, 120 ou 150&nbsp;min selon contrat</dd></div>
+            <div class="spec"><dt>Changement de plateau</dt><dd>15&nbsp;min minimum</dd></div>
+            <div class="spec"><dt>Merchandising</dt><dd>emplacement de 2 × 1&nbsp;m près de la scène</dd></div>
+            <div class="spec"><dt>Véhicule</dt><dd>5,4 × 2,3&nbsp;m, 2&nbsp;m de haut · parking près de la scène</dd></div>
+          </dl>
+          <div class="pro__side">
+            <p class="h-xs" data-reveal>Le groupe tourne sans technicien.</p>
+            <p class="body muted" data-reveal>Sonorisation complète, ingénieur du son, éclairage et régisseur lumière sont à prévoir par l’organisateur.</p>
+            <ol class="timeline">
+              <li><span class="timeline__v">25′</span><span class="timeline__l">Déchargement</span></li>
+              <li><span class="timeline__v">60′</span><span class="timeline__l">Installation</span></li>
+              <li><span class="timeline__v">60′</span><span class="timeline__l">Balance</span></li>
+              <li><span class="timeline__v">90–150′</span><span class="timeline__l">Concert</span></li>
+            </ol>
+            <p class="caption" data-reveal>Le détail du patch, le plan de scène, les loges et le catering sont dans la fiche technique et le rider (version&nbsp;4, octobre&nbsp;2026).</p>
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-cursor="Rider" data-reveal>
+              <span data-roll>Fiche technique &amp; rider</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAMMER LOCKINS ================= -->
+    <section class="section pros-cta" id="programmer" aria-labelledby="t-programmer">
+      <div class="container split">
+        <div class="split__text">
+          <p class="label" data-reveal>Booking</p>
+          <h2 class="display" id="t-programmer" data-split>Programmer Lockins.</h2>
+          <p class="body" data-reveal>Booking et management&nbsp;: Romain Courty et Pierre-Alexis Courty. Régie technique&nbsp;: Elliott Stoltz.</p>
+          <div class="actions" data-reveal>
+            <a class="btn btn--primary" href="contact.html" data-magnetic data-cursor="Booking"><span data-roll>Nous programmer</span></a>
+            <a class="btn btn--ghost" href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-cursor="Rider">
+              <span data-roll>Fiche technique &amp; rider</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="split__viz viz" data-shape="key" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= À SUIVRE ================= -->
+    <nav class="page-next" aria-label="Page suivante">
+      <div class="container">
+        <a class="page-next__link" href="boutique.html" data-reveal data-cursor="Suivant">
+          <span class="page-next__meta"><span class="label">À suivre</span><span class="page-next__n">09 / 10</span></span>
+          <span class="page-next__title">Boutique</span>
+          <span class="page-next__sub">Bientôt en ligne</span>
+          <svg class="ico page-next__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </main>
+
+  <!-- ================= PIED DE PAGE ================= -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__col footer__col--nav">
+        <p class="label">Naviguer</p>
+        <ul role="list">
+          <li><a href="index.html" data-roll>Le Lock In</a></li>
+          <li><a href="actualite.html" data-roll>Actualité</a></li>
+          <li><a href="calendrier.html" data-roll>Calendrier</a></li>
+          <li><a href="discographie.html" data-roll>Discographie</a></li>
+          <li><a href="groupe.html" data-roll>Le groupe</a></li>
+          <li><a href="medias.html" data-roll>Photos & vidéos</a></li>
+          <li><a href="presse.html" data-roll>Presse</a></li>
+          <li><a href="pros.html" aria-current="page" data-roll>Pros</a></li>
+          <li><a href="boutique.html" data-roll>Boutique</a></li>
+          <li><a href="contact.html" data-roll>Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Écouter</p>
+        <ul role="list">
+          <li><a href="https://lockins.bandcamp.com/" target="_blank" rel="noopener" data-roll>Bandcamp</a></li>
+          <li><a href="https://open.spotify.com/intl-fr/artist/0TbxkrEcMk4U4F22kGhDen" target="_blank" rel="noopener" data-roll>Spotify</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Suivre</p>
+        <ul role="list">
+          <li><a href="https://www.instagram.com/lockinsofficial/" target="_blank" rel="noopener" data-roll>Instagram</a></li>
+          <li><a href="https://www.facebook.com/LockInsOfficial" target="_blank" rel="noopener" data-roll>Facebook</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="label">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:lockinsofficial@gmail.com">lockinsofficial@gmail.com</a></li>
+          <li><a href="https://drive.google.com/file/d/19OIKC_bzcbvccWnPLV5bpDe2F7hGT3Zj/view?usp=sharing" target="_blank" rel="noopener" data-roll>Fiche technique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__logo"><img src="assets/img/logo-taupe.webp" alt="Lockins" width="2000" height="732" loading="lazy" decoding="async"></div>
+    <div class="container footer__bottom">
+      <span>© 2026 Lockins · Néo-folk celtique</span>
+      <a class="footer__top" href="#top"><span data-roll>Retour en haut</span> ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

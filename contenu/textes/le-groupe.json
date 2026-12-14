@@ -1,0 +1,22 @@
+{
+  "entete": {
+    "etiquette": "Le groupe",
+    "titre": "Cinq musiciens.",
+    "texte": "À la barre : Romain, Pierre-Alexis et Elliott, rejoints par Steph et Hugo. Ensemble, ils naviguent entre ballades irlandaises, jigs endiablées et reels virevoltants."
+  },
+  "musiciens": {
+    "etiquette": "Les musiciens",
+    "titre": "Qui joue quoi."
+  },
+  "scenes": {
+    "etiquette": "Scènes",
+    "titre": "Ils ont accueilli Lockins.",
+    "texte": "35 à 45 concerts par an, en France et en Europe."
+  },
+  "presse": {
+    "etiquette": "Revue de presse",
+    "titre": "Ils parlent de nous…",
+    "texte": "Et de ces scènes, on garde aussi quelques traces écrites. Presse régionale, radios suisses et jusqu’à un webzine australien : 35 articles et annonces depuis 2022.",
+    "etiquette_2": "À la une"
+  }
+}

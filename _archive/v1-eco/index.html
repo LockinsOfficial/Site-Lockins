@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockins — Néo-folk celtique</title>
+  <meta name="description" content="Lockins, groupe de néo-folk celtique. Nouvel album « Tan », tournée 2027 « La roue de l'année », univers et contacts.">
+  <meta name="theme-color" content="#0f111a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lockins — Néo-folk celtique">
+  <meta property="og:description" content="Chants des landes, des pierres et des marées.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:opsz,wght@14..32,400&family=Manrope:wght@400&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ PRÉCHARGEMENT ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__center">
+      <svg class="loader__ogham" data-ogham="LOCKINS" data-ogham-dir="h"></svg>
+      <p class="loader__word mono">Lockins</p>
+    </div>
+    <div class="loader__foot mono">
+      <span>Néo-folk celtique</span>
+      <span class="loader__count">000</span>
+    </div>
+  </div>
+
+  <!-- ============ CURSEUR / GRAIN / PROGRESSION ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span><span class="progress__mark"></span></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Lockins — retour en haut">
+      <span data-roll>Lockins</span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#musique"><span class="nav__num">01</span><span data-roll>Musique</span></a>
+      <a href="#univers"><span class="nav__num">02</span><span data-roll>Univers</span></a>
+      <a href="#groupe"><span class="nav__num">03</span><span data-roll>Le groupe</span></a>
+      <a href="#concerts"><span class="nav__num">04</span><span data-roll>Concerts</span></a>
+      <a href="#contact"><span class="nav__num">05</span><span data-roll>Contact</span></a>
+    </nav>
+    <div class="nav__actions">
+      <button class="sound" type="button" aria-pressed="false" data-cursor="Ambiance">
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound__label">Son</span><span class="sound__state">off</span>
+      </button>
+      <a class="btn btn--ghost nav__cta" href="#concerts" data-magnetic><span data-roll>Billetterie</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu plein écran (mobile) -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links" aria-label="Menu">
+      <a href="#musique"><span class="mono">01</span>Musique</a>
+      <a href="#univers"><span class="mono">02</span>Univers</a>
+      <a href="#groupe"><span class="mono">03</span>Le groupe</a>
+      <a href="#concerts"><span class="mono">04</span>Concerts</a>
+      <a href="#contact"><span class="mono">05</span>Contact</a>
+    </nav>
+    <div class="menu__foot mono">
+      <span>Néo-folk celtique</span>
+      <svg class="menu__ogham" data-ogham="LOCKINS" data-ogham-dir="h"></svg>
+    </div>
+  </div>
+
+  <main id="contenu">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-label="Lockins — accueil">
+      <div class="hero__stage">
+        <canvas class="hero__canvas hero__canvas--bg" aria-hidden="true"></canvas>
+
+        <h1 class="hero__word" aria-label="Lockins">
+          <span class="hero__letter" aria-hidden="true"><span>L</span></span><span class="hero__letter" aria-hidden="true"><span>o</span></span><span class="hero__letter" aria-hidden="true"><span>c</span></span><span class="hero__letter" aria-hidden="true"><span>k</span></span><span class="hero__letter" aria-hidden="true"><span>i</span></span><span class="hero__letter" aria-hidden="true"><span>n</span></span><span class="hero__letter" aria-hidden="true"><span>s</span></span>
+        </h1>
+
+        <canvas class="hero__canvas hero__canvas--fg" aria-hidden="true"></canvas>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__ui">
+          <div class="hero__top">
+            <div class="hero__intro">
+              <p class="eyebrow eyebrow--dark" data-hero-in>Néo-folk celtique</p>
+              <p class="hero__tagline" data-split data-hero-in>Chants des landes, des pierres et des marées.</p>
+            </div>
+            <dl class="hero__meta mono" data-hero-in>
+              <div><dt>Ciel</dt><dd class="js-moon">Lune —</dd></div>
+              <div><dt>Album</dt><dd>« Tan » · 01.02.2027</dd></div>
+              <div><dt>Tournée</dt><dd>La roue de l'année</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero__bottom" data-hero-in>
+            <a class="btn btn--arrow" href="#musique" data-magnetic data-cursor="Écouter">
+              <span data-roll>Écouter « Tan »</span><i class="mark" aria-hidden="true"></i>
+            </a>
+            <a class="hero__scroll mono" href="#manifeste">
+              <span>(Défiler)</span><span class="hero__scroll-line" aria-hidden="true"></span>
+            </a>
+            <p class="hero__year mono">MMXXVII</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTE ============ -->
+    <section class="manifesto band band--light" id="manifeste" aria-labelledby="manifeste-title">
+      <div class="container">
+        <div class="manifesto__head">
+          <p class="eyebrow" data-reveal>001 — Manifeste</p>
+          <svg class="symbol manifesto__symbol" data-symbol="triskele" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+        </div>
+        <h2 class="sr-only" id="manifeste-title">Manifeste</h2>
+        <p class="manifesto__text" data-scrub>
+          Lockins joue la musique des landes, des tourbières et des côtes battues par le vent. Harpes, cornemuses, tambours et voix y croisent des textures d'aujourd'hui — pour faire résonner, ici et maintenant, ce qui murmure depuis toujours.
+        </p>
+        <div class="manifesto__foot">
+          <p class="manifesto__aside" data-reveal>
+            Né autour d'un feu de Samhain, le groupe compose des chants comme on bâtit un cercle de pierres&nbsp;: lentement, à plusieurs, en écoutant le paysage.
+          </p>
+          <!-- ✎ À MODIFIER : chiffres du groupe -->
+          <ul class="stats">
+            <li class="stat" data-reveal><span class="stat__num" data-count="5">00</span><span class="stat__label mono">Musiciens</span></li>
+            <li class="stat" data-reveal style="--d:.1s"><span class="stat__num" data-count="14">00</span><span class="stat__label mono">Instruments</span></li>
+            <li class="stat" data-reveal style="--d:.2s"><span class="stat__num" data-count="120" data-suffix="+">00</span><span class="stat__label mono">Concerts</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANDEAU DÉFILANT ============ -->
+    <section class="marquee band band--black" aria-hidden="true">
+      <div class="marquee__row" data-speed="1">
+        <div class="marquee__track">
+          <span>Néo-folk</span><i class="mark"></i><span>Celtique</span><svg class="symbol marquee__sym" data-symbol="triskele" data-stroke="2" viewBox="-100 -100 200 200"></svg><span>Transe</span><i class="mark"></i><span>Rituel</span><svg class="symbol marquee__sym" data-symbol="triskele" data-stroke="2" viewBox="-100 -100 200 200"></svg>
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--outline" data-speed="-1">
+        <div class="marquee__track">
+          <span>Bourdon</span><i class="mark"></i><span>Brume</span><svg class="symbol marquee__sym" data-symbol="awen" data-stroke="2" viewBox="-100 -100 200 200"></svg><span>Landes</span><i class="mark"></i><span>Marées</span><svg class="symbol marquee__sym" data-symbol="awen" data-stroke="2" viewBox="-100 -100 200 200"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MUSIQUE ============ -->
+    <section class="music band band--ash" id="musique" aria-labelledby="musique-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-reveal>002 — Nouvel album</p>
+          <h2 class="display" id="musique-title" data-split>Troisième chapitre&nbsp;: le feu.</h2>
+        </header>
+
+        <!-- ✎ À MODIFIER : album à la une -->
+        <article class="album">
+          <div class="album__visual" data-reveal>
+            <div class="cover cover--xl" data-cover="tan" data-tilt data-cursor="Écouter">
+              <canvas aria-hidden="true"></canvas>
+              <div class="cover__ui">
+                <span class="mono">Lockins</span><span class="mono">III</span>
+                <span class="cover__title">Tan</span><span class="mono">2027</span>
+              </div>
+              <span class="cover__glare" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="album__info">
+            <p class="eyebrow" data-reveal>Album · 9 titres · Sortie le 01.02.2027</p>
+            <h3 class="album__title" data-split>Tan</h3>
+            <p class="album__desc" data-reveal>
+              « Tan » signifie <em>feu</em> en breton. Neuf chants enregistrés en pleine lande, autour d'un feu de tourbe&nbsp;: une transe percussive tenue par le bourdon des cornemuses, traversée de harpes et de voix.
+            </p>
+
+            <div class="countdown" data-release="2027-02-01T00:00:00+01:00" data-reveal>
+              <span class="countdown__label mono">Sortie dans</span>
+              <div class="countdown__grid">
+                <div><span class="countdown__num" data-cd="d">00</span><span class="mono">jours</span></div>
+                <div><span class="countdown__num" data-cd="h">00</span><span class="mono">heures</span></div>
+                <div><span class="countdown__num" data-cd="m">00</span><span class="mono">min</span></div>
+                <div><span class="countdown__num" data-cd="s">00</span><span class="mono">sec</span></div>
+              </div>
+            </div>
+
+            <ol class="tracks">
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">01</span><span class="track__title">Kan an Tan</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">4:48</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">02</span><span class="track__title">Les Pierres levées</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">5:12</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">03</span><span class="track__title">Beltaine</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">4:05</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">04</span><span class="track__title">Brume sur l'Aven</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">6:21</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">05</span><span class="track__title">La Danse des cendres</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">3:58</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">06</span><span class="track__title">Avel Vras</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">5:34</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">07</span><span class="track__title">Nuit de Samhain</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">7:02</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">08</span><span class="track__title">Le Chant de la tourbière</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">4:41</span></a></li>
+              <li class="track" data-reveal><a href="#" data-cursor="Écouter"><span class="track__num mono">09</span><span class="track__title">Dernier feu</span><span class="track__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="track__time mono">6:15</span></a></li>
+            </ol>
+
+            <div class="album__actions" data-reveal>
+              <a class="btn btn--solid" href="#" data-magnetic><span data-roll>Précommander</span><i class="mark" aria-hidden="true"></i></a>
+              <ul class="platforms mono">
+                <li><a class="link" href="#">Spotify</a></li>
+                <li><a class="link" href="#">Bandcamp</a></li>
+                <li><a class="link" href="#">Deezer</a></li>
+                <li><a class="link" href="#">Apple Music</a></li>
+                <li><a class="link" href="#">YouTube</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- ✎ À MODIFIER : discographie -->
+        <div class="disco">
+          <div class="disco__head">
+            <p class="eyebrow" data-reveal>Discographie</p>
+            <span class="mono disco__count" data-reveal>(03)</span>
+          </div>
+          <ul class="disco__grid">
+            <li data-reveal>
+              <a class="release" href="#" data-cursor="Écouter">
+                <div class="cover" data-cover="samhain">
+                  <canvas aria-hidden="true"></canvas>
+                  <div class="cover__ui"><span class="mono">Lockins</span><span class="mono">S</span><span class="cover__title">Samhain</span><span class="mono">2025</span></div>
+                </div>
+                <div class="release__meta">
+                  <span class="mono">2025 — Single</span>
+                  <h3 class="release__title"><span data-roll>Samhain</span></h3>
+                  <span class="release__arrow" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            </li>
+            <li data-reveal style="--d:.1s">
+              <a class="release" href="#" data-cursor="Écouter">
+                <div class="cover" data-cover="mor">
+                  <canvas aria-hidden="true"></canvas>
+                  <div class="cover__ui"><span class="mono">Lockins</span><span class="mono">II</span><span class="cover__title">Mor</span><span class="mono">2024</span></div>
+                </div>
+                <div class="release__meta">
+                  <span class="mono">2024 — Album</span>
+                  <h3 class="release__title"><span data-roll>Mor</span></h3>
+                  <span class="release__arrow" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            </li>
+            <li data-reveal style="--d:.2s">
+              <a class="release" href="#" data-cursor="Écouter">
+                <div class="cover" data-cover="avel">
+                  <canvas aria-hidden="true"></canvas>
+                  <div class="cover__ui"><span class="mono">Lockins</span><span class="mono">I</span><span class="cover__title">Avel</span><span class="mono">2022</span></div>
+                </div>
+                <div class="release__meta">
+                  <span class="mono">2022 — EP</span>
+                  <h3 class="release__title"><span data-roll>Avel</span></h3>
+                  <span class="release__arrow" aria-hidden="true">↗</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UNIVERS (défilement horizontal) ============ -->
+    <section class="elements band band--dark" id="univers" aria-labelledby="univers-title">
+      <div class="elements__stage">
+        <div class="elements__head">
+          <p class="eyebrow eyebrow--dark">003 — Univers</p>
+          <div class="elements__progress mono" aria-hidden="true">
+            <span class="elements__current">00</span><span>/ 04</span>
+            <span class="elements__bar"><i></i></span>
+          </div>
+        </div>
+
+        <div class="elements__track">
+          <article class="element element--intro">
+            <h2 class="display" id="univers-title" data-split>Quatre éléments, un seul cercle.</h2>
+            <p class="element__lead" data-reveal>
+              Chaque morceau de Lockins naît d'un élément. La terre donne le rythme, le vent porte le souffle, l'eau tisse les cordes et le feu libère la voix.
+            </p>
+            <p class="element__hint mono" data-reveal>Faire défiler <span aria-hidden="true">→</span></p>
+          </article>
+
+          <article class="element" data-element>
+            <span class="element__ghost" aria-hidden="true">Douar</span>
+            <div class="element__symbol"><svg class="symbol" data-symbol="cromlech" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
+            <div class="element__text">
+              <span class="element__num mono">I — Douar</span>
+              <h3 class="element__name">Terre</h3>
+              <p class="element__sub mono">Le battement</p>
+              <p class="element__desc">Les tambours sur cadre ouvrent la marche&nbsp;: un pouls lent et tellurique, celui des processions et des danses en cercle.</p>
+              <ul class="element__inst mono"><li>Bodhrán</li><li>Tambours sur cadre</li><li>Davul</li></ul>
+            </div>
+          </article>
+
+          <article class="element" data-element>
+            <span class="element__ghost" aria-hidden="true">Avel</span>
+            <div class="element__symbol"><svg class="symbol" data-symbol="awen" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
+            <div class="element__text">
+              <span class="element__num mono">II — Avel</span>
+              <h3 class="element__name">Vent</h3>
+              <p class="element__sub mono">Le souffle</p>
+              <p class="element__desc">Cornemuses et flûtes tiennent le bourdon, cette note sans fin sur laquelle tout le reste vient se poser.</p>
+              <ul class="element__inst mono"><li>Cornemuse</li><li>Low whistle</li><li>Bombarde</li></ul>
+            </div>
+          </article>
+
+          <article class="element" data-element>
+            <span class="element__ghost" aria-hidden="true">Mor</span>
+            <div class="element__symbol"><svg class="symbol" data-symbol="triskele" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
+            <div class="element__text">
+              <span class="element__num mono">III — Mor</span>
+              <h3 class="element__name">Eau</h3>
+              <p class="element__sub mono">Les cordes</p>
+              <p class="element__desc">Harpe, nyckelharpa et vielle à roue tissent des motifs qui montent et refluent comme la marée.</p>
+              <ul class="element__inst mono"><li>Harpe celtique</li><li>Nyckelharpa</li><li>Vielle à roue</li></ul>
+            </div>
+          </article>
+
+          <article class="element" data-element>
+            <span class="element__ghost" aria-hidden="true">Tan</span>
+            <div class="element__symbol"><svg class="symbol" data-symbol="triquetra" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
+            <div class="element__text">
+              <span class="element__num mono">IV — Tan</span>
+              <h3 class="element__name">Feu</h3>
+              <p class="element__sub mono">La voix</p>
+              <p class="element__desc">Chants à plusieurs voix, chœurs et chant de gorge&nbsp;: le feu qui rassemble, et qui transforme.</p>
+              <ul class="element__inst mono"><li>Voix</li><li>Chœurs</li><li>Chant de gorge</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LE GROUPE ============ -->
+    <section class="members-section band band--light" id="groupe" aria-labelledby="groupe-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal>004 — Le groupe</p>
+            <h2 class="display" id="groupe-title" data-split>Cinq voix, un même feu.</h2>
+          </div>
+          <p class="section-head__aside" data-reveal>
+            Chaque prénom est gravé en ogham, l'alphabet des pierres levées de l'Irlande ancienne. Survolez une carte pour le voir s'inscrire.
+          </p>
+        </header>
+
+        <!-- ✎ À MODIFIER : membres (l'ogham se met à jour tout seul via data-ogham) -->
+        <ul class="members">
+          <li class="member" tabindex="0" data-reveal>
+            <span class="member__num mono">01</span>
+            <svg class="member__ogham" data-ogham="Maëlys" data-ogham-dir="v" aria-hidden="true"></svg>
+            <div class="member__body">
+              <h3 class="member__name"><span data-roll>Maëlys</span></h3>
+              <p class="member__role mono"><i class="mark" aria-hidden="true"></i>Voix &amp; harpe celtique</p>
+            </div>
+          </li>
+          <li class="member" tabindex="0" data-reveal style="--d:.08s">
+            <span class="member__num mono">02</span>
+            <svg class="member__ogham" data-ogham="Ewen" data-ogham-dir="v" aria-hidden="true"></svg>
+            <div class="member__body">
+              <h3 class="member__name"><span data-roll>Ewen</span></h3>
+              <p class="member__role mono"><i class="mark" aria-hidden="true"></i>Cornemuse &amp; low whistle</p>
+            </div>
+          </li>
+          <li class="member" tabindex="0" data-reveal style="--d:.16s">
+            <span class="member__num mono">03</span>
+            <svg class="member__ogham" data-ogham="Rozenn" data-ogham-dir="v" aria-hidden="true"></svg>
+            <div class="member__body">
+              <h3 class="member__name"><span data-roll>Rozenn</span></h3>
+              <p class="member__role mono"><i class="mark" aria-hidden="true"></i>Nyckelharpa &amp; violon</p>
+            </div>
+          </li>
+          <li class="member" tabindex="0" data-reveal style="--d:.24s">
+            <span class="member__num mono">04</span>
+            <svg class="member__ogham" data-ogham="Tanguy" data-ogham-dir="v" aria-hidden="true"></svg>
+            <div class="member__body">
+              <h3 class="member__name"><span data-roll>Tanguy</span></h3>
+              <p class="member__role mono"><i class="mark" aria-hidden="true"></i>Bodhrán &amp; percussions</p>
+            </div>
+          </li>
+          <li class="member" tabindex="0" data-reveal style="--d:.32s">
+            <span class="member__num mono">05</span>
+            <svg class="member__ogham" data-ogham="Gwenn" data-ogham-dir="v" aria-hidden="true"></svg>
+            <div class="member__body">
+              <h3 class="member__name"><span data-roll>Gwenn</span></h3>
+              <p class="member__role mono"><i class="mark" aria-hidden="true"></i>Vielle à roue &amp; chœurs</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONCERTS ============ -->
+    <section class="tour band band--dark" id="concerts" aria-labelledby="concerts-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal>005 — Concerts</p>
+            <h2 class="display" id="concerts-title" data-split>La roue de l'année.</h2>
+          </div>
+          <p class="section-head__aside" data-reveal>
+            Tournée 2027&nbsp;: six nuits calées sur les grandes fêtes du calendrier celtique, du retour de la lumière à la nuit de Samhain.
+          </p>
+        </header>
+
+        <!-- ✎ À MODIFIER : dates (data-fest et data-desc alimentent l'aperçu au survol) -->
+        <ul class="dates">
+          <li class="date" data-reveal data-fest="Imbolc" data-desc="Le retour de la lumière, fête de Brigid.">
+            <a href="#" class="date__link" data-cursor="Billets">
+              <span class="date__day mono">01.02.27</span>
+              <span class="date__fest mono">Imbolc</span>
+              <span class="date__city"><span data-roll>Rennes</span></span>
+              <span class="date__venue">Le Cercle de Pierre <em class="mono">FR</em></span>
+              <span class="date__status"><span class="pill">Billets</span><i class="mark" aria-hidden="true"></i></span>
+            </a>
+          </li>
+          <li class="date" data-reveal data-fest="Équinoxe" data-desc="L'équilibre parfait du jour et de la nuit.">
+            <a href="#" class="date__link" data-cursor="Billets">
+              <span class="date__day mono">20.03.27</span>
+              <span class="date__fest mono">Équinoxe</span>
+              <span class="date__city"><span data-roll>Paris</span></span>
+              <span class="date__venue">La Nef des Brumes <em class="mono">FR</em></span>
+              <span class="date__status"><span class="pill">Billets</span><i class="mark" aria-hidden="true"></i></span>
+            </a>
+          </li>
+          <li class="date is-soldout" data-reveal data-fest="Beltaine" data-desc="Les grands feux de mai, l'été qui s'allume.">
+            <a href="#" class="date__link" data-cursor="Complet">
+              <span class="date__day mono">30.04.27</span>
+              <span class="date__fest mono">Beltaine</span>
+              <span class="date__city"><span data-roll>Brest</span></span>
+              <span class="date__venue">Halle des Marées <em class="mono">FR</em></span>
+              <span class="date__status"><span class="pill">Complet</span></span>
+            </a>
+          </li>
+          <li class="date" data-reveal data-fest="Solstice" data-desc="Le jour le plus long, la nuit la plus courte.">
+            <a href="#" class="date__link" data-cursor="Billets">
+              <span class="date__day mono">21.06.27</span>
+              <span class="date__fest mono">Solstice</span>
+              <span class="date__city"><span data-roll>Bruxelles</span></span>
+              <span class="date__venue">Le Grand Chêne <em class="mono">BE</em></span>
+              <span class="date__status"><span class="pill">Billets</span><i class="mark" aria-hidden="true"></i></span>
+            </a>
+          </li>
+          <li class="date" data-reveal data-fest="Lughnasadh" data-desc="La fête des moissons, en l'honneur de Lug.">
+            <a href="#" class="date__link" data-cursor="Bientôt">
+              <span class="date__day mono">01.08.27</span>
+              <span class="date__fest mono">Lughnasadh</span>
+              <span class="date__city"><span data-roll>Galway</span></span>
+              <span class="date__venue">Quayside Hall <em class="mono">IE</em></span>
+              <span class="date__status"><span class="pill pill--muted">Bientôt</span></span>
+            </a>
+          </li>
+          <li class="date" data-reveal data-fest="Samhain" data-desc="Le nouvel an celte, quand s'ouvre le passage entre les mondes.">
+            <a href="#" class="date__link" data-cursor="Bientôt">
+              <span class="date__day mono">31.10.27</span>
+              <span class="date__fest mono">Samhain</span>
+              <span class="date__city"><span data-roll>Édimbourg</span></span>
+              <span class="date__venue">The Old Kirk <em class="mono">UK</em></span>
+              <span class="date__status"><span class="pill pill--muted">Bientôt</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Aperçu qui suit le curseur -->
+      <div class="tour__preview" aria-hidden="true">
+        <svg class="tour__wheel" viewBox="-50 -50 100 100"></svg>
+        <span class="tour__fest mono"></span>
+        <span class="tour__desc"></span>
+      </div>
+    </section>
+
+    <!-- ============ LE CERCLE / CONTACT ============ -->
+    <section class="circle band band--light" id="contact" aria-labelledby="contact-title">
+      <div class="container circle__grid">
+        <div class="circle__main">
+          <p class="eyebrow" data-reveal>006 — Le cercle</p>
+          <h2 class="display" id="contact-title" data-split>Rejoindre le cercle.</h2>
+          <p class="circle__lead" data-reveal>
+            Nouvelles du groupe, dates en avant-première et quelques secrets d'enregistrement. Une lettre par saison, jamais plus.
+          </p>
+
+          <!-- ✎ À CONNECTER : votre service d'e-mailing (Brevo, Mailchimp…) -->
+          <form class="newsletter" novalidate data-reveal>
+            <label class="sr-only" for="nl-email">Adresse e-mail</label>
+            <input class="field" id="nl-email" name="email" type="email" placeholder="votre@adresse.fr" autocomplete="email" required>
+            <button class="btn btn--solid" type="submit" data-magnetic><span data-roll>S'inscrire</span><i class="mark" aria-hidden="true"></i></button>
+            <p class="newsletter__msg mono" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- ✎ À MODIFIER : contacts -->
+          <dl class="contacts" data-reveal>
+            <div><dt class="mono">Booking</dt><dd><a class="link" href="mailto:booking@lockins.fr">booking@lockins.fr</a></dd></div>
+            <div><dt class="mono">Presse</dt><dd><a class="link" href="mailto:presse@lockins.fr">presse@lockins.fr</a></dd></div>
+            <div><dt class="mono">Le groupe</dt><dd><a class="link" href="mailto:contact@lockins.fr">contact@lockins.fr</a></dd></div>
+          </dl>
+        </div>
+
+        <div class="stone" data-reveal>
+          <div class="stone__head">
+            <p class="eyebrow">Gravez votre prénom</p>
+            <p class="stone__hint mono">en ogham, sur la pierre</p>
+          </div>
+          <div class="stone__art">
+            <svg class="stone__svg" viewBox="0 0 300 420" aria-hidden="true">
+              <path class="stone__shape" d="M96 404 C 88 330, 80 250, 92 170 C 100 112, 118 58, 150 30 C 172 14, 196 24, 206 52 C 222 98, 226 170, 222 240 C 218 310, 214 360, 212 404"/>
+              <path class="stone__ground" d="M20 404 H 280"/>
+              <g class="stone__inscription"></g>
+            </svg>
+          </div>
+          <label class="sr-only" for="ogham-input">Votre prénom</label>
+          <input class="field stone__input" id="ogham-input" type="text" maxlength="14" value="Lockins" autocomplete="off" spellcheck="false">
+          <p class="stone__translit mono" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="footer band band--black">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <p class="footer__label mono">Naviguer</p>
+        <ul>
+          <li><a href="#musique"><span data-roll>Musique</span></a></li>
+          <li><a href="#univers"><span data-roll>Univers</span></a></li>
+          <li><a href="#groupe"><span data-roll>Le groupe</span></a></li>
+          <li><a href="#concerts"><span data-roll>Concerts</span></a></li>
+        </ul>
+      </div>
+      <!-- ✎ À MODIFIER : liens plateformes / réseaux -->
+      <div class="footer__col">
+        <p class="footer__label mono">Écouter</p>
+        <ul>
+          <li><a href="#"><span data-roll>Spotify</span></a></li>
+          <li><a href="#"><span data-roll>Bandcamp</span></a></li>
+          <li><a href="#"><span data-roll>Deezer</span></a></li>
+          <li><a href="#"><span data-roll>Apple Music</span></a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label mono">Suivre</p>
+        <ul>
+          <li><a href="#"><span data-roll>Instagram</span></a></li>
+          <li><a href="#"><span data-roll>YouTube</span></a></li>
+          <li><a href="#"><span data-roll>Facebook</span></a></li>
+          <li><a href="#"><span data-roll>TikTok</span></a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label mono">Contact</p>
+        <ul>
+          <li><a href="mailto:booking@lockins.fr"><span data-roll>Booking</span></a></li>
+          <li><a href="mailto:presse@lockins.fr"><span data-roll>Presse</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__word" aria-hidden="true">
+      <span>L</span><span>o</span><span>c</span><span>k</span><span>i</span><span>n</span><span>s</span>
+    </div>
+
+    <div class="container footer__bottom mono">
+      <span>© 2026 Lockins</span>
+      <span class="footer__ogham-wrap"><svg class="footer__ogham" data-ogham="LOCKINS" data-ogham-dir="h" aria-hidden="true"></svg></span>
+      <a href="#top" class="footer__top"><span data-roll>Retour en haut</span> <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/ogham.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/covers.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

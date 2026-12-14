@@ -1,0 +1,9 @@
+# Fichiers créés par les systèmes, inutiles au site : jamais envoyés sur GitHub
+# macOS (.DS_Store dans chaque dossier, ._* sur les copies vers une clé USB ou un disque Windows)
+.DS_Store
+._*
+# Windows
+Thumbs.db
+desktop.ini
+# Réglages des sessions Claude propres à chaque ordinateur (chemins du Mac et du PC) : inutiles au site
+.claude/
