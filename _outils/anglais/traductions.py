@@ -231,7 +231,8 @@ TEXTES = {
     "Patch": "Input list",
     "19 lignes · 7 circuits de retours (IEM et wedges)": "19 channels · 7 monitor mixes (IEM and wedges)",
     "Électricité": "Power",
-    "2 prises 230 V sur scène": "2 × 230 V sockets on stage",
+    # Même tension au Royaume-Uni et en Irlande (230 V, 50 Hz), mais d'autres prises (type G) : le groupe apporte ses adaptateurs
+    "2 prises 230 V sur scène": "2 × 230 V sockets on stage · UK and Irish sockets are fine, we bring adapters",
     "Durée": "Set length",
     "90, 120 ou 150 min selon contrat · 45 min en festival": "90, 120 or 150 min, as agreed in the contract · 45 min at festivals",
     "Changement de plateau": "Changeover",
