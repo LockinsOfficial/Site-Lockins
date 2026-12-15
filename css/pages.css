@@ -285,6 +285,116 @@ a.shot__frame { display: block; }
    et élargissait toute la page sur téléphone. */
 @media (max-width: 760px) { .subs { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- Pros : les documents à télécharger (js/documents.js) ----------
+   Dans l'en-tête du chapitre, sous la scène en constellation : deux choix (la langue, la version
+   claire ou sombre), puis une ligne par document, qui télécharge le PDF correspondant.
+   Sur téléphone et tablette, l'encadré vient juste après le sommaire. */
+.page-hero__grid--docs { grid-template-areas: "text viz" "text docs"; row-gap: clamp(24px, 3vh, 40px); }
+.page-hero__grid--docs > .page-hero__text { grid-area: text; }
+.page-hero__grid--docs > .page-hero__viz { grid-area: viz; align-self: end; }
+.page-hero__grid--docs > .docs { grid-area: docs; align-self: start; }
+
+.docs {
+  padding: clamp(20px, 1.9vw, 28px); border-radius: var(--r);
+  border: 1px solid rgba(var(--bone-rgb), .14); background: rgba(var(--void-rgb), .62);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .7);
+  scroll-margin-top: 96px;   /* un lien vers l'encadré (#documents) le pose sous la barre de navigation, pas dessous (js/main.js) */
+}
+.docs__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
+.docs__opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.no-js .docs__opts { display: none; }   /* sans JavaScript, les liens restent sur le français, version claire */
+
+/* Les deux choix : des interrupteurs à deux positions. De vrais boutons radio : au clavier, les flèches. */
+.seg {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+  min-width: 0; margin: 0; padding: 3px; border-radius: 999px;
+  border: 1px solid rgba(var(--bone-rgb), .16); background: rgba(var(--bone-rgb), .03);
+}
+.seg__o { position: relative; z-index: 1; cursor: pointer; }
+.seg__o input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.seg__o span {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 38px; padding: 8px 15px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ash); transition: color .4s var(--ease-out), background-color .4s var(--ease-out);
+}
+.seg__o .ico { width: 15px; height: 15px; }
+.seg__o:hover span, .seg__o input:checked + span { color: var(--bone); }
+.seg__o input:checked + span { background: rgba(var(--bone-rgb), .16); }
+.seg__o input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* Avec JavaScript, la pastille glisse d'une position à l'autre (--i : 0 ou 1, posé par js/documents.js) */
+.js .seg::before {
+  content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 999px; background: rgba(var(--bone-rgb), .16);
+  transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .55s var(--ease-out);
+}
+.js .seg__o input:checked + span { background: none; }
+
+/* Une ligne par document : la feuille, le titre et sa version, le bouton de téléchargement */
+.docs__list { margin-top: 16px; border-top: 1px solid rgba(var(--bone-rgb), .1); }
+.doc {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  padding: 12px 4px 12px 2px; border-bottom: 1px solid rgba(var(--bone-rgb), .1);
+}
+.doc__txt { display: grid; gap: 5px; min-width: 0; }
+.doc__t {
+  font-size: clamp(20px, 1.6vw, 24px); font-weight: 400; line-height: 1.2; letter-spacing: -0.025em;
+  transition: color .35s, transform .7s var(--ease-out);
+}
+.doc__m { font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--ash); }
+.doc__v:not(:empty)::after { content: '\00a0·'; }   /* « octobre 2026 · » puis « PDF, 807 Ko », qui ne se coupe pas */
+.doc__f { white-space: nowrap; }
+.doc__dl {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(var(--bone-rgb), .28); color: var(--gold);
+  transition: background-color .35s, border-color .35s;
+}
+.doc__dl .ico { width: 18px; height: 18px; transition: transform .6s var(--ease-out); }
+.doc[href]:hover .doc__t, .doc[href]:focus-visible .doc__t { color: var(--gold); transform: translateX(6px); }
+.doc[href]:hover .doc__dl, .doc[href]:focus-visible .doc__dl { background: rgba(var(--bone-rgb), .1); border-color: rgba(var(--bone-rgb), .5); }
+.doc[href]:hover .doc__dl .ico { transform: translateY(2px); }
+.doc.is-off { opacity: .5; }   /* ce PDF n'existe pas (encore) dans la langue ou la version choisie */
+.doc.is-off .doc__dl { visibility: hidden; }
+
+/* La feuille, claire ou sombre, marquée FR ou EN : l'aperçu du PDF choisi */
+.doc__sheet {
+  position: relative; display: block; width: 36px; height: 46px;
+  --sheet: #f6f1e8; --edge: rgba(var(--bone-rgb), 0); --ink: rgba(26, 21, 18, .38); --accent: #a3313c; --code: #1a1512;
+}
+.docs[data-ton="sombre"] .doc__sheet { --sheet: #1b1614; --edge: rgba(var(--bone-rgb), .4); --ink: rgba(244, 236, 226, .45); --accent: #e0606b; --code: #f4ece2; }
+.doc__sheet svg { width: 100%; height: 100%; overflow: visible; }
+.doc__page { fill: var(--sheet); stroke: var(--edge); stroke-width: 1; transition: fill .5s var(--ease-out), stroke .5s var(--ease-out); }
+.doc__fold { fill: none; stroke: var(--ink); stroke-width: 1; transition: stroke .5s var(--ease-out); }
+.doc__accent, .doc__lines { fill: none; stroke-width: 2; stroke-linecap: round; transition: stroke .5s var(--ease-out); }
+.doc__accent { stroke: var(--accent); }
+.doc__lines { stroke: var(--ink); }
+.doc__lang {
+  position: absolute; left: 7px; bottom: 5px;
+  font-size: 9px; font-weight: 700; line-height: 1; letter-spacing: .06em; color: var(--code);
+  transition: color .5s var(--ease-out);
+}
+.docs__note { margin-top: 14px; }
+
+@media (max-width: 980px) {
+  .page-hero__grid--docs { grid-template-areas: "viz" "text" "docs"; }
+  .page-hero__grid--docs > .docs { margin-top: 28px; }
+}
+@media (max-width: 520px) {
+  .docs__opts, .docs__opts .seg { width: 100%; }
+  .seg__o span { padding-inline: 10px; }
+  .doc { gap: 14px; }
+  .doc__dl { width: 40px; height: 40px; }
+}
+/* Petit téléphone : une feuille et un bouton plus petits, pour que les titres gardent la place de tenir sur deux lignes */
+@media (max-width: 400px) {
+  .docs { padding: 18px; }
+  .doc { gap: 12px; }
+  .doc__t { font-size: 18px; }
+  .doc__sheet { width: 30px; height: 38px; }
+  .doc__lang { left: 5px; bottom: 4px; font-size: 8px; }
+  .doc__dl { width: 38px; height: 38px; }
+}
+
 /* ---------- Contact : la section devient la page ---------- */
 .contact--page { padding-top: clamp(120px, 13vw, 168px); }
 .contact--page > .split { min-height: calc(100svh - clamp(180px, 20vw, 240px)); }

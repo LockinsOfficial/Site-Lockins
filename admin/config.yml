@@ -1012,6 +1012,62 @@ collections:
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+    - name: documents
+      label: Documents à télécharger (rider, dossier de presse)
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Documentation technique »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: texte
+        label: Note — « Version claire pour l’impression, sombre pour la lecture… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: liste
+        label: Documents
+        label_singular: document
+        widget: list
+        summary: "{{fields.titre}} · {{fields.version}}"
+        hint: 'Chaque document existe en quatre PDF : français ou anglais, version claire ou sombre. Pour publier une nouvelle version, remplacez ses PDF et mettez à jour « Version ou date ». Un PDF laissé vide : sur le site, la ligne indique « Bientôt disponible » pour ce choix.'
+        fields:
+        - name: titre
+          label: Titre
+          widget: string
+          hint: ex. « Fiche technique & rider ».
+        - name: version
+          label: Version ou date
+          widget: string
+          required: false
+          hint: ex. « Version 4 · octobre 2026 » ou « Édition 2026 ».
+        - name: fr_clair
+          label: PDF en français, version claire
+          widget: file
+          media_folder: /documents
+          public_folder: /documents
+          required: false
+          hint: Celui que le site propose d’abord.
+        - name: fr_sombre
+          label: PDF en français, version sombre
+          widget: file
+          media_folder: /documents
+          public_folder: /documents
+          required: false
+        - name: en_clair
+          label: PDF en anglais, version claire
+          widget: file
+          media_folder: /documents
+          public_folder: /documents
+          required: false
+        - name: en_sombre
+          label: PDF en anglais, version sombre
+          widget: file
+          media_folder: /documents
+          public_folder: /documents
+          required: false
   - name: contact
     label: Contact
     file: contenu/textes/contact.json

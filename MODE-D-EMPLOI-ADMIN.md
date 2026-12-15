@@ -107,7 +107,8 @@ Le navigateur s'en souvient : vous n'aurez à le refaire que sur un autre appare
 - **Photos** : prenez des photos en JPEG, de bonne qualité. L'admin les réduit automatiquement avant l'envoi. Remplissez toujours la **description** (lue aux personnes malvoyantes et par Google). Pour les photos *Sur scène*, précisez si elle est horizontale ou verticale.
 - **Vidéos** : collez simplement l'adresse de la vidéo YouTube (bouton *Partager* sur YouTube). Dans chaque lecteur, la première vidéo de la liste est celle affichée en grand. Choisissez « Une liste déroulante de vidéos » pour regrouper plusieurs vidéos (comme Back to Church).
 - **Scènes et carte** : pour qu'un concert ait son étoile sur la carte, collez ses coordonnées GPS. Dans Google Maps, faites un clic droit sur le lieu, puis cliquez sur les chiffres en haut du menu : ils sont copiés. Collez-les dans « Coordonnées GPS » (exemple : `48.3904, -4.4861`).
-- **Liens dans le site** : un bouton peut mener à une page externe (`https://…`) ou à un passage du site : `#discographie`, `#calendrier`, `#back-to-church`, `#caribbean-bay`, `#contact`…
+- **Liens dans le site** : un bouton peut mener à une page externe (`https://…`) ou à un passage du site : `#discographie`, `#calendrier`, `#back-to-church`, `#caribbean-bay`, `#contact`, `#documents`…
+- **Rider et dossier de presse** : *Textes du site* → *Pros* → *Documents à télécharger*. Chaque document y a quatre PDF : français ou anglais, version claire ou sombre. Pour publier une nouvelle version, remplacez le PDF dans son champ, puis mettez à jour « Version ou date ». Un PDF laissé vide : sur le site, la ligne indique « Bientôt disponible » pour ce choix.
 
 ### Revenir en arrière
 Chaque enregistrement est gardé dans l'historique du dépôt GitHub. En cas d'erreur, il suffit de remettre le texte précédent dans l'admin, ou de me demander de restaurer une version.
@@ -117,7 +118,7 @@ Chaque enregistrement est gardé dans l'historique du dépôt GitHub. En cas d'e
 ## 4. Bon à savoir
 
 - **Le site ouvert en double-clic** (le fichier `index.html` sur votre ordinateur) montre le contenu d'origine écrit dans le code, pas vos modifications faites dans l'admin. Le site en ligne, lui, affiche toujours la dernière version.
-- Les données modifiées par l'admin sont rangées dans le dossier `contenu/` (un fichier par rubrique) ; les photos envoyées vont dans `assets/img/envois/`.
+- Les données modifiées par l'admin sont rangées dans le dossier `contenu/` (un fichier par rubrique) ; les photos envoyées vont dans `assets/img/envois/`, les PDF (rider, dossier de presse) dans `documents/`.
 - L'outil d'administration s'appelle **Sveltia CMS**, gratuit. Il se charge depuis internet : il faut une connexion pour utiliser l'admin.
 - **L'admin ne s'ouvre pas en double-clic** sur `admin/index.html` : il refuse de démarrer (message « The configuration file URL must use HTTPS protocol or a localhost address »). Il s'ouvre par une adresse : `votre-site/admin` une fois le site en ligne.
 - **L'admin sur votre ordinateur, sans GitHub** : le bouton « Travailler avec un dépôt local » modifie directement le dossier du site, à trois conditions : utiliser **Chrome** ou **Edge** ; ouvrir l'admin par un serveur local (`http://localhost:…/admin/`), pas en double-clic ; et que le dossier du site soit un **dépôt Git** (le dossier caché `.git`, que GitHub Desktop crée à l'étape 2b). Sinon, l'admin répond que le dossier n'est pas « a repository root directory ».

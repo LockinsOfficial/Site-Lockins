@@ -34,5 +34,27 @@
     "sous_titre": "Le groupe tourne sans technicien.",
     "texte": "Sonorisation complète, ingénieur du son, éclairage et régisseur lumière sont à prévoir par l’organisateur.",
     "note": "Le détail du patch, le plan de scène, les loges et le catering sont dans la fiche technique et le rider (version 4, octobre 2026)."
+  },
+  "documents": {
+    "etiquette": "Documentation technique",
+    "texte": "Version claire pour l’impression, sombre pour la lecture à l’écran.",
+    "liste": [
+      {
+        "titre": "Fiche technique & rider",
+        "version": "Version 4 · octobre 2026",
+        "fr_clair": "/documents/lockins-rider-fr-clair.pdf",
+        "fr_sombre": "/documents/lockins-rider-fr-sombre.pdf",
+        "en_clair": "/documents/lockins-rider-en-light.pdf",
+        "en_sombre": "/documents/lockins-rider-en-dark.pdf"
+      },
+      {
+        "titre": "Dossier de presse",
+        "version": "Édition 2026",
+        "fr_clair": "/documents/lockins-dossier-de-presse-fr-clair.pdf",
+        "fr_sombre": "/documents/lockins-dossier-de-presse-fr-sombre.pdf",
+        "en_clair": "/documents/lockins-press-kit-en-light.pdf",
+        "en_sombre": "/documents/lockins-press-kit-en-dark.pdf"
+      }
+    ]
   }
 }

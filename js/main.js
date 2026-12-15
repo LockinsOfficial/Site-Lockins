@@ -10,6 +10,9 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const sky = () => window.Constellation || null;
   const topOf = el => el.getBoundingClientRect().top + window.scrollY;
+  // Où poser un élément visé par un lien (#…) : son haut, moins l'air qu'il demande au-dessus de lui
+  // (scroll-margin-top en CSS, ex. l'encadré des documents, que la barre de navigation cacherait sinon)
+  const anchorTop = el => topOf(el) - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
   const motion = !L.reduced;
   const NB = ' ';
   let H = window.innerHeight, VW = root.clientWidth;
@@ -407,7 +410,7 @@
     if (target.tagName === 'DETAILS') target.open = true;   // un disque de la discographie : on ouvre son menu déroulant
     const wasOpen = root.classList.contains('menu-open');
     if (wasOpen) setMenu(false);
-    const y = id === '#top' ? 0 : topOf(target);
+    const y = id === '#top' ? 0 : anchorTop(target);
     if (window.Backdrop && e.clientX) window.Backdrop.hint(e.clientX, e.clientY);  // les ronds dans l'eau partent du clic
     clearTimeout(jumpT);
     if (wasOpen || !motion) {
@@ -447,7 +450,7 @@
       try { target = url.hash.length > 1 ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null; } catch (_) { target = null; }
       e.preventDefault();
       if (root.classList.contains('menu-open')) setMenu(false);
-      L.scrollTo(target ? topOf(target) : 0, { lambda: 4.2 });
+      L.scrollTo(target ? anchorTop(target) : 0, { lambda: 4.2 });
       return;
     }
     if (!/(\.html?|\/)$/i.test(url.pathname)) return; // une image, un PDF… : le navigateur s'en charge
@@ -469,7 +472,7 @@
       window.addEventListener(ev, () => { userMoved = true; }, { once: true, passive: true }));
     window.addEventListener('load', () => requestAnimationFrame(() => {
       if (userMoved) return;
-      const y = topOf(hashEl);
+      const y = anchorTop(hashEl);
       if (Math.abs(window.scrollY - y) > 4) L.scrollTo(y, { immediate: true });
     }));
   }

@@ -198,6 +198,28 @@
     reel($('#clips'), d.clips);
   }
 
+  // ---------- Documents à télécharger (chapitre Pros) ----------
+  // Une ligne par document ; ses quatre PDF (français ou anglais, clair ou sombre) vont dans
+  // data-fr-clair… : js/documents.js choisit celui qui correspond aux choix du visiteur.
+  const PDF = ['fr_clair', 'fr_sombre', 'en_clair', 'en_sombre'];
+  const SHEET = '<span class="doc__sheet" aria-hidden="true"><svg viewBox="0 0 36 46"><path class="doc__page" d="M3 .5h22.5l10 10V43a2.5 2.5 0 0 1-2.5 2.5H3A2.5 2.5 0 0 1 .5 43V3A2.5 2.5 0 0 1 3 .5Z"/>' +
+    '<path class="doc__fold" d="M25.5 .5V8a2.5 2.5 0 0 0 2.5 2.5h7.5"/><path class="doc__accent" d="M7 10h11"/><path class="doc__lines" d="M7 17h21M7 22h21M7 27h14"/></svg><span class="doc__lang">FR</span></span>';
+  const DL = '<span class="doc__dl" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>';
+  function documents(d) {
+    const list = $('#documents .docs__list');
+    if (!list || !d || !Array.isArray(d.liste)) return;
+    const docs = d.liste.filter(x => x && x.titre && PDF.some(k => x[k]));
+    if (!docs.length) return;
+    list.innerHTML = docs.map(x => {
+      const first = x.fr_clair || PDF.map(k => x[k]).find(Boolean);
+      return '<li><a class="doc" href="' + esc(first) + '" download data-cursor="Télécharger"' +
+        PDF.map(k => ' data-' + k.replace('_', '-') + '="' + esc(x[k] || '') + '"').join('') + '>' + SHEET +
+        '<span class="doc__txt"><span class="doc__t"><span class="sr-only">Télécharger : </span>' + txt(x.titre) +
+        '<span class="sr-only doc__sr">, en français, version claire</span></span>' +
+        '<span class="doc__m"><span class="doc__v">' + txt(x.version) + '</span> <span class="doc__f">PDF</span></span></span>' + DL + '</a></li>';
+    }).join('');
+  }
+
   // ---------- Réglages : agenda Google, PayPal ----------
   function reglages(d) {
     if (!d) return;
@@ -220,7 +242,7 @@
     const T = {};
     Object.keys(D).forEach(k => { if (k.indexOf('t_') === 0 && D[k]) T[k.slice(2).replace(/_/g, '-')] = D[k]; });
     const steps = [() => textes(T), () => reglages(D.reglages), () => actualites(D.actualites), () => scenes(D.scenes),
-      () => presse(D.presse), () => photos(D.photos), () => videos(D.videos)];
+      () => presse(D.presse), () => photos(D.photos), () => videos(D.videos), () => documents(T.pros && T.pros.documents)];
     steps.forEach(fn => { try { fn(); } catch (e) { console.warn('Lockins, contenu :', e); } });  // une erreur dans un bloc n'empêche pas les autres
   }
 
