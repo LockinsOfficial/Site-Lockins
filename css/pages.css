@@ -251,6 +251,7 @@ a.shot__frame { display: block; }
 .durees.is-in .duree__fill { width: calc(var(--w, 1) * 100%); }
 .no-js .duree__fill, .durees:not([data-durees]) .duree__fill { width: calc(var(--w, 1) * 100%); }
 .duree__l { font-size: 14px; font-weight: 400; color: var(--ash); white-space: nowrap; text-align: right; }
+.duree--festival .duree__l { color: var(--gold); }   /* 45 min : seulement en festival */
 .duree__note { margin-top: clamp(32px, 4vw, 48px); max-width: 40em; }
 
 .lineup {

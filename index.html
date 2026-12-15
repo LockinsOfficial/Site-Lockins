@@ -21,17 +21,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261260">
-  <link rel="stylesheet" href="css/sections.css?v=20261260">
-  <link rel="stylesheet" href="css/discographie.css?v=20261260">
-  <link rel="stylesheet" href="css/pages.css?v=20261260">
+  <link rel="stylesheet" href="css/base.css?v=20261261">
+  <link rel="stylesheet" href="css/sections.css?v=20261261">
+  <link rel="stylesheet" href="css/discographie.css?v=20261261">
+  <link rel="stylesheet" href="css/pages.css?v=20261261">
   <!-- Agenda Google des concerts (chapitre Calendrier) : l'identifiant de l'agenda (et, si vous en avez une, la clé d'API).
        Mode d'emploi en tête de js/calendrier.js. Laissés vides, le chapitre annonce que l'agenda arrive. -->
   <meta name="lockins:gcal-id" content="529754a54eca79f5c2d2ac14ea8cc3ce3a0335922e47ac983486a42141838a1c@group.calendar.google.com">
   <meta name="lockins:gcal-key" content="">
   <script>(function (d) { d.classList.replace('no-js', 'js'); var g = document.querySelector('meta[name="lockins:gcal-id"]'); d.classList.add(g && g.content.trim() ? 'gcal-on' : 'gcal-off'); })(document.documentElement);</script>
   <!-- js/contenu.js remplit la page depuis le dossier contenu/ (espace d'administration), puis charge les scripts de data-suite, dans l'ordre -->
-  <script src="js/contenu.js?v=20261260" defer data-suite="js/utils.js?v=20261260 js/logo-points.js?v=20261260 js/shapes.js?v=20261260 js/constellation.js?v=20261260 js/backdrop.js?v=20261260 js/main.js?v=20261260 js/players.js?v=20261260 js/videos.js?v=20261260 js/calendrier.js?v=20261260 js/documents.js?v=20261260"></script>
+  <script src="js/contenu.js?v=20261261" defer data-suite="js/utils.js?v=20261261 js/logo-points.js?v=20261261 js/shapes.js?v=20261261 js/constellation.js?v=20261261 js/backdrop.js?v=20261261 js/main.js?v=20261261 js/players.js?v=20261261 js/videos.js?v=20261261 js/calendrier.js?v=20261261 js/documents.js?v=20261261"></script>
   <!-- Données structurées (schema.org) : présentent le groupe aux moteurs de recherche -->
   <script type="application/ld+json">
 {
@@ -1260,14 +1260,14 @@
           <div class="page-hero__text">
             <p data-txt="pros/entete/etiquette" class="label" data-reveal>Pros · Organisateurs &amp; programmateurs</p>
             <h2 data-txt="pros/entete/titre" class="display" id="pros-titre" data-split>Accueillir Lockins.</h2>
-            <p data-txt="pros/entete/texte" class="body page-hero__lead" data-reveal>Du trio acoustique au quintette des grandes scènes, de 90 à 150&nbsp;minutes de concert&nbsp;: les formules, les instruments et la fiche technique, réunis sur une page.</p>
+            <p data-txt="pros/entete/texte" class="body page-hero__lead" data-reveal>Du trio acoustique au quintette des grandes scènes, de 45 à 150&nbsp;minutes de concert&nbsp;: les formules, les instruments et la fiche technique, réunis sur une page.</p>
             <div class="actions" data-reveal>
               <a class="btn btn--primary" href="#contact" data-magnetic data-cursor="Booking"><span data-roll>Nous programmer</span></a>
               <a class="btn btn--ghost" href="#documents"><span data-roll>Rider &amp; dossier de presse</span></a>
             </div>
             <ol class="page-index" role="list">
               <li><a href="#formules"><span class="page-index__n">01</span><span class="page-index__t" data-roll>Les formules</span><span class="page-index__m">De 3 à 6 musiciens<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
-              <li><a href="#duree"><span class="page-index__n">02</span><span class="page-index__t" data-roll>Temps de jeu</span><span class="page-index__m">90 à 150 min<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
+              <li><a href="#duree"><span class="page-index__n">02</span><span class="page-index__t" data-roll>Temps de jeu</span><span class="page-index__m">45 à 150 min<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
               <li><a href="#instruments"><span class="page-index__n">03</span><span class="page-index__t" data-roll>Les instruments</span><span class="page-index__m">Cinq voix<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
               <li><a href="#technique"><span class="page-index__n">04</span><span class="page-index__t" data-roll>Fiche technique</span><span class="page-index__m">Formation 5-tet<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></li>
             </ol>
@@ -1329,6 +1329,7 @@
               <p data-txt="pros/formules/texte_5" class="formule__txt">La formation complète, celle des grandes scènes de festivals.</p>
               <ul class="formule__list" role="list">
                 <li>Concert de 90, 120 ou 150&nbsp;min</li>
+                <li>Format festival de 45&nbsp;min</li>
                 <li>Son et lumière fournis par l’organisateur</li>
                 <li>Fiche technique et rider complets</li>
               </ul>
@@ -1349,15 +1350,16 @@
         <div class="container">
           <div class="head">
             <p data-txt="pros/duree/etiquette" class="label" data-reveal>Temps de jeu</p>
-            <h2 data-txt="pros/duree/titre" class="display" id="t-duree" data-split>90, 120 ou 150&nbsp;minutes.</h2>
+            <h2 data-txt="pros/duree/titre" class="display" id="t-duree" data-split>45, 90, 120 ou 150&nbsp;minutes.</h2>
           </div>
-          <!-- --w : longueur de la barre, 150 min = 1 -->
+          <!-- --w : longueur de la barre, 150 min = 1. Le format de 45 min n'existe qu'en festival (étiquette dorée). -->
           <div class="durees" data-durees>
+            <div class="duree duree--festival" style="--w: .3"><span class="duree__v">45′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">En festival</span></div>
             <div class="duree" style="--w: .6"><span class="duree__v">90′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">1&nbsp;h&nbsp;30</span></div>
             <div class="duree" style="--w: .8"><span class="duree__v">120′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">2&nbsp;h</span></div>
             <div class="duree" style="--w: 1"><span class="duree__v">150′</span><span class="duree__track" aria-hidden="true"><span class="duree__fill"></span></span><span class="duree__l">2&nbsp;h&nbsp;30</span></div>
           </div>
-          <p data-txt="pros/duree/texte" class="body muted duree__note" data-reveal>Concert et rappel compris&nbsp;: la durée est convenue à la signature du contrat. Si plusieurs formations se succèdent, prévoir au moins 15&nbsp;minutes de changement de plateau.</p>
+          <p data-txt="pros/duree/texte" class="body muted duree__note" data-reveal>Concert et rappel compris&nbsp;: la durée est convenue à la signature du contrat. Le format de 45&nbsp;minutes est réservé aux festivals. Si plusieurs formations se succèdent, prévoir au moins 15&nbsp;minutes de changement de plateau.</p>
         </div>
       </section>
 
@@ -1392,7 +1394,7 @@
               <div class="spec"><dt>Plateau</dt><dd>En formule complète, 4 musiciens debout, batteur assis (gaucher)</dd></div>
               <div class="spec"><dt>Patch</dt><dd>19 lignes · 7 circuits de retours (IEM et wedges)</dd></div>
               <div class="spec"><dt>Électricité</dt><dd>2 prises 230&nbsp;V sur scène</dd></div>
-              <div class="spec"><dt>Durée</dt><dd>90, 120 ou 150&nbsp;min selon contrat</dd></div>
+              <div class="spec"><dt>Durée</dt><dd>90, 120 ou 150&nbsp;min selon contrat · 45&nbsp;min en festival</dd></div>
               <div class="spec"><dt>Changement de plateau</dt><dd>15&nbsp;min minimum</dd></div>
               <div class="spec"><dt>Merchandising</dt><dd>emplacement de 2 × 1&nbsp;m près de la scène</dd></div>
               <div class="spec"><dt>Véhicule</dt><dd>5,4 × 2,3&nbsp;m, 2&nbsp;m de haut · parking près de la scène</dd></div>
@@ -1404,7 +1406,7 @@
                 <li><span class="timeline__v">25′</span><span class="timeline__l">Déchargement</span></li>
                 <li><span class="timeline__v">60′</span><span class="timeline__l">Installation</span></li>
                 <li><span class="timeline__v">60′</span><span class="timeline__l">Balance</span></li>
-                <li><span class="timeline__v">90–150′</span><span class="timeline__l">Concert</span></li>
+                <li><span class="timeline__v">45–150′</span><span class="timeline__l">Concert</span></li>
               </ol>
               <p data-txt="pros/technique/note" class="caption" data-reveal>Le détail du patch, le plan de scène, les loges et le catering sont dans la fiche technique et le rider (version&nbsp;4, octobre&nbsp;2026).</p>
               <a class="btn btn--ghost" href="#documents" data-reveal><span data-roll>Rider &amp; dossier de presse</span></a>

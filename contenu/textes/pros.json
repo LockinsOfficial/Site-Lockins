@@ -2,7 +2,7 @@
   "entete": {
     "etiquette": "Pros · Organisateurs & programmateurs",
     "titre": "Accueillir Lockins.",
-    "texte": "Du trio acoustique au quintette des grandes scènes, de 90 à 150 minutes de concert : les formules, les instruments et la fiche technique, réunis sur une page."
+    "texte": "Du trio acoustique au quintette des grandes scènes, de 45 à 150 minutes de concert : les formules, les instruments et la fiche technique, réunis sur une page."
   },
   "formules": {
     "etiquette": "Les formules",
@@ -20,8 +20,8 @@
   },
   "duree": {
     "etiquette": "Temps de jeu",
-    "titre": "90, 120 ou 150 minutes.",
-    "texte": "Concert et rappel compris : la durée est convenue à la signature du contrat. Si plusieurs formations se succèdent, prévoir au moins 15 minutes de changement de plateau."
+    "titre": "45, 90, 120 ou 150 minutes.",
+    "texte": "Concert et rappel compris : la durée est convenue à la signature du contrat. Le format de 45 minutes est réservé aux festivals. Si plusieurs formations se succèdent, prévoir au moins 15 minutes de changement de plateau."
   },
   "instruments": {
     "etiquette": "Les instruments",
