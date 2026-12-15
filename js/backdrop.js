@@ -314,12 +314,14 @@
   // Site ouvert directement depuis le disque : le navigateur refuse au WebGL les images
   // lues sur le disque ; on prend alors les mêmes photos écrites dans js/backdrop-local.js
   const local = location.protocol === 'file:';
+  // Les pages anglaises (en/) sont un dossier plus bas : « ../ » devant les fichiers du site (posé par js/contenu.js)
+  const ROOT = window.LOCKINS_ROOT || (/^en/i.test(document.documentElement.lang) ? '../' : '');
   const mqP = window.matchMedia('(orientation: portrait)');
   function loadTex() {
     if (!gl) return;
     const port = mqP.matches, d = window.LOCKINS_FOND || {};
     const src = local ? (port ? d.portrait : d.paysage)
-      : (port ? 'assets/img/backdrop-portrait-1000.webp' : 'assets/img/backdrop-paysage-2400.webp');
+      : ROOT + (port ? 'assets/img/backdrop-portrait-1000.webp' : 'assets/img/backdrop-paysage-2400.webp');
     if (!src) { fallback('file'); return; }
     if (src === srcNow) return;
     srcNow = src;
@@ -402,7 +404,7 @@
   if (!local) boot();
   else {      // en attendant les photos, le calque CSS colore la mer
     const s = document.createElement('script');
-    s.src = 'js/backdrop-local.js';
+    s.src = ROOT + 'js/backdrop-local.js';
     s.onload = () => { if (window.LOCKINS_FOND) boot(); else fallback('file'); };
     s.onerror = () => fallback('file');
     document.head.appendChild(s);

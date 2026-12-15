@@ -1,12 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Plan du site, à déclarer dans la Google Search Console. Mettre <lastmod> à jour quand une page change. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Plan du site, à déclarer dans la Google Search Console. Mettre <lastmod> à jour quand une page change.
+     Chaque page existe en français et en anglais (dossier en/) : les liens xhtml:link indiquent à Google les deux versions. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.lockins.fr/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lockins.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lockins.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lockins.fr/"/>
+  </url>
+  <url>
+    <loc>https://www.lockins.fr/en/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lockins.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lockins.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lockins.fr/"/>
   </url>
   <url>
     <loc>https://www.lockins.fr/boutique.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lockins.fr/boutique.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lockins.fr/en/boutique.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lockins.fr/boutique.html"/>
+  </url>
+  <url>
+    <loc>https://www.lockins.fr/en/boutique.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lockins.fr/boutique.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lockins.fr/en/boutique.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lockins.fr/boutique.html"/>
   </url>
 </urlset>

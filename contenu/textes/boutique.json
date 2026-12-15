@@ -1,14 +1,22 @@
 {
   "entete": {
     "etiquette": "Boutique",
+    "etiquette_en": "Shop",
     "titre": "Bientôt en ligne.",
-    "texte": "La boutique de Lockins arrive. En attendant, CD, t-shirts et gobelets vous attendent à la table de merchandising, après le concert ou à l’entracte."
+    "titre_en": "Coming soon.",
+    "texte": "La boutique de Lockins arrive. En attendant, CD, t-shirts et gobelets vous attendent à la table de merchandising, après le concert ou à l’entracte.",
+    "texte_en": "The Lockins shop is on its way. In the meantime, CDs, T-shirts and cups are waiting for you at the merch table, after the show or during the interval."
   },
   "don": {
     "etiquette": "Soutenir Lockins",
+    "etiquette_en": "Support Lockins",
     "titre": "Faire un don",
+    "titre_en": "Make a donation",
     "texte": "Lockins est un groupe indépendant : pas de label, pas de mécène, juste des musiciens qui croient en leur musique. Chaque disque, chaque clip, chaque kilomètre de tournée, nous le finançons nous-mêmes.",
+    "texte_en": "Lockins is an independent band: no label, no patron, just musicians who believe in their music. Every record, every video, every mile on tour, we pay for ourselves.",
     "texte_2": "Si nos chansons vous ont fait taper du pied ou serré le cœur, vous pouvez nous aider à enregistrer le prochain album. Un petit geste, et la musique continue de voyager.",
-    "note": "Paiement sécurisé par PayPal. Merci !"
+    "texte_2_en": "If our songs have set your feet tapping or tugged at your heart, you can help us record the next album. A small gesture, and the music keeps on travelling.",
+    "note": "Paiement sécurisé par PayPal. Merci !",
+    "note_en": "Secure payment via PayPal. Thank you!"
   }
 }

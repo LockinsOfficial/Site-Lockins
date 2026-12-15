@@ -1,29 +1,46 @@
 {
   "top": {
     "titre": "Lockins, néo-folk celtique",
+    "titre_en": "Lockins, Celtic neo-folk",
     "etiquette": "Néo-folk celtique",
-    "texte": "Chansons de pubs, ballades irlandaises, jigs, reels et sea shanties. Des pubs aux grandes scènes de festivals."
+    "etiquette_en": "Celtic neo-folk",
+    "texte": "Chansons de pubs, ballades irlandaises, jigs, reels et sea shanties. Des pubs aux grandes scènes de festivals.",
+    "texte_en": "Pub songs, Irish ballads, jigs, reels and sea shanties. From pubs to major festival stages."
   },
   "manifeste": {
     "etiquette": "Biographie",
-    "texte": "Lockins est le groupe français emblématique du *néo-folk celtique.* Leur musique navigue avec subtilité entre *tradition* et *modernité,* se nourrissant, au fil de leurs *voyages,* d’inspirations nouvelles."
+    "etiquette_en": "Biography",
+    "texte": "Lockins est le groupe français emblématique du *néo-folk celtique.* Leur musique navigue avec subtilité entre *tradition* et *modernité,* se nourrissant, au fil de leurs *voyages,* d’inspirations nouvelles.",
+    "texte_en": "Lockins is one of France’s leading *Celtic neo-folk* bands. Their music moves deftly between *tradition* and *modernity,* drawing new inspiration from their *travels.*"
   },
   "esprit": {
     "etiquette": "D’où vient le nom",
+    "etiquette_en": "Where the name comes from",
     "titre": "L’esprit du Lock In.",
+    "titre_en": "The spirit of the lock-in.",
     "texte": "Le nom du groupe s’inspire directement du « Lock In », une tradition irlandaise où un pub se transforme en lieu privé, permettant à la fête de se poursuivre jusqu’au petit matin.",
-    "texte_2": "C’est la promesse de Lockins : transmettre cette complicité, cet esprit de famille et d’union, à son public."
+    "texte_en": "The band’s name comes straight from the “lock-in”, an Irish tradition in which a pub becomes a private space so the party can go on until the early hours.",
+    "texte_2": "C’est la promesse de Lockins : transmettre cette complicité, cet esprit de famille et d’union, à son public.",
+    "texte_2_en": "That is the Lockins promise: to share this closeness, this sense of family and togetherness, with its audience."
   },
   "barre": {
     "etiquette": "À la barre",
+    "etiquette_en": "At the helm",
     "titre": "Romain, Pierre-Alexis et Elliott.",
+    "titre_en": "Romain, Pierre-Alexis and Elliott.",
     "texte": "Deux frères, Romain et Pierre-Alexis Courty, nourris de rock, de blues et de jazz depuis l’enfance, jettent un jour l’ancre dans la musique irlandaise, ce répertoire qui accompagnait leur vie depuis toujours.",
-    "texte_2": "Ils y retrouvent Elliott Stoltz, l’ami de longue date revenu de New York un banjo sous le bras : ainsi naît Lockins."
+    "texte_en": "Two brothers, Romain and Pierre-Alexis Courty, raised on rock, blues and jazz since childhood, one day dropped anchor in Irish music, the repertoire that had always been part of their lives.",
+    "texte_2": "Ils y retrouvent Elliott Stoltz, l’ami de longue date revenu de New York un banjo sous le bras : ainsi naît Lockins.",
+    "texte_2_en": "There they met up with Elliott Stoltz, a long-time friend back from New York with a banjo under his arm: and so Lockins was born."
   },
   "route": {
     "etiquette": "Sur la route",
+    "etiquette_en": "On the road",
     "titre": "Des pubs aux grandes scènes.",
+    "titre_en": "From pubs to big stages.",
     "texte": "Né dans l’atmosphère épaisse et chaleureuse des pubs, Lockins incarne cet esprit de fête où rires et chants font place à la joie.",
-    "texte_2": "Cependant, c’est sur les grandes scènes de festivals, ces arènes géantes, que le groupe défend le mieux sa musique, marquant au fer rouge l’esprit et le cœur du public."
+    "texte_en": "Born in the thick, warm atmosphere of the pubs, Lockins embodies that festive spirit where laughter and song give way to joy.",
+    "texte_2": "Cependant, c’est sur les grandes scènes de festivals, ces arènes géantes, que le groupe défend le mieux sa musique, marquant au fer rouge l’esprit et le cœur du public.",
+    "texte_2_en": "Yet it is on the big festival stages, those giant arenas, that the band shows its music at its best, leaving a lasting mark on the minds and hearts of the crowd."
   }
 }

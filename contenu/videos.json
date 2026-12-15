@@ -4,28 +4,33 @@
       "type": "liste",
       "titre": "Back to Church",
       "info": "Le concert dans l’église",
+      "info_en": "The concert in the church",
       "image": "assets/img/back-to-church-1100.jpg",
       "vignette": "https://www.youtube.com/watch?v=xkOMLh3UFaU",
       "videos": [
         {
           "titre": "Northwest Passage",
           "video": "https://www.youtube.com/watch?v=cwcwM0WcLcQ",
-          "info": "Back to Church · live dans l’église"
+          "info": "Back to Church · live dans l’église",
+          "info_en": "Back to Church · live in the church"
         },
         {
           "titre": "The Parting Glass",
           "video": "https://www.youtube.com/watch?v=dzuoQH4fpvo",
-          "info": "Back to Church · live dans l’église"
+          "info": "Back to Church · live dans l’église",
+          "info_en": "Back to Church · live in the church"
         },
         {
           "titre": "The Auld Triangle",
           "video": "https://www.youtube.com/watch?v=SfUVJ3z3KLY",
-          "info": "Back to Church · live dans l’église"
+          "info": "Back to Church · live dans l’église",
+          "info_en": "Back to Church · live in the church"
         },
         {
           "titre": "Raglan Road",
           "video": "https://www.youtube.com/watch?v=xkOMLh3UFaU",
-          "info": "Back to Church · live dans l’église"
+          "info": "Back to Church · live dans l’église",
+          "info_en": "Back to Church · live in the church"
         }
       ]
     },
@@ -33,18 +38,21 @@
       "type": "video",
       "titre": "Showreel",
       "video": "https://www.youtube.com/watch?v=DgE5N4RSf3s",
-      "info": "Live au festival Salera, Salbris · 2025"
+      "info": "Live au festival Salera, Salbris · 2025",
+      "info_en": "Live at the Salera festival, Salbris · 2025"
     },
     {
       "type": "liste",
       "titre": "Showcase @LaClef",
       "info": "Live à La Clef, Saint-Germain-en-Laye",
+      "info_en": "Live at La Clef, Saint-Germain-en-Laye",
       "vignette": "https://www.youtube.com/watch?v=Szs42Iaycjc",
       "videos": [
         {
           "titre": "Dirty Old Town",
           "video": "https://www.youtube.com/watch?v=Szs42Iaycjc",
-          "info": "Showcase @LaClef · live à Saint-Germain-en-Laye"
+          "info": "Showcase @LaClef · live à Saint-Germain-en-Laye",
+          "info_en": "Showcase @LaClef · live in Saint-Germain-en-Laye"
         }
       ]
     },
@@ -52,7 +60,8 @@
       "type": "video",
       "titre": "McAlpine’s Fusiliers",
       "video": "https://www.youtube.com/watch?v=lNXGuHudZeQ",
-      "info": "Live au Soul Cat, Joinville-le-Pont · 2021"
+      "info": "Live au Soul Cat, Joinville-le-Pont · 2021",
+      "info_en": "Live at the Soul Cat, Joinville-le-Pont · 2021"
     }
   ],
   "clips": [
@@ -60,58 +69,74 @@
       "type": "video",
       "titre": "Caribbean Bay",
       "video": "https://www.youtube.com/watch?v=feA90HxZW-o",
-      "info": "Le clip officiel · 2022"
+      "info": "Le clip officiel · 2022",
+      "info_en": "The official video · 2022"
     },
     {
       "type": "video",
       "titre": "En résidence",
+      "titre_en": "In residence",
       "video": "https://www.youtube.com/watch?v=3UcPQBMXMPM",
-      "info": "Composition et enregistrement du premier EP · 2021"
+      "info": "Composition et enregistrement du premier EP · 2021",
+      "info_en": "Writing and recording the first EP · 2021"
     },
     {
       "type": "liste",
       "titre": "Clips de tournée",
+      "titre_en": "Tour videos",
       "info": "Sur la route",
+      "info_en": "On the road",
       "vignette": "https://www.youtube.com/watch?v=zwZjT3EDfoI",
       "videos": [
         {
           "titre": "Whiskey in the Jar",
           "video": "https://www.youtube.com/watch?v=zwZjT3EDfoI",
-          "info": "Clip de tournée · Plouha"
+          "info": "Clip de tournée · Plouha",
+          "info_en": "Tour video · Plouha"
         },
         {
           "titre": "Scotland the Brave",
           "video": "https://www.youtube.com/watch?v=4Plv3wnvSFc",
-          "info": "Clip de tournée · Plouha"
+          "info": "Clip de tournée · Plouha",
+          "info_en": "Tour video · Plouha"
         },
         {
           "titre": "The Jolly Roving Tar",
           "video": "https://www.youtube.com/watch?v=ML-40NfKZDE",
-          "info": "Clip de tournée · Saint Patrick Tour 2022"
+          "info": "Clip de tournée · Saint Patrick Tour 2022",
+          "info_en": "Tour video · Saint Patrick Tour 2022"
         }
       ]
     },
     {
       "type": "video",
       "titre": "Oktoberfest au Code Bar",
+      "titre_en": "Oktoberfest at the Code Bar",
       "video": "https://www.youtube.com/watch?v=yTBpX40_bHg",
-      "info": "Teaser live, Magny-le-Hongre · 2021"
+      "info": "Teaser live, Magny-le-Hongre · 2021",
+      "info_en": "Live teaser, Magny-le-Hongre · 2021"
     },
     {
       "type": "liste",
       "titre": "Le bêtisier de Caribbean Bay",
+      "titre_en": "Caribbean Bay bloopers",
       "info": "Les prises ratées",
+      "info_en": "The outtakes",
       "vignette": "https://www.youtube.com/watch?v=DEtVD0JXlqE",
       "videos": [
         {
           "titre": "Bêtisier, 1re partie",
+          "titre_en": "Bloopers, part 1",
           "video": "https://www.youtube.com/watch?v=DEtVD0JXlqE",
-          "info": "Bêtisier de Caribbean Bay"
+          "info": "Bêtisier de Caribbean Bay",
+          "info_en": "Caribbean Bay bloopers"
         },
         {
           "titre": "Bêtisier, 2e partie",
+          "titre_en": "Bloopers, part 2",
           "video": "https://www.youtube.com/watch?v=f0wUoMzsQ6E",
-          "info": "Bêtisier de Caribbean Bay"
+          "info": "Bêtisier de Caribbean Bay",
+          "info_en": "Caribbean Bay bloopers"
         }
       ]
     }

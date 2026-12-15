@@ -46,6 +46,19 @@
   const TZ = 'Europe/Paris';
   const NB = ' ';
   const enc = encodeURIComponent;
+  // Les mots écrits par ce script, en français ou en anglais (site anglais : en/)
+  const EN = /^en/i.test(root.lang);
+  const W = EN ? {
+    locale: 'en-GB', hl: 'en_GB', titre: 'Lockins concert calendar (Google Calendar)', jusqua: 'Until ', des: 'From ',
+    infos: 'Info & tickets', route: 'Directions', agenda: 'Google Calendar', charge: 'Loading dates…',
+    vide: 'No dates announced yet. Subscribe to the calendar: new dates will show up there automatically.',
+    desc: 'A Lockins concert. Lockins is a Celtic and Irish folk band: pub songs, jigs, reels and sea shanties.',
+  } : {
+    locale: 'fr-FR', hl: 'fr', titre: 'Agenda des concerts de Lockins (Google Agenda)', jusqua: 'Jusqu’au ', des: 'À partir de ',
+    infos: 'Infos & billets', route: 'Itinéraire', agenda: 'Google Agenda', charge: 'Chargement des dates…',
+    vide: 'Aucune date annoncée pour le moment. Abonnez-vous à l’agenda' + NB + ': les prochaines y apparaîtront d’elles-mêmes.',
+    desc: 'Concert de Lockins, groupe de musique celtique et irlandaise : chansons de pubs, jigs, reels et chants de marins.',
+  };
   const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>';
 
   /* ---------- S'abonner ---------- */
@@ -81,9 +94,9 @@
     btn.addEventListener('click', () => {
       const f = document.createElement('iframe');
       f.className = 'agenda__iframe';
-      f.title = 'Agenda des concerts de Lockins (Google Agenda)';
+      f.title = W.titre;
       f.src = 'https://calendar.google.com/calendar/embed?' + [
-        'src=' + enc(ID), 'ctz=' + enc(TZ), 'mode=AGENDA', 'hl=fr', 'wkst=2',
+        'src=' + enc(ID), 'ctz=' + enc(TZ), 'mode=AGENDA', 'hl=' + W.hl, 'wkst=2',
         'showTitle=0', 'showPrint=0', 'showTabs=0', 'showCalendars=0', 'showTz=0',
       ].join('&');
       btn.replaceWith(f);
@@ -91,7 +104,7 @@
     }, { once: true });
   }
 
-  const fmt = o => new Intl.DateTimeFormat('fr-FR', Object.assign({ timeZone: TZ }, o));
+  const fmt = o => new Intl.DateTimeFormat(W.locale, Object.assign({ timeZone: TZ }, o));
   const F = {
     wd: fmt({ weekday: 'short' }), d: fmt({ day: 'numeric' }), m: fmt({ month: 'short' }),
     month: fmt({ month: 'long', year: 'numeric' }), dm: fmt({ day: 'numeric', month: 'long' }),
@@ -104,8 +117,9 @@
   };
   const when = s => (s && s.dateTime ? new Date(s.dateTime) : s && s.date ? dayOf(s.date) : new Date(NaN));
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  // 20 h 30, 21 h
+  // 20 h 30, 21 h (en anglais : 20:30, 21:00)
   const hour = d => {
+    if (EN) return F.hm.format(d);
     const p = {};
     F.hm.formatToParts(d).forEach(x => { p[x.type] = x.value; });
     return +p.hour + NB + 'h' + (p.minute && p.minute !== '00' ? NB + p.minute : '');
@@ -136,12 +150,12 @@
     if (!(ev.start && ev.start.dateTime)) {          // journée entière (la fin est le lendemain du dernier jour)
       if (end && !isNaN(end)) {
         const last = new Date(end.getTime() - 864e5);
-        if (last - start > 864e5 / 2) return 'Jusqu’au ' + F.dm.format(last);
+        if (last - start > 864e5 / 2) return W.jusqua + F.dm.format(last);
       }
       return '';
     }
     if (end && !isNaN(end) && end > start && sameDay(start, end)) return hour(start) + ' – ' + hour(end);
-    return 'À partir de ' + hour(start);
+    return W.des + hour(start);
   }
 
   function item(ev, start) {
@@ -155,9 +169,9 @@
     if (h) info.appendChild(el('p', 'date__h', h));
     const links = el('p', 'date__links');
     const url = firstUrl(ev.description);
-    if (url) links.appendChild(link(url, 'Infos & billets'));
-    if (ev.location) links.appendChild(link('https://www.google.com/maps/search/?api=1&query=' + enc(ev.location), 'Itinéraire'));
-    if (ev.htmlLink && /^https:\/\/(www\.google\.com|calendar\.google\.com)\/calendar\//.test(ev.htmlLink)) links.appendChild(link(ev.htmlLink, 'Google Agenda'));
+    if (url) links.appendChild(link(url, W.infos));
+    if (ev.location) links.appendChild(link('https://www.google.com/maps/search/?api=1&query=' + enc(ev.location), W.route));
+    if (ev.htmlLink && /^https:\/\/(www\.google\.com|calendar\.google\.com)\/calendar\//.test(ev.htmlLink)) links.appendChild(link(ev.htmlLink, W.agenda));
     li.append(day, info);
     if (links.childNodes.length) li.appendChild(links);
     return li;
@@ -180,7 +194,7 @@
         performer: { '@id': 'https://www.lockins.fr/#lockins', '@type': 'MusicGroup', name: 'Lockins' },
         organizer: { '@type': 'Organization', name: ev.location.split(',')[0].trim() },
         image: ['https://www.lockins.fr/assets/img/og.jpg'],
-        description: 'Concert de Lockins, groupe de musique celtique et irlandaise : chansons de pubs, jigs, reels et chants de marins.',
+        description: W.desc,
       };
       if (ev.end) o.endDate = ev.end.dateTime || ev.end.date;
       const url = firstUrl(ev.description);
@@ -202,7 +216,7 @@
       .filter(o => o.ev.status !== 'cancelled' && !isNaN(o.start));
     structured(evs);
     if (!evs.length) {
-      list.appendChild(el('p', 'agenda__empty body', 'Aucune date annoncée pour le moment. Abonnez-vous à l’agenda' + NB + ': les prochaines y apparaîtront d’elles-mêmes.'));
+      list.appendChild(el('p', 'agenda__empty body', W.vide));
       list.hidden = false;
       say('');
       return;
@@ -244,7 +258,7 @@
   }
 
   async function load() {
-    say('Chargement des dates…');
+    say(W.charge);
     const q = new URLSearchParams({
       key: KEY, timeMin: new Date().toISOString(), singleEvents: 'true', orderBy: 'startTime',
       maxResults: '60', timeZone: TZ,

@@ -1,22 +1,34 @@
 {
   "entete": {
     "etiquette": "Vidéos",
+    "etiquette_en": "Videos",
     "titre": "Lockins en images.",
-    "texte": "Sur scène ou devant la caméra : nos concerts filmés, nos clips et nos coulisses, à regarder ici même. Et, plus bas, quelques photos."
+    "titre_en": "Lockins in pictures.",
+    "texte": "Sur scène ou devant la caméra : nos concerts filmés, nos clips et nos coulisses, à regarder ici même. Et, plus bas, quelques photos.",
+    "texte_en": "On stage or in front of the camera: our filmed concerts, music videos and behind-the-scenes footage, to watch right here. And, further down, a few photos."
   },
   "en-live": {
     "titre": "Comme si vous y étiez.",
-    "texte": "Pas de seconde prise, pas de filet : Lockins tel qu’on le vit au premier rang, des voûtes d’une église au comptoir d’un pub. Montez le son."
+    "titre_en": "As if you were there.",
+    "texte": "Pas de seconde prise, pas de filet : Lockins tel qu’on le vit au premier rang, des voûtes d’une église au comptoir d’un pub. Montez le son.",
+    "texte_en": "No second takes, no safety net: Lockins as you would experience them in the front row, from the vaults of a church to the bar of a pub. Turn it up."
   },
   "clips": {
     "titre": "Moteur… action !",
-    "texte": "Quand Lockins passe de l’autre côté de la caméra : des clips tournés au fil de nos voyages… et les prises ratées qu’on n’a pas eu le cœur de jeter."
+    "titre_en": "Lights, camera… action!",
+    "texte": "Quand Lockins passe de l’autre côté de la caméra : des clips tournés au fil de nos voyages… et les prises ratées qu’on n’a pas eu le cœur de jeter.",
+    "texte_en": "When Lockins steps in front of the camera: music videos shot on our travels… and the outtakes we didn’t have the heart to throw away."
   },
   "live": {
     "etiquette": "Sur scène",
+    "etiquette_en": "On stage",
     "titre": "Une énergie incroyable.",
+    "titre_en": "Incredible energy.",
     "citation": "« Un concert de Lockins, c’est une énergie incroyable, des histoires pleines d’humour, et de sublimes ballades qui serrent les cœurs. »",
+    "citation_en": "“A Lockins show means incredible energy, stories full of humour, and beautiful ballads that tug at the heartstrings.”",
     "etiquette_2": "Sur Instagram",
-    "sous_titre": "Lockins en concert, dans les stories à la une."
+    "etiquette_2_en": "On Instagram",
+    "sous_titre": "Lockins en concert, dans les stories à la une.",
+    "sous_titre_en": "Lockins live, in our Instagram story highlights."
   }
 }

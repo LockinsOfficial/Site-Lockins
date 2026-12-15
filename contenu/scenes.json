@@ -1,9 +1,11 @@
 {
   "resume": "Plus de 140 concerts depuis 2021",
+  "resume_en": "Over 140 shows since 2021",
   "grandes": [
     {
       "date": "2026",
       "nom": "Jardin d’Acclimatation, 9 représentations",
+      "nom_en": "Jardin d’Acclimatation, 9 performances",
       "lieu": "Paris",
       "partout": false,
       "gps": "48.8777811, 2.2697644",
@@ -20,6 +22,7 @@
     {
       "date": "2025",
       "nom": "Rolex Fastnet Race, arrivée de la course",
+      "nom_en": "Rolex Fastnet Race, race finish",
       "lieu": "Cherbourg (50)",
       "partout": false,
       "gps": "49.643489, -1.6243269",
@@ -36,6 +39,7 @@
     {
       "date": "2025",
       "nom": "Festival Celtes-en-Ouche, concert Back to Church",
+      "nom_en": "Festival Celtes-en-Ouche, Back to Church concert",
       "lieu": "Conches-en-Ouche (27)",
       "partout": false,
       "gps": "48.9624786, 0.9419962",
@@ -44,6 +48,7 @@
     {
       "date": "2025",
       "nom": "Fête des Bulles, avec le Piping Orchestra",
+      "nom_en": "Fête des Bulles, with the Piping Orchestra",
       "lieu": "Bar-sur-Aube (10)",
       "partout": false,
       "gps": "48.2330224, 4.7068823",
@@ -60,6 +65,7 @@
     {
       "date": "2026",
       "nom": "Sloug Run, arrivée de la course",
+      "nom_en": "Sloug Run, race finish",
       "lieu": "Pleubian (22)",
       "partout": false,
       "gps": "48.8398507, -3.1444054",
@@ -92,6 +98,7 @@
     {
       "date": "2022",
       "nom": "Le Printemps dans la Ville, off du Printemps de Bourges",
+      "nom_en": "Le Printemps dans la Ville, Printemps de Bourges fringe",
       "lieu": "Bourges (18)",
       "partout": false,
       "gps": "47.0785064, 2.38967",
@@ -116,6 +123,7 @@
     {
       "date": "2023",
       "nom": "Marchés nocturnes",
+      "nom_en": "Night markets",
       "lieu": "Sarzeau (56)",
       "partout": false,
       "gps": "47.5276097, -2.7682292",
@@ -133,6 +141,7 @@
       "date": "2022",
       "nom": "Festival de la Liberté",
       "lieu": "Moutier (Suisse)",
+      "lieu_en": "Moutier (Switzerland)",
       "partout": false,
       "gps": "47.279387, 7.3703643",
       "ordre": 16
@@ -140,6 +149,7 @@
     {
       "date": "2023–24",
       "nom": "Brittany Ferries, concerts à bord",
+      "nom_en": "Brittany Ferries, concerts on board",
       "lieu": "Saint-Malo – Portsmouth",
       "partout": false,
       "gps": "50.297757, -1.8501386",
@@ -154,84 +164,98 @@
         {
           "date": "5 déc.",
           "nom": "Sainte-Barbe",
+          "nom_en": "Saint Barbara’s Day",
           "lieu": "Lagny-sur-Marne (77)",
           "gps": "48.8786041, 2.7225123"
         },
         {
           "date": "4 juil.",
           "nom": "Sloug Run, arrivée de la course",
+          "nom_en": "Sloug Run, race finish",
           "lieu": "Pleubian (22)",
           "gps": "48.8398507, -3.1444054"
         },
         {
           "date": "13 juin",
           "nom": "Fête de village",
+          "nom_en": "Village fête",
           "lieu": "Yèvres (28)",
           "gps": "48.2095885, 1.1897855"
         },
         {
           "date": "12 juin",
           "nom": "Soirée privée au parc des Buttes-Chaumont",
+          "nom_en": "Private party in the Parc des Buttes-Chaumont",
           "lieu": "Paris",
           "gps": "48.880827, 2.3809238"
         },
         {
           "date": "3 juin",
           "nom": "Soirée privée",
+          "nom_en": "Private party",
           "lieu": "Guermantes (77)",
           "gps": "48.8537293, 2.6981814"
         },
         {
           "date": "mai",
           "nom": "Jardin d’Acclimatation, animations pirates (9 représentations)",
+          "nom_en": "Jardin d’Acclimatation, pirate entertainment (9 performances)",
           "lieu": "Bois de Boulogne, Paris",
           "gps": "48.8777811, 2.2697644"
         },
         {
           "date": "25 avril",
           "nom": "Soirée irlandaise",
+          "nom_en": "Irish night",
           "lieu": "Thise (25)",
           "gps": "47.2833907, 6.0769267"
         },
         {
           "date": "28 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Morienval (60)",
           "gps": "49.2980551, 2.9214445"
         },
         {
           "date": "21 mars",
           "nom": "Saint-Patrick, salle de l’Abbaye",
+          "nom_en": "St Patrick’s Day, Salle de l’Abbaye",
           "lieu": "Hénin-Beaumont (62)",
           "gps": "50.4235967, 2.9453422"
         },
         {
           "date": "20 mars",
           "nom": "Saint-Patrick chez V and B",
+          "nom_en": "St Patrick’s Day at V and B",
           "lieu": "Niort (79)",
           "gps": "46.3357179, -0.4124774"
         },
         {
           "date": "17 mars",
           "nom": "Saint-Patrick au O’Sullivans Bastille",
+          "nom_en": "St Patrick’s Day at O’Sullivans Bastille",
           "lieu": "Paris",
           "gps": "48.8529243, 2.3701855"
         },
         {
           "date": "14 mars",
           "nom": "Saint-Patrick au Boom Boom Villette",
+          "nom_en": "St Patrick’s Day at Boom Boom Villette",
           "lieu": "Paris",
           "gps": "48.8966098, 2.3885697"
         },
         {
           "date": "13 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Chaumont-en-Vexin (60)",
           "gps": "49.2623635, 1.8823472"
         },
         {
           "date": "6 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Bachant (59)",
           "gps": "50.2102172, 3.8633623"
         }
@@ -244,36 +268,42 @@
         {
           "date": "6 déc.",
           "nom": "Bibliothèque Robert-Desnos",
+          "nom_en": "Robert-Desnos library",
           "lieu": "Montreuil (93)",
           "gps": "48.862005, 2.4399242"
         },
         {
           "date": "22 nov.",
           "nom": "Soirée de la Sainte-Barbe",
+          "nom_en": "Saint Barbara’s Day party",
           "lieu": "Épernay (51)",
           "gps": "49.0232966, 3.9611734"
         },
         {
           "date": "16 nov.",
           "nom": "Festival Celtes-en-Ouche, concert Back to Church à l’église Sainte-Foy",
+          "nom_en": "Festival Celtes-en-Ouche, Back to Church concert at the Sainte-Foy church",
           "lieu": "Conches-en-Ouche (27)",
           "gps": "48.9624786, 0.9419962"
         },
         {
           "date": "25 oct.",
           "nom": "Soirée irlandaise",
+          "nom_en": "Irish night",
           "lieu": "Ons-en-Bray (60)",
           "gps": "49.4214778, 1.9186849"
         },
         {
           "date": "27–28 sept.",
           "nom": "Fête des Bulles, avec le Piping Orchestra",
+          "nom_en": "Fête des Bulles, with the Piping Orchestra",
           "lieu": "Bar-sur-Aube (10)",
           "gps": "48.2330224, 4.7068823"
         },
         {
           "date": "13 sept.",
           "nom": "Concert pour une association",
+          "nom_en": "Concert for a non-profit",
           "lieu": "Essonne (91)",
           "gps": "48.7014828, 2.1654918"
         },
@@ -298,6 +328,7 @@
         {
           "date": "29 juil.",
           "nom": "Rolex Fastnet Race, arrivée de la course",
+          "nom_en": "Rolex Fastnet Race, race finish",
           "lieu": "Cherbourg (50)",
           "gps": "49.643489, -1.6243269"
         },
@@ -328,78 +359,91 @@
         {
           "date": "31 mai",
           "nom": "Championnats de France d’équitation, Écuries de la Malle",
+          "nom_en": "French equestrian championships, Écuries de la Malle",
           "lieu": "Saint-Brice-Courcelles (51)",
           "gps": "49.2772846, 3.9874045"
         },
         {
           "date": "26 mai",
           "nom": "Événement privé",
+          "nom_en": "Private event",
           "lieu": "Val-d’Oise (95)",
           "gps": "49.1667291, 1.7772983"
         },
         {
           "date": "24 mai",
           "nom": "Festival Printemps de l’Aspres, 22e édition",
+          "nom_en": "Festival Printemps de l’Aspres, 22nd edition",
           "lieu": "Pyrénées-Orientales (66)",
           "gps": "42.5852588, 2.8838241"
         },
         {
           "date": "27 avril",
           "nom": "Centre culturel L’Odyssée",
+          "nom_en": "L’Odyssée cultural centre",
           "lieu": "Valenciennes (59)",
           "gps": "50.3541816, 3.4891775"
         },
         {
           "date": "26 avril",
           "nom": "Inauguration de la Coulée verte",
+          "nom_en": "Opening of the Coulée verte",
           "lieu": "Changé (72)",
           "gps": "47.9845387, 0.2832193"
         },
         {
           "date": "29 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Morienval (60)",
           "gps": "49.298068, 2.9214221"
         },
         {
           "date": "22 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Saint-Martin-la-Garenne (78)",
           "gps": "49.03922, 1.6882522"
         },
         {
           "date": "21 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Fontenay-Mauvoisin (78)",
           "gps": "48.9659873, 1.653932"
         },
         {
           "date": "20 mars",
           "nom": "Saint-Patrick au Bar de la Grange",
+          "nom_en": "St Patrick’s Day at the Bar de la Grange",
           "lieu": "Bois-d’Arcy (78)",
           "gps": "48.7987559, 2.0246789"
         },
         {
           "date": "17 mars",
           "nom": "Saint-Patrick au O’Sullivans Châtelet",
+          "nom_en": "St Patrick’s Day at O’Sullivans Châtelet",
           "lieu": "Paris",
           "gps": "48.859186, 2.3498547"
         },
         {
           "date": "15 mars",
           "nom": "Saint-Patrick à La Lanterne",
+          "nom_en": "St Patrick’s Day at La Lanterne",
           "lieu": "Rambouillet (78)",
           "gps": "48.6468666, 1.8232091"
         },
         {
           "date": "14 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Marly (59)",
           "gps": "50.350122, 3.5437748"
         },
         {
           "date": "8 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Bachant (59)",
           "gps": "50.2102278, 3.8633316"
         }
@@ -412,12 +456,14 @@
         {
           "date": "12 déc.",
           "nom": "Event2Be, soirée au Chateauform’",
+          "nom_en": "Event2Be, evening at the Chateauform’",
           "lieu": "Oise (60)",
           "gps": "49.3580839, 2.3128338"
         },
         {
           "date": "4 déc.",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Oise (60)",
           "gps": "49.4205611, 2.8220598"
         },
@@ -430,7 +476,9 @@
         {
           "date": "3–5 nov.",
           "nom": "Brittany Ferries, dernier voyage du Bretagne",
+          "nom_en": "Brittany Ferries, the Bretagne’s last voyage",
           "lieu": "en mer, Manche",
+          "lieu_en": "at sea, English Channel",
           "gps": "50.1717262, -2.1862286"
         },
         {
@@ -442,48 +490,57 @@
         {
           "date": "19 oct.",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Belgique",
+          "lieu_en": "Belgium",
           "gps": "50.6870405, 3.3186237"
         },
         {
           "date": "12 oct.",
           "nom": "Anniversaire, concert privé",
+          "nom_en": "Birthday, private concert",
           "lieu": "Essonne (91)",
           "gps": "48.6397853, 2.3228375"
         },
         {
           "date": "5 oct.",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Orne (61)",
           "gps": "48.5387954, 0.7451989"
         },
         {
           "date": "28 sept.",
           "nom": "Concert pour une association",
+          "nom_en": "Concert for a non-profit",
           "lieu": "Essonne (91)",
           "gps": "48.7018696, 2.1645164"
         },
         {
           "date": "sept.",
           "nom": "Fête de l’Irlande d’une école",
+          "nom_en": "A school’s Irish festival",
           "lieu": "Yvelines (78)",
           "gps": "48.7969449, 2.1235065"
         },
         {
           "date": "23 août",
           "nom": "Marché nocturne",
+          "nom_en": "Night market",
           "lieu": "Rosporden (29)",
           "gps": "47.9569827, -3.8266353"
         },
         {
           "date": "21 août",
           "nom": "Marchés nocturnes",
+          "nom_en": "Night markets",
           "lieu": "Plouhinec (56)",
           "gps": "47.6972547, -3.2516804"
         },
         {
           "date": "10 août",
           "nom": "Concert d’été",
+          "nom_en": "Summer concert",
           "lieu": "Mesnil-en-Ouche (27)",
           "gps": "48.9501869, 0.6233186"
         },
@@ -496,6 +553,7 @@
         {
           "date": "12 juil.",
           "nom": "Les Sables Show, ouverture du festival",
+          "nom_en": "Les Sables Show, festival opening",
           "lieu": "Villers-sur-Mer (14)",
           "gps": "49.3237786, -0.0058893"
         },
@@ -508,72 +566,85 @@
         {
           "date": "24 mai",
           "nom": "Tir en Campagne, fête irlandaise",
+          "nom_en": "Tir en Campagne, Irish party",
           "lieu": "Rueyres-les-Prés (Suisse)",
+          "lieu_en": "Rueyres-les-Prés (Switzerland)",
           "gps": "46.8570266, 6.9190121"
         },
         {
           "date": "27 avril",
           "nom": "Concours hippique des Écuries de la Malle",
+          "nom_en": "Show-jumping competition at the Écuries de la Malle",
           "lieu": "Saint-Brice-Courcelles (51)",
           "gps": "49.276759, 3.9857922"
         },
         {
           "date": "20 avril",
           "nom": "Atout Cœur, fête irlandaise",
+          "nom_en": "Atout Cœur, Irish party",
           "lieu": "Luzé (37)",
           "gps": "46.9822789, 0.485925"
         },
         {
           "date": "19 avril",
           "nom": "Soirée irlandaise d’Expressions02",
+          "nom_en": "Irish night by Expressions02",
           "lieu": "Coincy (02)",
           "gps": "49.1600031, 3.4176393"
         },
         {
           "date": "13 avril",
           "nom": "Anniversaire sur une péniche",
+          "nom_en": "Birthday party on a barge",
           "lieu": "Saint-Cloud (92)",
           "gps": "48.8324319, 2.2248742"
         },
         {
           "date": "30 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Morienval (60)",
           "gps": "49.2981774, 2.9216847"
         },
         {
           "date": "23 mars",
           "nom": "Saint-Patrick aux Petites Bulles",
+          "nom_en": "St Patrick’s Day at Les Petites Bulles",
           "lieu": "Montilliers (49)",
           "gps": "47.1824143, -0.5086614"
         },
         {
           "date": "22 mars",
           "nom": "Saint-Patrick chez V and B",
+          "nom_en": "St Patrick’s Day at V and B",
           "lieu": "Segré-en-Anjou-Bleu (49)",
           "gps": "47.6974485, -0.8659584"
         },
         {
           "date": "21 mars",
           "nom": "Saint-Patrick, soirée d’entreprise",
+          "nom_en": "St Patrick’s Day, corporate party",
           "lieu": "La Défense (92)",
           "gps": "48.8827076, 2.2473163"
         },
         {
           "date": "17 mars",
           "nom": "Saint-Patrick à La Felicità",
+          "nom_en": "St Patrick’s Day at La Felicità",
           "lieu": "Paris",
           "gps": "48.8331356, 2.3722217"
         },
         {
           "date": "16 mars",
           "nom": "Saint-Patrick au Trait d’Union",
+          "nom_en": "St Patrick’s Day at the Trait d’Union",
           "lieu": "Vendin-le-Vieil (62)",
           "gps": "50.4607667, 2.8480501"
         },
         {
           "date": "15 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Marly (59)",
           "gps": "50.3483097, 3.5504717"
         }
@@ -586,18 +657,21 @@
         {
           "date": "21 déc.",
           "nom": "Event2Be, soirée prohibition au Chateauform’",
+          "nom_en": "Event2Be, Prohibition party at the Chateauform’",
           "lieu": "Seine-et-Marne (77)",
           "gps": "48.5373531, 2.5580142"
         },
         {
           "date": "15–18 déc.",
           "nom": "Brittany Ferries, concerts à bord du Bretagne",
+          "nom_en": "Brittany Ferries, concerts on board the Bretagne",
           "lieu": "Saint-Malo – Portsmouth",
           "gps": "50.297757, -1.8501386"
         },
         {
           "date": "5 déc.",
           "nom": "Event2Be, soirée prohibition au Chateauform’",
+          "nom_en": "Event2Be, Prohibition party at the Chateauform’",
           "lieu": "Val-d’Oise (95)",
           "gps": "49.1883619, 2.2227123"
         },
@@ -610,54 +684,63 @@
         {
           "date": "10 sept.",
           "nom": "Concert privé",
+          "nom_en": "Private concert",
           "lieu": "Yonne (89)",
           "gps": "48.1500445, 3.3110994"
         },
         {
           "date": "9 sept.",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Seine-et-Marne (77)",
           "gps": "48.1818563, 2.7034759"
         },
         {
           "date": "24 août",
           "nom": "Marché nocturne",
+          "nom_en": "Night market",
           "lieu": "Sarzeau (56)",
           "gps": "47.5276097, -2.7682292"
         },
         {
           "date": "19 août",
           "nom": "Festivallon, au bar L’Horloge",
+          "nom_en": "Festivallon, at the L’Horloge bar",
           "lieu": "Avallon (89)",
           "gps": "47.487394, 3.9071451"
         },
         {
           "date": "18 août",
           "nom": "Festivallon, à Autour d’un verre",
+          "nom_en": "Festivallon, at Autour d’un verre",
           "lieu": "Yonne (89)",
           "gps": "47.6246227, 3.8625557"
         },
         {
           "date": "17 août",
           "nom": "Festivallon, à L’Embuscade",
+          "nom_en": "Festivallon, at L’Embuscade",
           "lieu": "Yonne (89)",
           "gps": "47.4818842, 3.9784134"
         },
         {
           "date": "16 août",
           "nom": "Festivallon, au Saint-Valentin",
+          "nom_en": "Festivallon, at the Saint-Valentin",
           "lieu": "Yonne (89)",
           "gps": "47.49912, 4.1220437"
         },
         {
           "date": "15 août",
           "nom": "Festivallon, au Hameau du Pierreux",
+          "nom_en": "Festivallon, at the Hameau du Pierreux",
           "lieu": "Yonne (89)",
           "gps": "47.605267, 3.9490181"
         },
         {
           "date": "14 août",
           "nom": "Festivallon, à la Crêp’80",
+          "nom_en": "Festivallon, at the Crêp’80",
           "lieu": "Avallon (89)",
           "gps": "47.4915383, 3.9128059"
         },
@@ -682,120 +765,140 @@
         {
           "date": "8 juil.",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Seine-et-Marne (77)",
           "gps": "48.1835618, 2.9564541"
         },
         {
           "date": "17 juin",
           "nom": "Mariage au Domaine du Réveillon",
+          "nom_en": "Wedding at the Domaine du Réveillon",
           "lieu": "Nièvre (58)",
           "gps": "47.4537506, 3.2616111"
         },
         {
           "date": "juin",
           "nom": "Mariage à L’Avallonnaise",
+          "nom_en": "Wedding at L’Avallonnaise",
           "lieu": "Avallon (89)",
           "gps": "47.4917645, 3.9112839"
         },
         {
           "date": "28 mai",
           "nom": "Fête des associations",
+          "nom_en": "Community associations fair",
           "lieu": "Aubergenville (78)",
           "gps": "48.976774, 1.8437671"
         },
         {
           "date": "13 mai",
           "nom": "Apéro-concert au Domaine de Villarceaux",
+          "nom_en": "Apéro-concert at the Domaine de Villarceaux",
           "lieu": "Chaussy (95)",
           "gps": "49.119028, 1.7079755"
         },
         {
           "date": "11 mai",
           "nom": "Live pour Normandie Tourisme",
+          "nom_en": "Live for Normandie Tourisme",
           "lieu": "Caen (14)",
           "gps": "49.1991722, -0.3782806"
         },
         {
           "date": "6 mai",
           "nom": "Mariage sur le thème de l’Irlande",
+          "nom_en": "Irish-themed wedding",
           "lieu": "Rhône (69)",
           "gps": "46.0148634, 4.6604063"
         },
         {
           "date": "22 avril",
           "nom": "Soirée irlandaise",
+          "nom_en": "Irish night",
           "lieu": "Livry-sur-Seine (77)",
           "gps": "48.5090375, 2.6822897"
         },
         {
           "date": "1er avril",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Morienval (60)",
           "gps": "49.2980397, 2.9214836"
         },
         {
           "date": "31 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Wavrechain-sous-Denain (59)",
           "gps": "50.327976, 3.4148801"
         },
         {
           "date": "30 mars",
           "nom": "Saint-Patrick des sapeurs-pompiers",
+          "nom_en": "Firefighters’ St Patrick’s Day",
           "lieu": "Aulnay-sous-Bois (93)",
           "gps": "48.9480577, 2.5145366"
         },
         {
           "date": "25 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Gretz-Armainvilliers (77)",
           "gps": "48.7425498, 2.7401204"
         },
         {
           "date": "24 mars",
           "nom": "Saint-Patrick au Bureau",
+          "nom_en": "St Patrick’s Day at Au Bureau",
           "lieu": "Montargis (45)",
           "gps": "47.9764379, 2.7335394"
         },
         {
           "date": "19 mars",
           "nom": "Saint-Patrick aux Sarrazins",
+          "nom_en": "St Patrick’s Day at Les Sarrazins",
           "lieu": "Lille (59)",
           "gps": "50.6252125, 3.0488906"
         },
         {
           "date": "18 mars",
           "nom": "Saint-Patrick à L’Imaginaire",
+          "nom_en": "St Patrick’s Day at L’Imaginaire",
           "lieu": "Douchy-les-Mines (59)",
           "gps": "50.2999878, 3.3915487"
         },
         {
           "date": "17 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Bièvres (91)",
           "gps": "48.755037, 2.2157227"
         },
         {
           "date": "11 mars",
           "nom": "Saint-Patrick",
+          "nom_en": "St Patrick’s Day",
           "lieu": "Crusnes (54)",
           "gps": "49.429468, 5.9315308"
         },
         {
           "date": "10 mars",
           "nom": "Saint-Patrick, bar éphémère",
+          "nom_en": "St Patrick’s Day, pop-up bar",
           "lieu": "Cattenom (57)",
           "gps": "49.4061478, 6.2410614"
         },
         {
           "date": "1er mars",
           "nom": "Saint-Patrick au Billy Bob’s",
+          "nom_en": "St Patrick’s Day at Billy Bob’s",
           "lieu": "Disneyland Paris (77)",
           "gps": "48.8691316, 2.7846298"
         },
         {
           "date": "11 févr.",
           "nom": "Fête médiévale",
+          "nom_en": "Medieval fair",
           "lieu": "Les Alluets-le-Roi (78)",
           "gps": "48.910838, 1.922371"
         }
@@ -808,6 +911,7 @@
         {
           "date": "26 nov.",
           "nom": "Concert d’automne, église Saint-Étienne",
+          "nom_en": "Autumn concert, Saint-Étienne church",
           "lieu": "Loiret (45)",
           "gps": "47.6215556, 2.4923692"
         },
@@ -820,6 +924,7 @@
         {
           "date": "automne",
           "nom": "Inauguration d’usine, avec Event2Be",
+          "nom_en": "Factory opening, with Event2Be",
           "lieu": "Oise (60)",
           "gps": "49.146465, 2.3512614"
         },
@@ -832,6 +937,7 @@
         {
           "date": "24 sept.",
           "nom": "Mariage au Château Sentout",
+          "nom_en": "Wedding at the Château Sentout",
           "lieu": "Gironde (33)",
           "gps": "44.729, -0.4216401"
         },
@@ -844,12 +950,14 @@
         {
           "date": "26 août",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Loir-et-Cher (41)",
           "gps": "47.5871091, 1.9840326"
         },
         {
           "date": "14 août",
           "nom": "Festival en Gévaudan, 15e édition",
+          "nom_en": "Festival en Gévaudan, 15th edition",
           "lieu": "Saugues (43)",
           "gps": "44.959499, 3.5416583"
         },
@@ -868,6 +976,7 @@
         {
           "date": "6 août",
           "nom": "Mariage",
+          "nom_en": "Wedding",
           "lieu": "Seine-et-Marne (77)",
           "gps": "48.1399547, 2.8036083"
         },
@@ -880,72 +989,85 @@
         {
           "date": "16 juil.",
           "nom": "Le Ouestival, au Captain Fox",
+          "nom_en": "Le Ouestival, at the Captain Fox",
           "lieu": "Bois-Colombes (92)",
           "gps": "48.921616, 2.2720185"
         },
         {
           "date": "21 juin",
           "nom": "Fête de la musique",
+          "nom_en": "Fête de la Musique",
           "lieu": "Blainville-sur-Mer (50)",
           "gps": "49.0669812, -1.582825"
         },
         {
           "date": "23 avril",
           "nom": "O’Brian’s Irish Pub, OFF du Printemps de Bourges",
+          "nom_en": "O’Brian’s Irish Pub, Printemps de Bourges fringe",
           "lieu": "Bourges (18)",
           "gps": "47.0785064, 2.38967"
         },
         {
           "date": "mars",
           "nom": "Festival de la Liberté, première scène à l’étranger",
+          "nom_en": "Festival de la Liberté, first stage abroad",
           "lieu": "Moutier (Suisse)",
+          "lieu_en": "Moutier (Switzerland)",
           "gps": "47.279387, 7.3703643"
         },
         {
           "date": "25 mars",
           "nom": "Saint-Patrick au Bureau",
+          "nom_en": "St Patrick’s Day at Au Bureau",
           "lieu": "Montargis (45)",
           "gps": "47.9764379, 2.7335394"
         },
         {
           "date": "19 mars",
           "nom": "Saint-Patrick, festival Couleurs du monde",
+          "nom_en": "St Patrick’s Day, Couleurs du monde festival",
           "lieu": "Pujols (47)",
           "gps": "44.3858881, 0.6863515"
         },
         {
           "date": "17 mars",
           "nom": "Saint-Patrick au O’Brian’s Irish Pub",
+          "nom_en": "St Patrick’s Day at O’Brian’s Irish Pub",
           "lieu": "Bourges (18)",
           "gps": "47.0785094, 2.3896928"
         },
         {
           "date": "mars",
           "nom": "Saint-Patrick chez V and B",
+          "nom_en": "St Patrick’s Day at V and B",
           "lieu": "Segré (49)",
           "gps": "47.6976006, -0.8658873"
         },
         {
           "date": "mars",
           "nom": "Saint-Patrick chez V and B",
+          "nom_en": "St Patrick’s Day at V and B",
           "lieu": "Bergerac (24)",
           "gps": "44.8408662, 0.4623283"
         },
         {
           "date": "mars",
           "nom": "Saint-Patrick avec Génération Charmont",
+          "nom_en": "St Patrick’s Day with Génération Charmont",
           "lieu": "Charmont-en-Beauce (45)",
           "gps": "48.2303197, 2.1068615"
         },
         {
           "date": "mars",
           "nom": "Saint-Patrick du restaurant universitaire",
+          "nom_en": "University canteen St Patrick’s Day",
           "lieu": "Cergy (95)",
           "gps": "49.043145, 2.08474"
         },
         {
           "date": "1er janv.",
           "nom": "Nouvel an en EHPAD",
+          "nom_en": "New Year’s Eve at a care home",
           "lieu": "Massy (91)",
           "gps": "48.7271938, 2.2561719"
         }
@@ -953,17 +1075,20 @@
     },
     {
       "annee": "Les débuts",
+      "annee_en": "The early days",
       "nombre": 10,
       "concerts": [
         {
           "date": "2021",
           "nom": "Saint-Patrick 2021 et autres soirées à L’Époque",
+          "nom_en": "St Patrick’s Day 2021 and other nights at L’Époque",
           "lieu": "Chatou (78)",
           "gps": "48.8894041, 2.1585946"
         },
         {
           "date": "",
           "nom": "The Soul Cat, notre pub QG : 5 concerts et un tournage",
+          "nom_en": "The Soul Cat, our home pub: 5 concerts and a video shoot",
           "lieu": "Val-de-Marne (94)",
           "gps": "48.8198497, 2.4752211"
         },
@@ -988,30 +1113,35 @@
         {
           "date": "",
           "nom": "Fête de quartier, en duo",
+          "nom_en": "Neighbourhood party, as a duo",
           "lieu": "Mantes-la-Ville (78)",
           "gps": "48.9818664, 1.695102"
         },
         {
           "date": "",
           "nom": "Concert pour les professeurs",
+          "nom_en": "Concert for the teachers",
           "lieu": "Collège Saint-Spire, Corbeil-Essonnes (91)",
           "gps": "48.6102111, 2.4853585"
         },
         {
           "date": "",
           "nom": "Concert pour les professeurs",
+          "nom_en": "Concert for the teachers",
           "lieu": "Lycée Saint-Léon, Corbeil-Essonnes (91)",
           "gps": "48.6120576, 2.5352133"
         },
         {
           "date": "",
           "nom": "Premier mariage du groupe",
+          "nom_en": "The band’s first wedding",
           "lieu": "Finistère (29)",
           "gps": "47.9075468, -4.1493838"
         },
         {
           "date": "",
           "nom": "Fête de la Sainte-Barbe des pompiers",
+          "nom_en": "Firefighters’ Saint Barbara’s Day party",
           "lieu": "La Celle-Saint-Cloud (78)",
           "gps": "48.8487534, 2.1365765"
         }

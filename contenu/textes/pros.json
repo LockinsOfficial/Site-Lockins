@@ -1,47 +1,77 @@
 {
   "entete": {
     "etiquette": "Pros · Organisateurs & programmateurs",
+    "etiquette_en": "Promoters · Organisers & bookers",
     "titre": "Accueillir Lockins.",
-    "texte": "Du trio acoustique au quintette des grandes scènes, de 45 à 150 minutes de concert : les formules, les instruments et la fiche technique, réunis sur une page."
+    "titre_en": "Hosting Lockins.",
+    "texte": "Du trio acoustique au quintette des grandes scènes, de 45 à 150 minutes de concert : les formules, les instruments et la fiche technique, réunis sur une page.",
+    "texte_en": "From the acoustic trio to the five-piece for big stages, from 45 to 150 minutes of music: line-ups, instruments and tech specs, all on one page."
   },
   "formules": {
     "etiquette": "Les formules",
+    "etiquette_en": "Line-ups",
     "titre": "De 3 à 6 musiciens.",
+    "titre_en": "From 3 to 6 musicians.",
     "texte": "Né dans les pubs, à son meilleur sur les grandes scènes de festivals : Lockins se joue en petit comité comme en grand format.",
+    "texte_en": "Born in the pubs, at its best on the big festival stages: Lockins plays intimate venues and large events alike.",
     "sous_titre": "Le trio acoustique",
+    "sous_titre_en": "The acoustic trio",
     "texte_2": "Romain, Pierre-Alexis et Elliott, le trio fondateur.",
+    "texte_2_en": "Romain, Pierre-Alexis and Elliott, the founding trio.",
     "texte_3": "Le format né dans les pubs : des chansons dansantes, au plus près du public.",
+    "texte_3_en": "The format born in the pubs: songs to dance to, up close with the audience.",
     "sous_titre_2": "Le quintette",
+    "sous_titre_2_en": "The five-piece",
     "texte_4": "Romain, Pierre-Alexis et Elliott, rejoints par Steph à la contrebasse et Hugo au violon.",
+    "texte_4_en": "Romain, Pierre-Alexis and Elliott, joined by Steph on double bass and Hugo on fiddle.",
     "texte_5": "La formation complète, celle des grandes scènes de festivals.",
+    "texte_5_en": "The full line-up, the one for big festival stages.",
     "sous_titre_3": "Le spectacle clés en main",
+    "sous_titre_3_en": "The turnkey show",
     "texte_6": "Les musiciens de Lockins, accompagnés de danseuses.",
-    "texte_7": "Un spectacle complet, prêt à jouer. Écrivez-nous pour en recevoir le détail."
+    "texte_6_en": "The musicians of Lockins, with dancers.",
+    "texte_7": "Un spectacle complet, prêt à jouer. Écrivez-nous pour en recevoir le détail.",
+    "texte_7_en": "A complete show, ready to go. Write to us for the details."
   },
   "duree": {
     "etiquette": "Temps de jeu",
+    "etiquette_en": "Set length",
     "titre": "45, 90, 120 ou 150 minutes.",
-    "texte": "Concert et rappel compris : la durée est convenue à la signature du contrat. Le format de 45 minutes est réservé aux festivals. Si plusieurs formations se succèdent, prévoir au moins 15 minutes de changement de plateau."
+    "titre_en": "45, 90, 120 or 150 minutes.",
+    "texte": "Concert et rappel compris : la durée est convenue à la signature du contrat. Le format de 45 minutes est réservé aux festivals. Si plusieurs formations se succèdent, prévoir au moins 15 minutes de changement de plateau.",
+    "texte_en": "Encore included: the set length is agreed when the contract is signed. The 45-minute set is for festivals only. If several acts follow one another, allow at least 15 minutes for the changeover."
   },
   "instruments": {
     "etiquette": "Les instruments",
+    "etiquette_en": "The instruments",
     "titre": "Cinq musiciens, cinq voix.",
-    "note": "Le groupe fournit ses instruments et leurs câbles ; micros, pieds, DI, retours et façade sont fournis par le sonorisateur. Batteur gaucher, kit monté en miroir. Tout le détail est dans la fiche technique."
+    "titre_en": "Five musicians, five voices.",
+    "note": "Le groupe fournit ses instruments et leurs câbles ; micros, pieds, DI, retours et façade sont fournis par le sonorisateur. Batteur gaucher, kit monté en miroir. Tout le détail est dans la fiche technique.",
+    "note_en": "The band brings its own instruments and cables; microphones, stands, DIs, monitors and PA are provided by the sound company. Left-handed drummer, kit set up mirrored. Full details are in the technical rider."
   },
   "technique": {
     "etiquette": "Infos techniques · Formation 5-tet",
+    "etiquette_en": "Technical information · Five-piece line-up",
     "titre": "Ce qu’il faut prévoir.",
+    "titre_en": "What to provide.",
     "sous_titre": "Le groupe tourne sans technicien.",
+    "sous_titre_en": "The band tours without its own technicians.",
     "texte": "Sonorisation complète, ingénieur du son, éclairage et régisseur lumière sont à prévoir par l’organisateur.",
-    "note": "Le détail du patch, le plan de scène, les loges et le catering sont dans la fiche technique et le rider (version 4, octobre 2026)."
+    "texte_en": "The organiser provides the full PA, a sound engineer, stage lighting and a lighting operator.",
+    "note": "Le détail du patch, le plan de scène, les loges et le catering sont dans la fiche technique et le rider (version 4, octobre 2026).",
+    "note_en": "The full input list, stage plot, dressing room and catering details are in the technical and hospitality rider (version 4, October 2026)."
   },
   "documents": {
     "etiquette": "Documentation technique",
+    "etiquette_en": "Technical documents",
     "texte": "Version claire pour l’impression, sombre pour la lecture à l’écran.",
+    "texte_en": "Light version for printing, dark for reading on screen.",
     "liste": [
       {
         "titre": "Fiche technique & rider",
+        "titre_en": "Technical & hospitality rider",
         "version": "Version 4 · octobre 2026",
+        "version_en": "Version 4 · October 2026",
         "fr_clair": "/documents/lockins-rider-fr-clair.pdf",
         "fr_sombre": "/documents/lockins-rider-fr-sombre.pdf",
         "en_clair": "/documents/lockins-rider-en-light.pdf",
@@ -49,7 +79,9 @@
       },
       {
         "titre": "Dossier de presse",
+        "titre_en": "Press kit",
         "version": "Édition 2026",
+        "version_en": "2026 edition",
         "fr_clair": "/documents/lockins-dossier-de-presse-fr-clair.pdf",
         "fr_sombre": "/documents/lockins-dossier-de-presse-fr-sombre.pdf",
         "en_clair": "/documents/lockins-press-kit-en-light.pdf",

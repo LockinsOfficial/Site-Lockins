@@ -377,6 +377,19 @@ main, .footer { position: relative; z-index: 1; }
 /* Boutique : le même bouton que Contact, sur un doré léger ; collé à lui */
 .nav__shop { margin-right: -18px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--gold); }
 .nav__shop[aria-current] { background: color-mix(in srgb, var(--gold) 28%, transparent); }
+/* Le choix de la langue, au bout de la barre : la langue affichée, et le lien vers l'autre (le site anglais est dans en/) */
+.lang {
+  display: inline-flex; flex: none; align-items: center; gap: 2px;
+  margin-left: -12px; padding: 3px; border-radius: 999px;
+  border: 1px solid rgba(var(--bone-rgb), .16);
+}
+.lang > * {
+  display: grid; place-items: center; min-width: 40px; height: 36px; padding: 0 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: .06em;
+}
+.lang__on { background: rgba(var(--bone-rgb), .16); color: var(--bone); }
+.lang__alt { color: var(--ash); transition: color .3s, background-color .3s; }
+.lang__alt:hover, .lang__alt:focus-visible { color: var(--bone); background: rgba(var(--bone-rgb), .09); }
 
 .burger { display: none; width: 46px; height: 46px; margin-left: 4px; border-radius: var(--r); position: relative; }
 .burger span {

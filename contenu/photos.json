@@ -6,7 +6,9 @@
       "largeur": 2000,
       "hauteur": 1600,
       "alt": "Lockins en concert sur une scène dressée face à la mer, à la nuit tombante, devant un public nombreux installé sur les gradins.",
+      "alt_en": "Lockins playing on a stage set up facing the sea at nightfall, in front of a large crowd seated in the stands.",
       "legende": "Face à la mer, à la nuit tombante. Photo : Mathilde Hamelin.",
+      "legende_en": "Facing the sea, at nightfall. Photo: Mathilde Hamelin.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -16,7 +18,9 @@
       "largeur": 2000,
       "hauteur": 1333,
       "alt": "Lockins en trio sur scène sous des projecteurs verts : guitare, bodhrán et mandoline.",
+      "alt_en": "Lockins as a trio on stage under green spotlights: guitar, bodhrán and mandolin.",
       "legende": "Sur scène, en trio",
+      "legende_en": "On stage, as a trio",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -26,7 +30,9 @@
       "largeur": 1333,
       "hauteur": 2000,
       "alt": "Vue plongeante sur Lockins en concert, scène baignée de lumière rouge et orangée, public attablé au premier plan.",
+      "alt_en": "Looking down on Lockins in concert, the stage bathed in red and orange light, with the audience seated at tables in the foreground.",
       "legende": "Face au public",
+      "legende_en": "Facing the audience",
       "format": "portrait",
       "miniature_largeur": 800
     },
@@ -36,6 +42,7 @@
       "largeur": 2000,
       "hauteur": 1333,
       "alt": "Lockins en trio sous des lumières bleues et violettes, devant un écran affichant le drapeau gallois pour la Saint-David.",
+      "alt_en": "Lockins as a trio under blue and purple lights, in front of a screen showing the Welsh flag for St David’s Day.",
       "legende": "St David’s Day 2023",
       "format": "paysage",
       "miniature_largeur": 1000
@@ -46,7 +53,9 @@
       "largeur": 1500,
       "hauteur": 2000,
       "alt": "Vue depuis la scène : un musicien de Lockins, de dos, joue face à une foule massée sur une place bordée de villas et de mâts à drapeaux.",
+      "alt_en": "The view from the stage: a Lockins musician, seen from behind, plays to a crowd packed into a square lined with villas and flagpoles.",
       "legende": "Vue de la scène. Photo : Mathilde Hamelin.",
+      "legende_en": "The view from the stage. Photo: Mathilde Hamelin.",
       "format": "portrait",
       "miniature_largeur": 800
     },
@@ -56,7 +65,9 @@
       "largeur": 2000,
       "hauteur": 1500,
       "alt": "Vue plongeante sur Lockins en concert sur une scène couverte, au bord d’une longue plage bordée de cabines et de villas.",
+      "alt_en": "Looking down on Lockins playing on a covered stage beside a long beach lined with beach huts and villas.",
       "legende": "Sur la promenade, au bord de la plage. Photo : Mathilde Hamelin.",
+      "legende_en": "On the promenade, by the beach. Photo: Mathilde Hamelin.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -66,7 +77,9 @@
       "largeur": 2000,
       "hauteur": 1333,
       "alt": "Lockins en concert sur une scène couverte, au milieu d’un marché : banjo, contrebasse, guitare et batterie, devant la bannière du groupe.",
+      "alt_en": "Lockins playing on a covered stage in the middle of a market: banjo, double bass, guitar and drums, in front of the band’s banner.",
       "legende": "Un jour de marché. Photo : Francis Bonnot.",
+      "legende_en": "Market day. Photo: Francis Bonnot.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -75,7 +88,9 @@
       "largeur": 1015,
       "hauteur": 644,
       "alt": "Vue depuis la scène, sous une tente : Lockins joue devant un public nombreux réuni sur la pelouse d’une fête en plein air.",
+      "alt_en": "The view from the stage, under a marquee: Lockins playing to a large crowd gathered on the lawn at an open-air party.",
       "legende": "Depuis la scène, sous le chapiteau.",
+      "legende_en": "From the stage, under the big top.",
       "format": "paysage"
     },
     {
@@ -84,7 +99,9 @@
       "largeur": 2000,
       "hauteur": 1332,
       "alt": "Photo en noir et blanc : trois musiciens de Lockins chantent, guitare en main, dans un bar aux murs de briques.",
+      "alt_en": "Black-and-white photo: three Lockins musicians singing, guitars in hand, in a bar with brick walls.",
       "legende": "En trio acoustique.",
+      "legende_en": "As an acoustic trio.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -94,7 +111,9 @@
       "largeur": 2000,
       "hauteur": 1333,
       "alt": "Lockins en concert dans le chœur d’une église, devant l’autel : flûte traversière, violon, bodhrán, mandoline, contrebasse et guitare.",
+      "alt_en": "Lockins in concert in the choir of a church, in front of the altar: flute, fiddle, bodhrán, mandolin, double bass and guitar.",
       "legende": "*Back to Church*, devant l’autel.",
+      "legende_en": "*Back to Church*, in front of the altar.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -104,7 +123,9 @@
       "largeur": 2000,
       "hauteur": 1333,
       "alt": "Les musiciens de Lockins assis côte à côte dans une église, en plein fou rire, sous des lustres rouges.",
+      "alt_en": "The musicians of Lockins sitting side by side in a church, in fits of laughter, beneath red chandeliers.",
       "legende": "*Back to Church*, fou rire dans la nef.",
+      "legende_en": "*Back to Church*, fits of laughter in the nave.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -114,7 +135,9 @@
       "largeur": 2200,
       "hauteur": 1467,
       "alt": "Les musiciens de Lockins assis en rang dans la nef d’une église, sous les voûtes éclairées de rouge.",
+      "alt_en": "The musicians of Lockins sitting in a row in the nave of a church, beneath vaults lit in red.",
       "legende": "*Back to Church*, dans la nef.",
+      "legende_en": "*Back to Church*, in the nave.",
       "format": "paysage",
       "miniature_largeur": 1100
     },
@@ -124,7 +147,9 @@
       "largeur": 2000,
       "hauteur": 1333,
       "alt": "Quatre musiciens de Lockins jouent dans un sous-bois d’automne, sur un tapis de feuilles mortes : guitare, flûte irlandaise, bodhrán et banjo.",
+      "alt_en": "Four Lockins musicians playing in autumn woodland, on a carpet of fallen leaves: guitar, Irish flute, bodhrán and banjo.",
       "legende": "En forêt, un jour d’automne.",
+      "legende_en": "In the forest, on an autumn day.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -134,7 +159,9 @@
       "largeur": 2000,
       "hauteur": 1125,
       "alt": "Trois musiciens de Lockins jouent de la guitare et du banjo sur une plage, au pied des falaises, dans la lumière du soir.",
+      "alt_en": "Three Lockins musicians playing guitar and banjo on a beach at the foot of the cliffs, in the evening light.",
       "legende": "Au pied des falaises, dans la lumière du soir.",
+      "legende_en": "At the foot of the cliffs, in the evening light.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -144,7 +171,9 @@
       "largeur": 2000,
       "hauteur": 1500,
       "alt": "La scène encore vide avant le concert : structure en aluminium, enceintes, retours et micros, sur une place pavée.",
+      "alt_en": "The stage, still empty before the show: aluminium truss, speakers, monitors and microphones, on a cobbled square.",
       "legende": "Avant le concert.",
+      "legende_en": "Before the show.",
       "format": "paysage",
       "miniature_largeur": 1000
     },
@@ -154,7 +183,9 @@
       "largeur": 2000,
       "hauteur": 2000,
       "alt": "Le coffre d’un véhicule chargé à ras bord : étuis d’instruments, pieds et sacs de matériel.",
+      "alt_en": "The boot of a vehicle loaded to the brim: instrument cases, stands and gear bags.",
       "legende": "Tout le matériel, prêt à partir.",
+      "legende_en": "All the gear, ready to go.",
       "format": "portrait",
       "miniature_largeur": 800
     },
@@ -164,7 +195,9 @@
       "largeur": 2000,
       "hauteur": 1124,
       "alt": "Le CD Dirty Old Town de Lockins mis en scène sur une table en bois, entre coffrets, clés anciennes, bouteille de whisky et revolver ancien.",
+      "alt_en": "Lockins’ Dirty Old Town CD laid out on a wooden table among boxes, old keys, a bottle of whisky and an antique revolver.",
       "legende": "Le CD *Dirty Old Town*.",
+      "legende_en": "The *Dirty Old Town* CD.",
       "format": "paysage",
       "miniature_largeur": 1000
     }

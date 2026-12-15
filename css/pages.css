@@ -450,6 +450,8 @@ main, .footer, .sky { transition: opacity .55s var(--ease-out); }
 @media (max-width: 1180px) {
   .nav__links, .nav__cta { display: none; }
   .burger { display: block; margin-left: auto; }
+  .lang { margin-left: auto; }                 /* FR / EN reste dans la barre, juste avant le bouton du menu */
+  .lang + .burger { margin-left: -8px; }
   .nav { padding-right: 9px; }
 }
 @media (max-width: 980px) {

@@ -9,6 +9,10 @@
   // Ouverte directement depuis le disque (file://), la page n'envoie pas d'adresse d'origine à YouTube,
   // qui refuse alors de jouer la vidéo (erreur 153). Dans ce cas seulement, la vidéo s'ouvre sur YouTube.
   var local = location.protocol === 'file:';
+  // Les mots écrits par ce script, en français ou en anglais (site anglais : en/)
+  var EN = /^en/i.test(document.documentElement.lang);
+  var W = EN ? { lecteur: 'YouTube player: ', lancer: 'Play the video: ' }
+    : { lecteur: 'Lecteur YouTube : ', lancer: 'Lancer la vidéo : ' };
 
   function txt(el, sel) { var n = el.querySelector(sel); return n ? n.textContent : ''; }
   function title(btn) { return txt(btn, '.reel__t') || txt(btn, '.reel__sub-t'); }
@@ -34,7 +38,7 @@
       var f = document.createElement('iframe');
       f.className = 'reel__frame';
       f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      f.title = 'Lecteur YouTube : ' + title(current);
+      f.title = W.lecteur + title(current);
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -49,7 +53,7 @@
       start.querySelector('.reel__poster').src = 'https://i.ytimg.com/vi/' + btn.dataset.yt + '/hqdefault.jpg';
       start.querySelector('.reel__now-t').textContent = title(btn);
       start.querySelector('.reel__now-m').textContent = meta(btn);
-      start.setAttribute('aria-label', 'Lancer la vidéo : ' + title(btn));
+      start.setAttribute('aria-label', W.lancer + title(btn));
       play(); // choisir une vidéo, c'est vouloir la voir : on la lance tout de suite
     }
 

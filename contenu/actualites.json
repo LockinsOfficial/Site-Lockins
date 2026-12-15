@@ -3,22 +3,29 @@
     {
       "date": "Mars 2025",
       "categorie": "Nouvel album",
+      "categorie_en": "New album",
       "titre": "*Back to Church*, notre album live",
+      "titre_en": "*Back to Church*, our live album",
       "image": "assets/img/back-to-church-pochette-1400.jpg",
       "miniature": "assets/img/back-to-church-pochette-700.jpg",
       "largeur": 1400,
       "hauteur": 1264,
       "alt": "La pochette de Back to Church : les six musiciens de Lockins assis dans le chœur d’une église, sous l’orgue et les vitraux, avec le logo Lockins et le titre de l’album.",
+      "alt_en": "The cover of Back to Church: the six musicians of Lockins seated in the choir of a church, beneath the organ and the stained-glass windows, with the Lockins logo and the album title.",
       "texte": "Notre dernier disque est sorti ! Sept titres enregistrés en public dans une église, en France : des chants de marins et des ballades irlandaises réarrangés pour l’acoustique de la nef, et quelques surprises.",
+      "texte_en": "Our new record is out! Seven tracks recorded live in a church in France: sea shanties and Irish ballads rearranged for the acoustics of the nave, and a few surprises.",
       "texte2": "Il est à écouter ici même, dans la discographie, et à acheter sur Bandcamp.",
+      "texte2_en": "You can listen to it right here, in the discography, and buy it on Bandcamp.",
       "lien_image": "#back-to-church",
       "boutons": [
         {
           "texte": "Écouter l’album",
+          "texte_en": "Listen to the album",
           "lien": "#back-to-church"
         },
         {
           "texte": "Acheter l’album sur Bandcamp",
+          "texte_en": "Buy the album on Bandcamp",
           "lien": "https://lockins.bandcamp.com/album/back-to-church-live"
         }
       ],

@@ -5,7 +5,8 @@
    vers le PDF correspondant, rangé dans ses data-fr-clair,
    data-fr-sombre, data-en-clair et data-en-sombre.
    La langue proposée d'abord suit celle du navigateur : le
-   français s'il en fait partie, sinon l'anglais.
+   français s'il en fait partie, sinon l'anglais (sur le site
+   anglais, en/ : toujours l'anglais).
    La taille de chaque PDF est demandée au serveur (requête HEAD :
    l'en-tête seul, sans télécharger le fichier), une fois
    l'encadré près de l'écran.
@@ -15,17 +16,21 @@
   const box = document.getElementById('documents');
   if (!box) return;
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
-  const LANGUE = { fr: 'en français', en: 'en anglais' };
-  const VERSION = { clair: 'version claire', sombre: 'version sombre' };
+  // Sur le site anglais (en/), les mots en anglais et les documents anglais proposés d'abord
+  const EN = /^en/i.test(document.documentElement.lang);
+  const LANGUE = EN ? { fr: 'in French', en: 'in English' } : { fr: 'en français', en: 'en anglais' };
+  const VERSION = EN ? { clair: 'light version', sombre: 'dark version' } : { clair: 'version claire', sombre: 'version sombre' };
+  const W = EN ? { dl: 'Download', bientot: 'Coming soon', locale: 'en-GB', mo: ' MB', ko: ' KB' }
+    : { dl: 'Télécharger', bientot: 'Bientôt disponible', locale: 'fr-FR', mo: ' Mo', ko: ' Ko' };
 
   const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'fr'];
-  const state = { langue: langs.some(l => /^fr\b/i.test(l)) ? 'fr' : 'en', version: 'clair' };
+  const state = { langue: !EN && langs.some(l => /^fr\b/i.test(l)) ? 'fr' : 'en', version: 'clair' };
   const sizes = {};   // adresse du PDF → « 807 Ko », « 1,1 Mo », ou '' si inconnue
   let near = false;   // l'encadré est passé près de l'écran : on peut demander les tailles
 
   const fmt = n => n >= 1048576
-    ? (Math.round(n / 104857.6) / 10).toLocaleString('fr-FR') + ' Mo'
-    : Math.max(1, Math.round(n / 1024)) + ' Ko';
+    ? (Math.round(n / 104857.6) / 10).toLocaleString(W.locale) + W.mo
+    : Math.max(1, Math.round(n / 1024)) + W.ko;
 
   function showSize(a, url) {
     const f = a.querySelector('.doc__f');
@@ -56,7 +61,7 @@
       if (url) {
         a.setAttribute('href', url);
         a.removeAttribute('aria-disabled');
-        a.dataset.cursor = 'Télécharger';
+        a.dataset.cursor = W.dl;
         showSize(a, url);
       } else {
         // ce document n'existe pas (encore) dans cette langue ou cette version : rien à télécharger,
@@ -64,7 +69,7 @@
         a.removeAttribute('href');
         a.setAttribute('aria-disabled', 'true');
         delete a.dataset.cursor;
-        if (f) f.textContent = 'Bientôt disponible';
+        if (f) f.textContent = W.bientot;
       }
     });
   }

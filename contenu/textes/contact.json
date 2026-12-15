@@ -1,11 +1,18 @@
 {
   "entete": {
     "etiquette": "Contact",
+    "etiquette_en": "Contact",
     "titre": "Programmer Lockins.",
+    "titre_en": "Book Lockins.",
     "etiquette_2": "Booking / Management",
+    "etiquette_2_en": "Booking / Management",
     "texte": "Romain Courty & Pierre-Alexis Courty",
+    "texte_en": "Romain Courty & Pierre-Alexis Courty",
     "etiquette_3": "Régie technique",
+    "etiquette_3_en": "Technical contact",
     "texte_2": "Elliott Stoltz",
-    "texte_3": "Lockins est une invitation au voyage pour les cœurs aventuriers tout autant que la promesse d’une belle histoire dans un fauteuil en cuir *au coin du feu* pour le pèlerin fatigué !"
+    "texte_2_en": "Elliott Stoltz",
+    "texte_3": "Lockins est une invitation au voyage pour les cœurs aventuriers tout autant que la promesse d’une belle histoire dans un fauteuil en cuir *au coin du feu* pour le pèlerin fatigué !",
+    "texte_3_en": "Lockins is an invitation to travel for adventurous hearts, and the promise of a good story in a leather armchair *by the fire* for the weary pilgrim!"
   }
 }

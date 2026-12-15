@@ -54,10 +54,20 @@ collections:
         widget: string
         hint: ex. « Nouvel album », « Concert », « Clip ».
         required: false
+      - name: categorie_en
+        label: 'Catégorie — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: titre
         label: Titre
         widget: string
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre). Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: image
         label: Image
         widget: image
@@ -68,15 +78,30 @@ collections:
         widget: string
         hint: 'Ce que montre l’image, en une phrase : lue aux personnes malvoyantes et par Google.'
         required: false
+      - name: alt_en
+        label: 'Description de l’image — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: texte
         label: Texte
         widget: text
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte — en anglais'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre). Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte2
         label: Texte complémentaire (en gris)
         widget: text
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
         required: false
+      - name: texte2_en
+        label: 'Texte complémentaire (en gris) — en anglais'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre). Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: boutons
         label: Boutons
         label_singular: bouton
@@ -86,6 +111,11 @@ collections:
         - name: texte
           label: Texte du bouton
           widget: string
+        - name: texte_en
+          label: 'Texte du bouton — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: lien
           label: Lien
           widget: string
@@ -121,6 +151,11 @@ collections:
       label: Résumé
       widget: string
       hint: Le texte à droite du titre du menu, ex. « Plus de 100 concerts depuis 2021 ».
+    - name: resume_en
+      label: 'Résumé — en anglais'
+      widget: string
+      required: false
+      hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
     - name: grandes
       label: Les grandes scènes
       label_singular: grande scène
@@ -136,10 +171,20 @@ collections:
       - name: nom
         label: Nom de l’événement ou du lieu
         widget: string
+      - name: nom_en
+        label: 'Nom de l’événement ou du lieu — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: lieu
         label: Ville (département)
         widget: string
         hint: ex. « Brest (29) ».
+      - name: lieu_en
+        label: 'Ville (département) — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: partout
         label: Sans lieu précis
         widget: boolean
@@ -169,6 +214,11 @@ collections:
         label: Année
         widget: string
         hint: ex. « 2026 », ou un titre comme « Les débuts ».
+      - name: annee_en
+        label: 'Année — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: nombre
         label: Nombre de concerts
         widget: number
@@ -190,10 +240,20 @@ collections:
         - name: nom
           label: Nom de l’événement ou du lieu
           widget: string
+        - name: nom_en
+          label: 'Nom de l’événement ou du lieu — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: lieu
           label: Ville (département)
           widget: string
           hint: ex. « Brest (29) ».
+        - name: lieu_en
+          label: 'Ville (département) — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: gps
           label: Coordonnées GPS
           widget: string
@@ -221,6 +281,11 @@ collections:
         - name: titre
           label: Titre
           widget: string
+        - name: titre_en
+          label: 'Titre — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: video
           label: Adresse YouTube
           widget: string
@@ -230,6 +295,11 @@ collections:
           widget: string
           hint: La ligne sous le titre, ex. « Live au Soul Cat · 2021 ».
           required: false
+        - name: info_en
+          label: 'Précision — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: liste
         label: Une liste déroulante de vidéos
         widget: object
@@ -238,11 +308,21 @@ collections:
         - name: titre
           label: Titre de la liste
           widget: string
+        - name: titre_en
+          label: 'Titre de la liste — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: info
           label: Précision
           widget: string
           hint: ex. « Le concert dans l’église ». Le nombre de vidéos s’ajoute tout seul.
           required: false
+        - name: info_en
+          label: 'Précision — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: image
           label: Image de la liste
           widget: image
@@ -289,11 +369,21 @@ collections:
         label: Description de la photo
         widget: string
         hint: 'Ce que montre la photo, en une phrase : lue aux personnes malvoyantes et par Google.'
+      - name: alt_en
+        label: 'Description de la photo — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: legende
         label: Légende
         widget: string
         hint: 'Le petit texte sous la photo. Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
         required: false
+      - name: legende_en
+        label: 'Légende — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre). Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: format
         label: Format
         widget: select
@@ -329,6 +419,11 @@ collections:
       widget: string
       hint: Le texte à droite de « Toute la revue de presse ». Vide = calculé tout seul (nombre d’articles, première année).
       required: false
+    - name: resume_en
+      label: 'Résumé — en anglais'
+      widget: string
+      required: false
+      hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
     - name: une
       label: À la une
       label_singular: article à la une
@@ -338,10 +433,20 @@ collections:
       - name: nom
         label: Journal ou média
         widget: string
+      - name: nom_en
+        label: 'Journal ou média — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: contexte
         label: Contexte
         widget: string
         hint: ex. « Pop au Parc, Sablé-sur-Sarthe · avril 2024 ».
+      - name: contexte_en
+        label: 'Contexte — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: lien
         label: Lien de l’article
         widget: string
@@ -354,6 +459,11 @@ collections:
       - name: titre
         label: Rubrique
         widget: string
+      - name: titre_en
+        label: 'Rubrique — en anglais'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
       - name: articles
         label: Articles
         label_singular: article
@@ -368,13 +478,28 @@ collections:
         - name: source
           label: Source
           widget: string
+        - name: source_en
+          label: 'Source — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: texte
           label: Titre ou résumé
           widget: string
+        - name: texte_en
+          label: 'Titre ou résumé — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: lieu
           label: Lieu
           widget: string
           required: false
+        - name: lieu_en
+          label: 'Lieu — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais (pratique pour un nom propre).'
         - name: lien
           label: Lien
           widget: string
@@ -397,16 +522,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Lockins, Celtic neo-folk »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: etiquette
         label: Petit titre — « Néo-folk celtique »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Celtic neo-folk »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Chansons de pubs, ballades irlandaises, jigs, re… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Pub songs, Irish ballads, jigs, reels and sea sh… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: manifeste
       label: Biographie
       widget: object
@@ -417,11 +557,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Biography »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Lockins est le groupe français emblématique du n… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Lockins is one of France’s leading Celtic neo-fo… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: esprit
       label: L’esprit du Lock In
       widget: object
@@ -432,21 +582,41 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Where the name comes from »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « L’esprit du Lock In. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « The spirit of the lock-in. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Le nom du groupe s’inspire directement du « Lock… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « The band’s name comes straight from the “lock-in… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_2
         label: 'Texte — « C’est la promesse de Lockins : transmettre cette… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « That is the Lockins promise: to share this close… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: barre
       label: À la barre
       widget: object
@@ -457,21 +627,41 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « At the helm »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Romain, Pierre-Alexis et Elliott. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Romain, Pierre-Alexis and Elliott. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Deux frères, Romain et Pierre-Alexis Courty, nou… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Two brothers, Romain and Pierre-Alexis Courty, r… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_2
         label: Texte — « Ils y retrouvent Elliott Stoltz, l’ami de longue… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « There they met up with Elliott Stoltz, a long-ti… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: route
       label: Sur la route
       widget: object
@@ -482,21 +672,41 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « On the road »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Des pubs aux grandes scènes. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « From pubs to big stages. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Né dans l’atmosphère épaisse et chaleureuse des… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Born in the thick, warm atmosphere of the pubs,… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_2
         label: Texte — « Cependant, c’est sur les grandes scènes de festi… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « Yet it is on the big festival stages, those gian… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
   - name: calendrier
     label: Calendrier & Actu
     file: contenu/textes/calendrier.json
@@ -511,21 +721,41 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Calendar & News »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Les prochaines dates. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Upcoming dates. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Tous nos concerts dans un agenda en ligne. Abonn… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « All our shows in an online calendar. Subscribe o… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_2
         label: Texte — « Tous nos concerts, bientôt dans un agenda en lig… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « All our shows, soon in an online calendar you ca… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: dates
       label: Agenda (en attendant le calendrier)
       widget: object
@@ -536,11 +766,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_en
+        label: 'Sous-titre en anglais — « The calendar is coming very soon. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « En attendant, suivez Lockins sur Instagram et Fa… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « In the meantime, follow Lockins on Instagram and… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: abonner
       label: S’abonner à l’agenda
       widget: object
@@ -551,56 +791,111 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Subscribe »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Toutes les dates, dans votre agenda. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Every date, in your calendar. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « L’abonnement est gratuit. Les nouvelles dates et… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Subscribing is free. New dates and changes then… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_2
         label: Petit titre — « Google Agenda »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_2_en
+        label: 'Petit titre en anglais — « Google Calendar »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_2
         label: 'Texte — « Sur Android et sur ordinateur : l’agenda de Lock… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « On Android and on a computer: the Lockins calend… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_3
         label: Petit titre — « Apple Calendrier »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_3_en
+        label: 'Petit titre en anglais — « Apple Calendar »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_3
         label: 'Texte — « Sur iPhone, iPad et Mac : confirmez l’abonnement… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_3_en
+        label: 'Texte en anglais — « On iPhone, iPad and Mac: confirm the subscriptio… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_4
         label: Petit titre — « Outlook »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_4_en
+        label: 'Petit titre en anglais — « Outlook »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_4
         label: 'Texte — « Outlook.com et Outlook sur le Web : l’agenda s’a… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_4_en
+        label: 'Texte en anglais — « Outlook.com and Outlook on the web: the calendar… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_5
         label: Petit titre — « Autre agenda »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_5_en
+        label: 'Petit titre en anglais — « Other calendar »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_5
         label: Texte — « Copiez le lien iCal, puis ajoutez un agenda « pa… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_5_en
+        label: 'Texte en anglais — « Copy the iCal link, then add a calendar “by URL”… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: actu
       label: Actualités
       widget: object
@@ -611,11 +906,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « News »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Les dernières nouvelles. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « The latest news. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
   - name: discographie
     label: Discographie
     file: contenu/textes/discographie.json
@@ -630,16 +935,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Discography · 2019–2025 »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Trois disques, à écouter ici. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Three records, to listen to right here. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Du premier EP, enregistré par le groupe lui-même… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « From the first EP, recorded by the band themselv… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: back-to-church
       label: 'Disque : Back to Church'
       widget: object
@@ -650,21 +970,41 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Live album · March 2025 »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: sous_titre
         label: Sous-titre — « L’énergie du concert, l’acoustique de la nef. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_en
+        label: 'Sous-titre en anglais — « The energy of a gig, the acoustics of the nave. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Le groupe défend aujourd’hui Back to Church, un… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « The band is now touring Back to Church, an album… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_2
         label: Texte — « Chaque morceau a été réarrangé pour épouser le l… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « Every song was rearranged to suit the venue and… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: caribbean-bay
       label: 'Disque : Caribbean Bay'
       widget: object
@@ -675,6 +1015,11 @@ collections:
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « The band’s first original song. Caribbean Bay ta… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: dirty-old-town
       label: 'Disque : Dirty Old Town'
       widget: object
@@ -685,6 +1030,11 @@ collections:
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Lockins’ first record, played, recorded and edit… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
   - name: photos-videos
     label: Vidéos & photos
     file: contenu/textes/photos-videos.json
@@ -699,16 +1049,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Videos »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Lockins en images. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Lockins in pictures. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: 'Texte — « Sur scène ou devant la caméra : nos concerts fil… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « On stage or in front of the camera: our filmed c… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: en-live
       label: 'Vidéos : En live'
       widget: object
@@ -719,11 +1084,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « As if you were there. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: 'Texte — « Pas de seconde prise, pas de filet : Lockins tel… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « No second takes, no safety net: Lockins as you w… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: clips
       label: 'Vidéos : Clips & coulisses'
       widget: object
@@ -734,11 +1109,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Lights, camera… action! »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Quand Lockins passe de l’autre côté de la caméra… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « When Lockins steps in front of the camera: music… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: live
       label: 'Photos : Sur scène'
       widget: object
@@ -749,26 +1134,51 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « On stage »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Une énergie incroyable. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Incredible energy. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: citation
         label: Citation — « « Un concert de Lockins, c’est une énergie incro… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: citation_en
+        label: 'Citation en anglais — « “A Lockins show means incredible energy, stories… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_2
         label: Petit titre — « Sur Instagram »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_2_en
+        label: 'Petit titre en anglais — « On Instagram »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: sous_titre
         label: Sous-titre — « Lockins en concert, dans les stories à la une. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_en
+        label: 'Sous-titre en anglais — « Lockins live, in our Instagram story highlights. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
   - name: le-groupe
     label: Le groupe
     file: contenu/textes/le-groupe.json
@@ -783,16 +1193,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « The band »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Cinq musiciens. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Five musicians. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: 'Texte — « À la barre : Romain, Pierre-Alexis et Elliott, r… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « At the helm are Romain, Pierre-Alexis and Elliot… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: musiciens
       label: Les musiciens
       widget: object
@@ -803,11 +1228,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « The musicians »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Qui joue quoi. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Who plays what. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
     - name: scenes
       label: Scènes
       widget: object
@@ -818,16 +1253,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Stages »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Ils ont accueilli Lockins. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Where Lockins has played. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « 35 à 45 concerts par an, en France et en Europe.… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « 35 to 45 shows a year, in France and Europe. »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: presse
       label: Revue de presse
       widget: object
@@ -838,21 +1288,41 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Press coverage »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Ils parlent de nous… »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « In the press… »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Et de ces scènes, on garde aussi quelques traces… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « And those stages have left a few written traces… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_2
         label: Petit titre — « À la une »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_2_en
+        label: 'Petit titre en anglais — « Featured »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
   - name: pros
     label: Pros
     file: contenu/textes/pros.json
@@ -867,16 +1337,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Promoters · Organisers & bookers »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Accueillir Lockins. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Hosting Lockins. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Du trio acoustique au quintette des grandes scèn… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « From the acoustic trio to the five-piece for big… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: formules
       label: Les formules
       widget: object
@@ -887,61 +1372,121 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Line-ups »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « De 3 à 6 musiciens. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « From 3 to 6 musicians. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Né dans les pubs, à son meilleur sur les grandes… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Born in the pubs, at its best on the big festiva… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: sous_titre
         label: Sous-titre — « Le trio acoustique »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_en
+        label: 'Sous-titre en anglais — « The acoustic trio »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_2
         label: Texte — « Romain, Pierre-Alexis et Elliott, le trio fondat… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « Romain, Pierre-Alexis and Elliott, the founding… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_3
         label: 'Texte — « Le format né dans les pubs : des chansons dansan… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_3_en
+        label: 'Texte en anglais — « The format born in the pubs: songs to dance to,… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: sous_titre_2
         label: Sous-titre — « Le quintette »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_2_en
+        label: 'Sous-titre en anglais — « The five-piece »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_4
         label: Texte — « Romain, Pierre-Alexis et Elliott, rejoints par S… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_4_en
+        label: 'Texte en anglais — « Romain, Pierre-Alexis and Elliott, joined by Ste… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_5
         label: Texte — « La formation complète, celle des grandes scènes… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_5_en
+        label: 'Texte en anglais — « The full line-up, the one for big festival stages. »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: sous_titre_3
         label: Sous-titre — « Le spectacle clés en main »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_3_en
+        label: 'Sous-titre en anglais — « The turnkey show »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_6
         label: Texte — « Les musiciens de Lockins, accompagnés de danseus… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_6_en
+        label: 'Texte en anglais — « The musicians of Lockins, with dancers. »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_7
         label: Texte — « Un spectacle complet, prêt à jouer. Écrivez-nous… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_7_en
+        label: 'Texte en anglais — « A complete show, ready to go. Write to us for th… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: duree
       label: Temps de jeu
       widget: object
@@ -952,16 +1497,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Set length »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « 45, 90, 120 ou 150 minutes. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « 45, 90, 120 or 150 minutes. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: 'Texte — « Concert et rappel compris : la durée est convenu… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Encore included: the set length is agreed when t… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: instruments
       label: Les instruments
       widget: object
@@ -972,16 +1532,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « The instruments »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Cinq musiciens, cinq voix. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Five musicians, five voices. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: note
         label: Note — « Le groupe fournit ses instruments et leurs câble… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: note_en
+        label: 'Note en anglais — « The band brings its own instruments and cables;… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: technique
       label: Infos techniques
       widget: object
@@ -992,26 +1567,51 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Technical information · Five-piece line-up »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Ce qu’il faut prévoir. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « What to provide. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: sous_titre
         label: Sous-titre — « Le groupe tourne sans technicien. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: sous_titre_en
+        label: 'Sous-titre en anglais — « The band tours without its own technicians. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Sonorisation complète, ingénieur du son, éclaira… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « The organiser provides the full PA, a sound engi… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: note
         label: Note — « Le détail du patch, le plan de scène, les loges… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: note_en
+        label: 'Note en anglais — « The full input list, stage plot, dressing room a… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: documents
       label: Documents à télécharger (rider, dossier de presse)
       widget: object
@@ -1022,11 +1622,21 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Technical documents »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Note — « Version claire pour l’impression, sombre pour la lecture… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Note en anglais — « Light version for printing, dark for reading on… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: liste
         label: Documents
         label_singular: document
@@ -1038,11 +1648,21 @@ collections:
           label: Titre
           widget: string
           hint: ex. « Fiche technique & rider ».
+        - name: titre_en
+          label: 'Titre — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais.'
         - name: version
           label: Version ou date
           widget: string
           required: false
           hint: ex. « Version 4 · octobre 2026 » ou « Édition 2026 ».
+        - name: version_en
+          label: 'Version ou date — en anglais'
+          widget: string
+          required: false
+          hint: 'Sur le site anglais (lockins.fr/en/). Vide : le texte français s’affiche aussi en anglais.'
         - name: fr_clair
           label: PDF en français, version claire
           widget: file
@@ -1082,36 +1702,71 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Contact »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Programmer Lockins. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Book Lockins. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: etiquette_2
         label: Petit titre — « Booking / Management »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_2_en
+        label: 'Petit titre en anglais — « Booking / Management »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « Romain Courty & Pierre-Alexis Courty »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Romain Courty & Pierre-Alexis Courty »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: etiquette_3
         label: Petit titre — « Régie technique »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_3_en
+        label: 'Petit titre en anglais — « Technical contact »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte_2
         label: Texte — « Elliott Stoltz »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « Elliott Stoltz »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_3
         label: Texte — « Lockins est une invitation au voyage pour les cœ… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_3_en
+        label: 'Texte en anglais — « Lockins is an invitation to travel for adventuro… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
   - name: boutique
     label: Boutique
     file: contenu/textes/boutique.json
@@ -1126,16 +1781,31 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Shop »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Bientôt en ligne. »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Coming soon. »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: Texte — « La boutique de Lockins arrive. En attendant, CD,… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « The Lockins shop is on its way. In the meantime,… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
     - name: don
       label: Faire un don
       widget: object
@@ -1146,26 +1816,51 @@ collections:
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Support Lockins »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: titre
         label: Titre — « Faire un don »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « Make a donation »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
       - name: texte
         label: 'Texte — « Lockins est un groupe indépendant : pas de label… »'
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « Lockins is an independent band: no label, no pat… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: texte_2
         label: Texte — « Si nos chansons vous ont fait taper du pied ou s… »
         widget: text
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_2_en
+        label: 'Texte en anglais — « If our songs have set your feet tapping or tugge… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
       - name: note
         label: Note — « Paiement sécurisé par PayPal. Merci ! »
         widget: string
         required: false
         hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: note_en
+        label: 'Note en anglais — « Secure payment via PayPal. Thank you! »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
 - name: reglages
   label: Réglages
   editor:

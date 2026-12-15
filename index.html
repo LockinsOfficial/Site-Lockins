@@ -7,9 +7,14 @@
   <meta name="description" content="Lockins, groupe de musique celtique et irlandaise : chansons de pubs, jigs, reels et chants de marins. De 3 à 6 musiciens, 35 à 45 concerts par an en France et en Europe.">
   <meta name="theme-color" content="#0b0d26">
   <link rel="canonical" href="https://www.lockins.fr/">
+  <!-- La même page en anglais (en/, fabriquée par _outils/anglais/generer.py) -->
+  <link rel="alternate" hreflang="fr" href="https://www.lockins.fr/">
+  <link rel="alternate" hreflang="en" href="https://www.lockins.fr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.lockins.fr/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lockins">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:url" content="https://www.lockins.fr/">
   <meta property="og:title" content="Lockins — Groupe de musique celtique, irlandaise et chants de marins">
   <meta property="og:description" content="Chansons de pubs, ballades irlandaises, jigs, reels et sea shanties. Des pubs aux grandes scènes de festivals, en France et en Europe.">
@@ -21,17 +26,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261261">
-  <link rel="stylesheet" href="css/sections.css?v=20261261">
-  <link rel="stylesheet" href="css/discographie.css?v=20261261">
-  <link rel="stylesheet" href="css/pages.css?v=20261261">
+  <link rel="stylesheet" href="css/base.css?v=20261262">
+  <link rel="stylesheet" href="css/sections.css?v=20261262">
+  <link rel="stylesheet" href="css/discographie.css?v=20261262">
+  <link rel="stylesheet" href="css/pages.css?v=20261262">
   <!-- Agenda Google des concerts (chapitre Calendrier) : l'identifiant de l'agenda (et, si vous en avez une, la clé d'API).
        Mode d'emploi en tête de js/calendrier.js. Laissés vides, le chapitre annonce que l'agenda arrive. -->
   <meta name="lockins:gcal-id" content="529754a54eca79f5c2d2ac14ea8cc3ce3a0335922e47ac983486a42141838a1c@group.calendar.google.com">
   <meta name="lockins:gcal-key" content="">
   <script>(function (d) { d.classList.replace('no-js', 'js'); var g = document.querySelector('meta[name="lockins:gcal-id"]'); d.classList.add(g && g.content.trim() ? 'gcal-on' : 'gcal-off'); })(document.documentElement);</script>
   <!-- js/contenu.js remplit la page depuis le dossier contenu/ (espace d'administration), puis charge les scripts de data-suite, dans l'ordre -->
-  <script src="js/contenu.js?v=20261261" defer data-suite="js/utils.js?v=20261261 js/logo-points.js?v=20261261 js/shapes.js?v=20261261 js/constellation.js?v=20261261 js/backdrop.js?v=20261261 js/main.js?v=20261261 js/players.js?v=20261261 js/videos.js?v=20261261 js/calendrier.js?v=20261261 js/documents.js?v=20261261"></script>
+  <script src="js/contenu.js?v=20261262" defer data-suite="js/utils.js?v=20261262 js/logo-points.js?v=20261262 js/shapes.js?v=20261262 js/constellation.js?v=20261262 js/backdrop.js?v=20261262 js/main.js?v=20261262 js/players.js?v=20261262 js/videos.js?v=20261262 js/calendrier.js?v=20261262 js/documents.js?v=20261262"></script>
   <!-- Données structurées (schema.org) : présentent le groupe aux moteurs de recherche -->
   <script type="application/ld+json">
 {
@@ -182,6 +187,11 @@
     </nav>
     <a class="btn nav__cta nav__shop" href="boutique.html" data-magnetic><span data-roll>Boutique</span></a>
     <a class="btn nav__cta" href="#contact" data-magnetic><span data-roll>Contact</span></a>
+    <!-- Choix de la langue : le site en anglais est dans en/ -->
+    <div class="lang" role="group" aria-label="Langue du site">
+      <span class="lang__on" lang="fr" aria-current="true">FR</span>
+      <a class="lang__alt" href="en/" hreflang="en" lang="en" title="English version" data-lang-switch>EN</a>
+    </div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
   </header>
 

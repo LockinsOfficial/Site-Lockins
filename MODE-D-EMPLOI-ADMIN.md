@@ -31,6 +31,8 @@ Dans Google Agenda, remplissez le champ **Lieu** de chaque concert (l'adresse de
 
 Ce qui reste dans le code (à me demander) : la présentation des disques de la discographie, les fiches des musiciens, les menus, le pied de page, les adresses e-mail et les effets visuels.
 
+Chaque texte de l'admin a aussi sa **version anglaise**, juste en dessous : voir la partie 5, *Le site en anglais*.
+
 ---
 
 ## 2. La mise en ligne (une seule fois)
@@ -122,3 +124,22 @@ Chaque enregistrement est gardé dans l'historique du dépôt GitHub. En cas d'e
 - L'outil d'administration s'appelle **Sveltia CMS**, gratuit. Il se charge depuis internet : il faut une connexion pour utiliser l'admin.
 - **L'admin ne s'ouvre pas en double-clic** sur `admin/index.html` : il refuse de démarrer (message « The configuration file URL must use HTTPS protocol or a localhost address »). Il s'ouvre par une adresse : `votre-site/admin` une fois le site en ligne.
 - **L'admin sur votre ordinateur, sans GitHub** : le bouton « Travailler avec un dépôt local » modifie directement le dossier du site, à trois conditions : utiliser **Chrome** ou **Edge** ; ouvrir l'admin par un serveur local (`http://localhost:…/admin/`), pas en double-clic ; et que le dossier du site soit un **dépôt Git** (le dossier caché `.git`, que GitHub Desktop crée à l'étape 2b). Sinon, l'admin répond que le dossier n'est pas « a repository root directory ».
+
+---
+
+## 5. Le site en anglais
+
+Le site existe en deux langues : le français à `www.lockins.fr`, l'anglais à `www.lockins.fr/en/`. Le bouton **FR | EN**, en haut à droite (à côté du menu sur téléphone), passe d'une langue à l'autre en restant sur le même chapitre. Google montre à chaque visiteur la version de sa langue.
+
+**Dans l'admin**, chaque texte traduit a son jumeau juste en dessous, marqué « en anglais ». Quand vous changez un texte français, changez aussi son anglais :
+- **Textes du site** : un champ anglais laissé vide, la page anglaise garde son texte actuel.
+- **Actualités, Scènes, Vidéos, Photos, Revue de presse** : un champ anglais laissé vide, le texte français s'affiche aussi sur le site anglais. C'est voulu pour les noms propres (« Festival Salera », « Ouest-France », « Brest (29) ») : inutile de les recopier.
+- **Les dates** (« 12 déc. », « juin 2024 », « 1er avril ») se traduisent toutes seules (« 12 Dec », « June 2024 », « 1 April ») : rien à écrire.
+- **Les concerts de Google Agenda** s'affichent tels qu'ils sont écrits dans l'agenda, sur les deux sites. Les mots ajoutés par le site (« Itinéraire », les jours et les mois) sont, eux, traduits.
+- **Rider et dossier de presse** : le site anglais propose d'abord les PDF anglais.
+
+**Ce qui est écrit dans le code** (menus, boutons, fiches des musiciens, disques, infos techniques, pied de page) : les pages anglaises `en/index.html` et `en/boutique.html` sont fabriquées à partir des pages françaises par un petit programme, `_outils/anglais/generer.py`, qui prend ses traductions dans `_outils/anglais/traductions.py`. Après chaque modification d'`index.html` ou de `boutique.html`, relancez-le (ou demandez-le-moi), sinon la page anglaise garde l'ancienne version. Depuis le dossier du site :
+- Mac : `python3 _outils/anglais/generer.py`
+- Windows : `python _outils\anglais\generer.py`
+
+S'il signale un texte sans traduction, ajoutez-la dans `traductions.py` (ou dans le champ « en anglais » de l'admin), puis relancez-le. Ne modifiez pas les fichiers du dossier `en/` à la main : le programme les réécrit à chaque passage.

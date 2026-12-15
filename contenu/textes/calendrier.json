@@ -1,29 +1,48 @@
 {
   "entete": {
     "etiquette": "Calendrier & Actu",
+    "etiquette_en": "Calendar & News",
     "titre": "Les prochaines dates.",
+    "titre_en": "Upcoming dates.",
     "texte": "Tous nos concerts dans un agenda en ligne. Abonnez-vous une fois : chaque nouvelle date s’ajoute ensuite d’elle-même à votre agenda, sur votre téléphone comme sur votre ordinateur.",
-    "texte_2": "Tous nos concerts, bientôt dans un agenda en ligne auquel vous pourrez vous abonner : chaque nouvelle date s’ajoutera d’elle-même à votre agenda."
+    "texte_en": "All our shows in an online calendar. Subscribe once: every new date then appears in your own calendar automatically, on your phone as well as your computer.",
+    "texte_2": "Tous nos concerts, bientôt dans un agenda en ligne auquel vous pourrez vous abonner : chaque nouvelle date s’ajoutera d’elle-même à votre agenda.",
+    "texte_2_en": "All our shows, soon in an online calendar you can subscribe to: every new date will appear in your own calendar automatically."
   },
   "dates": {
     "sous_titre": "L’agenda arrive très bientôt.",
-    "texte": "En attendant, suivez Lockins sur Instagram et Facebook, ou écrivez-nous pour connaître nos prochaines dates."
+    "sous_titre_en": "The calendar is coming very soon.",
+    "texte": "En attendant, suivez Lockins sur Instagram et Facebook, ou écrivez-nous pour connaître nos prochaines dates.",
+    "texte_en": "In the meantime, follow Lockins on Instagram and Facebook, or write to us to find out our upcoming dates."
   },
   "abonner": {
     "etiquette": "S’abonner",
+    "etiquette_en": "Subscribe",
     "titre": "Toutes les dates, dans votre agenda.",
+    "titre_en": "Every date, in your calendar.",
     "texte": "L’abonnement est gratuit. Les nouvelles dates et les changements apparaissent ensuite d’eux-mêmes dans votre agenda, et vous pouvez vous désabonner à tout moment.",
+    "texte_en": "Subscribing is free. New dates and changes then show up in your calendar automatically, and you can unsubscribe at any time.",
     "etiquette_2": "Google Agenda",
+    "etiquette_2_en": "Google Calendar",
     "texte_2": "Sur Android et sur ordinateur : l’agenda de Lockins s’ajoute à votre compte Google.",
+    "texte_2_en": "On Android and on a computer: the Lockins calendar is added to your Google account.",
     "etiquette_3": "Apple Calendrier",
+    "etiquette_3_en": "Apple Calendar",
     "texte_3": "Sur iPhone, iPad et Mac : confirmez l’abonnement quand Calendrier vous le propose.",
+    "texte_3_en": "On iPhone, iPad and Mac: confirm the subscription when Calendar asks you.",
     "etiquette_4": "Outlook",
+    "etiquette_4_en": "Outlook",
     "texte_4": "Outlook.com et Outlook sur le Web : l’agenda s’ajoute à vos calendriers.",
+    "texte_4_en": "Outlook.com and Outlook on the web: the calendar is added to your calendars.",
     "etiquette_5": "Autre agenda",
-    "texte_5": "Copiez le lien iCal, puis ajoutez un agenda « par URL » ou « depuis Internet » dans votre application."
+    "etiquette_5_en": "Other calendar",
+    "texte_5": "Copiez le lien iCal, puis ajoutez un agenda « par URL » ou « depuis Internet » dans votre application.",
+    "texte_5_en": "Copy the iCal link, then add a calendar “by URL” or “from the internet” in your app."
   },
   "actu": {
     "etiquette": "Actualités",
-    "titre": "Les dernières nouvelles."
+    "etiquette_en": "News",
+    "titre": "Les dernières nouvelles.",
+    "titre_en": "The latest news."
   }
 }

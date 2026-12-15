@@ -15,6 +15,14 @@
   const anchorTop = el => topOf(el) - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
   const motion = !L.reduced;
   const NB = ' ';
+  // Les mots écrits par ce script, en français ou en anglais (site anglais : en/)
+  const W = /^en/i.test(root.lang) ? {
+    ouvrir: 'Open the menu', fermer: 'Close the menu', copie: 'Copied!', rate: 'Copy failed',
+    grand: 'Enlarged photo', fermerLb: 'Close', prec: 'Previous photo', suiv: 'Next photo',
+  } : {
+    ouvrir: 'Ouvrir le menu', fermer: 'Fermer le menu', copie: 'Copié' + NB + '!', rate: 'Copie impossible',
+    grand: 'Photo en grand', fermerLb: 'Fermer', prec: 'Photo précédente', suiv: 'Photo suivante',
+  };
   let H = window.innerHeight, VW = root.clientWidth;
   const measurers = [], ticks = [];
 
@@ -328,6 +336,8 @@
   }));
   const zones = $$('.chapitre, details.disc[data-tint], section[data-tint]').map(el => ({ el, tint: el.dataset.tint || 'bleu', top: 0, bot: 0 }));
   let chAct = -1, tintAct = '';
+  // Le choix de la langue (FR / EN) mène au chapitre à l'écran, dans l'autre version (même ancre #…)
+  const langLinks = $$('a[data-lang-switch]').map(l => ({ l, base: (l.getAttribute('href') || '').split('#')[0] }));
   measurers.push(() => {
     chapters.forEach(c => { c.top = topOf(c.el); });
     zones.forEach(z => { z.top = topOf(z.el); z.bot = z.top + z.el.offsetHeight; });
@@ -347,11 +357,14 @@
     if (a === chAct && tint === tintAct) return;
     // En arrivant sur la page, le fond prend directement sa couleur, sans effet
     const instant = chAct < 0 || !root.classList.contains('is-ready');
-    if (a !== chAct) chapters.forEach((c, i) => c.links.forEach(l => {
-      l.classList.toggle('is-active', i === a);
-      if (i === a) l.setAttribute('aria-current', 'location');
-      else l.removeAttribute('aria-current');
-    }));
+    if (a !== chAct) {
+      chapters.forEach((c, i) => c.links.forEach(l => {
+        l.classList.toggle('is-active', i === a);
+        if (i === a) l.setAttribute('aria-current', 'location');
+        else l.removeAttribute('aria-current');
+      }));
+      langLinks.forEach(o => o.l.setAttribute('href', o.base + (a > 0 ? '#' + chapters[a].el.id : '')));
+    }
     chAct = a; tintAct = tint;
     if (window.Backdrop) window.Backdrop.to(tint, { instant, dir: st.direction });
   });
@@ -372,7 +385,7 @@
     if (!burger || !menu) return;
     root.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.setAttribute('aria-label', open ? W.fermer : W.ouvrir);
     menu.setAttribute('aria-hidden', String(!open));
     L.lock(open);
     clearTimeout(pauseT);
@@ -782,7 +795,7 @@
         try { ok = document.execCommand('copy'); } catch (__) { ok = false; }
         ta.remove();
       }
-      if (txt) txt.textContent = ok ? 'Copié' + NB + '!' : 'Copie impossible';
+      if (txt) txt.textContent = ok ? W.copie : W.rate;
       b.classList.add('is-done');
       clearTimeout(b._t);
       b._t = setTimeout(() => { if (txt) txt.textContent = label; b.classList.remove('is-done'); }, 2200);
@@ -800,14 +813,14 @@
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Photo en grand');
+    box.setAttribute('aria-label', W.grand);
     box.setAttribute('aria-hidden', 'true');
     box.innerHTML =
       '<figure class="lightbox__fig"><img class="lightbox__img" alt="" decoding="async">' +
       '<figcaption class="lightbox__bar"><span class="lightbox__count"></span><span class="lightbox__cap"></span></figcaption></figure>' +
-      '<button class="lightbox__btn lightbox__close" type="button" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-      '<button class="lightbox__btn lightbox__prev" type="button" aria-label="Photo précédente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-      '<button class="lightbox__btn lightbox__next" type="button" aria-label="Photo suivante"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+      '<button class="lightbox__btn lightbox__close" type="button" aria-label="' + W.fermerLb + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '<button class="lightbox__btn lightbox__prev" type="button" aria-label="' + W.prec + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button class="lightbox__btn lightbox__next" type="button" aria-label="' + W.suiv + '"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
     body.appendChild(box);
     const lbImg = $('.lightbox__img', box), lbCap = $('.lightbox__cap', box), lbCount = $('.lightbox__count', box);
     const bClose = $('.lightbox__close', box), bPrev = $('.lightbox__prev', box), bNext = $('.lightbox__next', box);
