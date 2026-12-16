@@ -13,6 +13,18 @@
       "miniature_largeur": 1000
     },
     {
+      "image": "assets/img/concert-selfie-public.jpg",
+      "miniature": "assets/img/concert-selfie-public-1000.jpg",
+      "largeur": 2000,
+      "hauteur": 1500,
+      "alt": "Selfie pris sur scène, de nuit : des musiciens de Lockins, bras levés, devant une foule nombreuse qui leur fait signe, en plein air.",
+      "alt_en": "A selfie taken on stage at night: Lockins musicians with their arms raised, in front of a large crowd waving back, in the open air.",
+      "legende": "Selfie avec le public.",
+      "legende_en": "A selfie with the crowd.",
+      "format": "paysage",
+      "miniature_largeur": 1000
+    },
+    {
       "image": "assets/img/scene-verte.jpg",
       "miniature": "assets/img/scene-verte-1000.jpg",
       "largeur": 2000,
