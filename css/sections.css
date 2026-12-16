@@ -84,6 +84,29 @@
 }
 @keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
 
+/* ---------- Compteur de visites (js/compteur.js) : en haut à droite de l'accueil, face à l'étiquette ----------
+   Caché (hidden) tant que GoatCounter n'a pas répondu ; apparaît en douceur quand la page est prête */
+.compteur {
+  font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ash); white-space: nowrap; font-variant-numeric: tabular-nums;
+  pointer-events: auto; cursor: default;           /* .hero__ui laisse passer la souris : ici, on garde l'info-bulle */
+  opacity: 0; transform: translate3d(0, 14px, 0);
+  transition: opacity 1.1s var(--ease-out) .15s, transform 1.3s var(--ease-out) .15s;
+}
+.compteur[hidden] { display: none; }
+.compteur.is-on { opacity: 1; transform: none; }
+.compteur__etoile { display: inline-block; width: 11px; height: 11px; margin-right: 9px; vertical-align: -.06em; fill: var(--gold); }
+.compteur.is-on .compteur__etoile { animation: scintille 5s ease-in-out 1.8s infinite; }
+@keyframes scintille {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: .6; transform: scale(.78) rotate(45deg); }
+}
+.compteur__n { display: inline-block; text-align: right; color: var(--bone); }
+@media (prefers-reduced-motion: reduce) {
+  .compteur { transform: none; transition: opacity .6s; }
+  .compteur.is-on .compteur__etoile { animation: none; }
+}
+
 .js [data-hero-in] {
   opacity: 0; transform: translate3d(0, 18px, 0);
   transition: opacity 1.1s var(--ease-out), transform 1.3s var(--ease-out);

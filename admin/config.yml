@@ -1867,7 +1867,7 @@ collections:
     preview: false
   files:
   - name: reglages
-    label: Agenda et dons
+    label: Agenda, dons et compteur de visites
     file: contenu/reglages.json
     fields:
     - name: agenda_id
@@ -1884,4 +1884,9 @@ collections:
       label: Lien PayPal (bouton « Je soutiens »)
       widget: string
       hint: ex. https://www.paypal.com/donate/?hosted_button_id=… ou https://paypal.me/…
+      required: false
+    - name: goatcounter
+      label: Compteur de visites — code GoatCounter
+      widget: string
+      hint: 'Le code choisi en créant le compte sur goatcounter.com : « lockins » pour lockins.goatcounter.com. Dans GoatCounter, cochez aussi « Allow adding visitor counts on your website » (Settings). Le total s’affiche en haut de l’accueil. Vide : pas de compteur.'
       required: false

@@ -252,12 +252,13 @@
     }).join('');
   }
 
-  // ---------- Réglages : agenda Google, PayPal ----------
+  // ---------- Réglages : agenda Google, PayPal, compteur de visites ----------
   function reglages(d) {
     if (!d) return;
     const setMeta = (n, v) => { const m = $('meta[name="lockins:' + n + '"]'); if (m && v) m.setAttribute('content', String(v).trim()); };
     setMeta('gcal-id', d.agenda_id);
     setMeta('gcal-key', d.agenda_cle);
+    setMeta('goatcounter', d.goatcounter);     // lu ensuite par js/compteur.js
     const don = $('.don__btn');
     if (don && ext(d.paypal)) { don.href = d.paypal; don.target = '_blank'; don.rel = 'noopener'; }
   }

@@ -62,6 +62,9 @@ TEXTES = {
     "Défiler": "Scroll",
     "Nous écouter": "Listen to us",
     "Programmer Lockins": "Book Lockins",
+    "visites": "visits",            # compteur de visites (js/compteur.js écrit aussi « visit » au singulier)
+    "Compteur de visites GoatCounter : sans cookie, aucune donnée personnelle conservée":
+        "GoatCounter visit counter: no cookies, no personal data kept",
     "Biographie": "Biography",
     "Les fondateurs": "The founders",
     "Des pubs aux festivals": "From pubs to festivals",
