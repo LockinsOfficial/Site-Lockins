@@ -252,13 +252,14 @@
     }).join('');
   }
 
-  // ---------- Réglages : agenda Google, PayPal, compteur de visites ----------
+  // ---------- Réglages : agenda Google, PayPal, compteur de visites, livre d'or ----------
   function reglages(d) {
     if (!d) return;
     const setMeta = (n, v) => { const m = $('meta[name="lockins:' + n + '"]'); if (m && v) m.setAttribute('content', String(v).trim()); };
     setMeta('gcal-id', d.agenda_id);
     setMeta('gcal-key', d.agenda_cle);
     setMeta('goatcounter', d.goatcounter);     // lu ensuite par js/compteur.js
+    setMeta('livre-dor', d.livre_dor);         // lu ensuite par js/livre-dor.js (page Boutique)
     const don = $('.don__btn');
     if (don && ext(d.paypal)) { don.href = d.paypal; don.target = '_blank'; don.rel = 'noopener'; }
   }

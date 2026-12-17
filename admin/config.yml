@@ -1861,13 +1861,58 @@ collections:
         widget: string
         required: false
         hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
+    - name: livre
+      label: Livre d’or
+      widget: object
+      collapsed: true
+      fields:
+      - name: etiquette
+        label: Petit titre — « Livre d’or »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: etiquette_en
+        label: 'Petit titre en anglais — « Guestbook »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
+      - name: titre
+        label: Titre — « Un mot pour le groupe ? »
+        widget: string
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*.'
+      - name: titre_en
+        label: 'Titre en anglais — « A word for the band? »'
+        widget: string
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
+      - name: texte
+        label: Texte — « Un concert, une chanson, un souvenir… Laissez-n… »
+        widget: text
+        required: false
+        hint: 'Pour mettre des mots en italique, entourez-les d’astérisques : \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: texte_en
+        label: 'Texte en anglais — « A gig, a song, a memory… Leave us a message: we… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*. Touche Entrée : retour à la ligne.'
+      - name: note
+        label: Note sous le formulaire — « Votre prénom, votre ville et votre message sont c… »
+        widget: text
+        required: false
+        hint: 'Elle dit aux visiteurs ce que deviennent leurs messages : à garder. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
+      - name: note_en
+        label: 'Note en anglais — « Your first name, town and message are kept by th… »'
+        widget: text
+        required: false
+        hint: 'Sur le site anglais (lockins.fr/en/). Vide : la page anglaise garde son texte actuel. Italique : entourez les mots d’astérisques, \*Back to Church\*.'
 - name: reglages
   label: Réglages
   editor:
     preview: false
   files:
   - name: reglages
-    label: Agenda, dons et compteur de visites
+    label: Agenda, dons, compteur de visites et livre d’or
     file: contenu/reglages.json
     fields:
     - name: agenda_id
@@ -1889,4 +1934,9 @@ collections:
       label: Compteur de visites — code GoatCounter
       widget: string
       hint: 'Le code choisi en créant le compte sur goatcounter.com : « lockins » pour lockins.goatcounter.com. Dans GoatCounter, cochez aussi « Allow adding visitor counts on your website » (Settings). Le total s’affiche en haut de l’accueil. Vide : pas de compteur.'
+      required: false
+    - name: livre_dor
+      label: Livre d’or — adresse du script Google
+      widget: string
+      hint: 'L’« URL de l’application Web » donnée par Apps Script au déploiement : https://script.google.com/macros/s/…/exec (voir le mode d’emploi, partie 6). Les messages se modèrent dans le tableur Google : case « Publier ». Vide : le livre d’or reste caché.'
       required: false

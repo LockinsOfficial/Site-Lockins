@@ -18,5 +18,15 @@
     "texte_2_en": "If our songs have set your feet tapping or tugged at your heart, you can help us record the next album. A small gesture, and the music keeps on travelling.",
     "note": "Paiement sécurisé par PayPal. Merci !",
     "note_en": "Secure payment via PayPal. Thank you!"
+  },
+  "livre": {
+    "etiquette": "Livre d’or",
+    "etiquette_en": "Guestbook",
+    "titre": "Un mot pour le groupe ?",
+    "titre_en": "A word for the band?",
+    "texte": "Un concert, une chanson, un souvenir… Laissez-nous un message : nous le lirons avec plaisir avant de le publier ici.",
+    "texte_en": "A gig, a song, a memory… Leave us a message: we will read it with pleasure before publishing it here.",
+    "note": "Votre prénom, votre ville et votre message sont conservés par le groupe dans un tableur Google, et publiés sur cette page après relecture. Ils ne servent à rien d’autre. Pour faire retirer un message : contact@lockins.fr.",
+    "note_en": "Your first name, town and message are kept by the band in a Google spreadsheet, and published on this page once we have read them. They are not used for anything else. To have a message removed: contact@lockins.fr."
   }
 }

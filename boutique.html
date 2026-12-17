@@ -26,16 +26,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css?v=20261263">
-  <link rel="stylesheet" href="css/sections.css?v=20261263">
-  <link rel="stylesheet" href="css/discographie.css?v=20261263">
-  <link rel="stylesheet" href="css/pages.css?v=20261263">
+  <link rel="stylesheet" href="css/base.css?v=20261264">
+  <link rel="stylesheet" href="css/sections.css?v=20261264">
+  <link rel="stylesheet" href="css/discographie.css?v=20261264">
+  <link rel="stylesheet" href="css/pages.css?v=20261264">
   <!-- Compteur de visites : le code du site GoatCounter, le même que dans index.html (mode d'emploi en tête de js/compteur.js).
        Cette page compte ses visites sans afficher le total. Laissé vide, rien n'est chargé. -->
   <meta name="lockins:goatcounter" content="lockins">
+  <!-- Livre d'or : l'adresse de l'application Web Google Apps Script qui reçoit et donne les messages (elle finit par /exec).
+       Mode d'emploi : MODE-D-EMPLOI-ADMIN.md, partie 6. Laissée vide, la section du livre d'or reste cachée. -->
+  <meta name="lockins:livre-dor" content="https://script.google.com/macros/s/AKfycbwQkSxoZEU494LLrrdSDmrMjPThKLzEwBvH0Qt31ckMcMasVGEB9338vThRnXyO3FfF/exec">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <!-- js/contenu.js remplit la page depuis le dossier contenu/ (espace d'administration), puis charge les scripts de data-suite, dans l'ordre -->
-  <script src="js/contenu.js?v=20261263" defer data-suite="js/utils.js?v=20261263 js/logo-points.js?v=20261263 js/shapes.js?v=20261263 js/constellation.js?v=20261263 js/main.js?v=20261263 js/compteur.js?v=20261263"></script>
+  <script src="js/contenu.js?v=20261264" defer data-suite="js/utils.js?v=20261264 js/logo-points.js?v=20261264 js/shapes.js?v=20261264 js/constellation.js?v=20261264 js/main.js?v=20261264 js/livre-dor.js?v=20261264 js/compteur.js?v=20261264"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -143,6 +146,51 @@
               <span class="don__txt"><span data-roll>Je soutiens</span><span class="don__sub">via PayPal</span></span>
             </a>
             <p data-txt="boutique/don/note" class="don__note">Paiement sécurisé par PayPal. Merci&nbsp;!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIVRE D'OR : les messages des visiteurs, publiés après relecture (js/livre-dor.js) =================
+           Caché tant que l'adresse du script Google n'est pas réglée (lockins:livre-dor, en tête de page, ou /admin → Réglages). -->
+      <section class="section livre" id="livre-d-or" aria-labelledby="t-livre" hidden>
+        <div class="container">
+          <div class="livre__tete" data-reveal>
+            <p data-txt="boutique/livre/etiquette" class="label">Livre d’or</p>
+            <h2 data-txt="boutique/livre/titre" class="livre__t" id="t-livre">Un mot pour le groupe&nbsp;?</h2>
+            <p data-txt="boutique/livre/texte" class="body livre__lead">Un concert, une chanson, un souvenir… Laissez-nous un message&nbsp;: nous le lirons avec plaisir avant de le publier ici.</p>
+          </div>
+          <form class="livre__form" data-reveal>
+            <div class="livre__duo">
+              <label class="champ">
+                <span class="champ__l">Prénom ou pseudo</span>
+                <input class="champ__i" type="text" name="prenom" required maxlength="40" autocomplete="given-name">
+              </label>
+              <label class="champ">
+                <span class="champ__l">Ville <span class="champ__opt">(facultatif)</span></span>
+                <input class="champ__i" type="text" name="ville" maxlength="60" autocomplete="address-level2">
+              </label>
+            </div>
+            <label class="champ">
+              <span class="champ__l">Votre message</span>
+              <textarea class="champ__i champ__zone" name="message" required minlength="2" maxlength="800" rows="5" placeholder="Un souvenir de concert, votre chanson préférée…"></textarea>
+              <span class="champ__compte" aria-hidden="true"><span data-compte>0</span>&nbsp;/&nbsp;800</span>
+            </label>
+            <!-- Piège à robots : un champ invisible, que seuls les robots remplissent -->
+            <div class="livre__piege" aria-hidden="true"><label>Site web <input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
+            <div class="livre__envoi">
+              <button class="livre__btn" type="submit" data-magnetic>
+                <svg class="don__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C13.5 4.5 8.6 9 7.3 15.8L6 20"/><path d="M7.6 14.6c4 .1 7.6-1.9 10-5.2M10.2 10.6c2.6-.1 4.9-1.1 6.6-2.9"/></svg>
+                <span data-roll>Envoyer</span>
+              </button>
+              <p class="livre__etat" role="status"></p>
+            </div>
+            <p data-txt="boutique/livre/note" class="livre__note">Votre prénom, votre ville et votre message sont conservés par le groupe dans un tableur Google, et publiés sur cette page après relecture. Ils ne servent à rien d’autre. Pour faire retirer un message&nbsp;: contact@lockins.fr.</p>
+          </form>
+          <div class="livre__mots">
+            <h3 class="label livre__st" hidden>Ils nous ont écrit</h3>
+            <p class="livre__vide"></p>
+            <ul class="livre__liste" role="list"></ul>
+            <div class="livre__suite"><button class="btn btn--ghost livre__plus" type="button" hidden><span data-roll>Lire d’autres messages</span></button></div>
           </div>
         </div>
       </section>

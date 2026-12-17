@@ -261,6 +261,16 @@ TEXTES = {
     # ---------- Boutique
     "La musique sur Bandcamp": "Our music on Bandcamp",
     "Je soutiens": "Support us",
+    # livre d'or (les messages des visiteurs s'affichent tels qu'ils sont écrits ; js/livre-dor.js a ses propres mots)
+    "Prénom ou pseudo": "First name or nickname",
+    "Ville": "Town",
+    "(facultatif)": "(optional)",
+    "Votre message": "Your message",
+    "Un souvenir de concert, votre chanson préférée…": "A gig memory, your favourite song…",
+    "Site web": "Website",
+    "Envoyer": "Send",
+    "Ils nous ont écrit": "They wrote to us",
+    "Lire d’autres messages": "Read more messages",
 }
 
 # Le même mot français, deux traductions selon l'endroit : (élément.classe, texte) → anglais

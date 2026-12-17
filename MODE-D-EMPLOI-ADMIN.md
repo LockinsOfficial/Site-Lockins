@@ -15,9 +15,11 @@ Il permet de mettre à jour le site sans toucher au code : vous remplissez des f
 | **Photos** | Les photos du bandeau « Sur scène », qui défile à l'horizontale. |
 | **Revue de presse** | Les articles « À la une » et toute la revue de presse. |
 | **Textes du site** | Les titres et les textes de chaque chapitre, rangés par chapitre puis par section. Chaque champ rappelle le début du texte d'origine. |
-| **Réglages** | L'agenda Google (pour le calendrier des concerts) et le lien PayPal du bouton « Je soutiens ». |
+| **Réglages** | L'agenda Google (pour le calendrier des concerts), le lien PayPal du bouton « Je soutiens », le compteur de visites et l'adresse du livre d'or (partie 6). |
 
 **Les dates de concert** ne passent pas par l'admin : elles viennent directement de votre **Google Agenda**. Dès que l'identifiant de l'agenda est renseigné dans *Réglages*, ajouter un concert dans Google Agenda suffit pour qu'il apparaisse sur le site.
+
+**Les messages du livre d'or** (page Boutique) ne passent pas non plus par l'admin : ils arrivent dans un tableur Google, où vous choisissez ceux qui s'affichent. Voir la partie 6.
 
 **La clé d'accès Google (API)**, dans *Réglages* elle aussi, change l'affichage des dates. Sans elle, le site montre l'agenda Google lui-même, chargé au clic. Avec elle, les dates s'affichent aux couleurs du site, et Google peut montrer vos concerts dans ses résultats de recherche. Pour la créer :
 1. Sur [console.cloud.google.com](https://console.cloud.google.com), créez un projet, puis activez **Google Calendar API**.
@@ -143,3 +145,37 @@ Le site existe en deux langues : le français à `www.lockins.fr`, l'anglais à 
 - Windows : `python _outils\anglais\generer.py`
 
 S'il signale un texte sans traduction, ajoutez-la dans `traductions.py` (ou dans le champ « en anglais » de l'admin), puis relancez-le. Ne modifiez pas les fichiers du dossier `en/` à la main : le programme les réécrit à chaque passage.
+
+---
+
+## 6. Le livre d'or
+
+En bas de la page Boutique, le livre d'or permet aux visiteurs d'écrire un message au groupe. **Rien ne s'affiche sans votre accord.** Chaque message arrive d'abord dans un tableur Google du groupe, et un mail vous prévient à contact@lockins.fr. Vous cochez la case **Publier** des messages que vous gardez : ils apparaissent sur le site. Les autres, vous supprimez leur ligne, ou vous les laissez de côté.
+
+Tant que le livre d'or n'est pas branché, sa section reste cachée : les visiteurs ne voient rien.
+
+### a) Le brancher (une seule fois, une dizaine de minutes)
+
+Connectez-vous d'abord au compte Google du groupe.
+
+1. Sur [sheets.google.com](https://sheets.google.com), créez un tableur vide et nommez-le « Lockins — Livre d'or ».
+2. Menu *Extensions* → **Apps Script**. Un éditeur s'ouvre dans un nouvel onglet. Effacez les quelques lignes qu'il contient, puis collez tout le contenu du fichier `_outils/livre-dor/livre-dor.gs` du dossier du site (ouvrez-le avec le Bloc-notes, ou TextEdit sur Mac). En haut à gauche, renommez le projet « Livre d'or Lockins », puis cliquez sur l'icône **Enregistrer** (la disquette).
+3. Dans la barre du haut, choisissez **installer** dans la liste des fonctions, puis cliquez sur **Exécuter**. Google demande des autorisations : *Examiner les autorisations* → le compte du groupe → *Paramètres avancés* → *Accéder à Livre d'or Lockins (non sécurisé)* → *Autoriser* (ou *Tout sélectionner*, puis *Continuer*). « Non sécurisé » veut seulement dire que Google n'a pas examiné ce petit script, écrit pour vous : il ne touche qu'à ce tableur et n'envoie que les mails d'alerte. Dans le tableur, un onglet **Messages** apparaît.
+4. En haut à droite : **Déployer** → **Nouveau déploiement** → roue dentée à côté de *Sélectionner le type* → **Application Web**. Description : « Livre d'or ». *Exécuter en tant que* : **Moi**. *Qui a accès* : **Tout le monde**. Cliquez sur **Déployer**, puis copiez l'**URL de l'application Web** : elle commence par `https://script.google.com/macros/s/` et finit par `/exec`.
+5. Collez cette adresse dans l'admin : *Réglages* → *Livre d'or — adresse du script Google* → **Enregistrer** (ou envoyez-la-moi). Une minute plus tard, le livre d'or apparaît sur la page Boutique.
+
+« Tout le monde » permet aux visiteurs du site d'écrire, sans compte Google. Ils ne voient pas le tableur pour autant : le script ne leur donne que les messages cochés, réduits au prénom, à la ville, au message et à la date.
+
+### b) Modérer les messages
+
+- **Un nouveau message** : un mail arrive à contact@lockins.fr, avec le texte et le lien du tableur. Le message attend dans l'onglet *Messages*, case *Publier* décochée.
+- **Le publier** : cochez sa case *Publier*. Il apparaît sur le site aussitôt (rechargez la page).
+- **Le retirer** : décochez la case. **Le supprimer pour de bon** : clic droit sur le numéro de sa ligne → *Supprimer la ligne*. Le site suit en deux minutes au plus.
+- **Corriger une faute de frappe** : modifiez le texte dans sa cellule, comme dans n'importe quel tableur.
+- Si quelqu'un demande le retrait de son message (l'adresse est donnée sous le formulaire), supprimez sa ligne.
+
+Le site montre les soixante derniers messages publiés, les plus récents d'abord, six par six. Les liens et les adresses e-mail sont refusés dès l'envoi, et la plupart des robots sont écartés avant d'atteindre le tableur. Au-delà de trente messages en une heure, le formulaire fait une pause d'une heure.
+
+### c) Changer le script
+
+Pour changer l'adresse qui reçoit les alertes, modifiez la ligne `const EMAIL = …` en haut du script (`''` : plus de mail). Après toute modification du script, ou si je vous en envoie une nouvelle version : enregistrez, puis **Déployer** → **Gérer les déploiements** → crayon → *Version* : **Nouvelle version** → **Déployer**. L'adresse du script ne change pas : rien à modifier sur le site. (Un *Nouveau déploiement*, lui, crée une nouvelle adresse, à recoller dans *Réglages*.)

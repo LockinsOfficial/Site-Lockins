@@ -584,20 +584,88 @@ main, .footer, .sky { transition: opacity .55s var(--ease-out); }
 :root[data-theme="papier"] .don__card { background: rgba(236, 231, 219, .55); border-color: rgba(var(--bone-rgb), .14); }
 .don__t { font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; }
 .don__lead { max-width: 34em; font-size: 15px; }
-.don__btn {
+.don__btn, .livre__btn {
   display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
   padding: 14px 26px 14px 20px; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
   background: color-mix(in srgb, var(--gold) 14%, transparent); color: var(--gold);
   transition: background-color .35s, color .35s, border-color .35s;
 }
-.don__btn:hover, .don__btn:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.don__btn:hover, .don__btn:focus-visible, .livre__btn:hover, .livre__btn:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .don__ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform .5s var(--ease-out); }
-.don__btn:hover .don__ico { transform: rotate(-20deg); }
+.don__btn:hover .don__ico, .livre__btn:hover .don__ico { transform: rotate(-20deg); }
 .don__txt { display: flex; align-items: baseline; gap: 10px; }
-.don__txt [data-roll] { font-size: 14px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.don__txt [data-roll], .livre__btn [data-roll] { font-size: 14px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 .don__sub { font-size: 12.5px; opacity: .75; }
 .don__note { font-size: 12.5px; color: var(--ash); }
+
+/* ---------- Boutique : livre d'or (js/livre-dor.js) ----------
+   Le formulaire, une feuille posée sur le papier, avec ses lignes d'écriture ; les messages publiés,
+   des billets centrés, les plus récents d'abord. La section reste cachée tant que le script Google n'est pas réglé. */
+.livre { padding-top: 0; }
+.livre[hidden], .livre [hidden] { display: none; }   /* l'emporte sur le display des boutons (.btn) */
+.livre__tete { display: grid; justify-items: center; gap: 16px; max-width: 40em; margin: 0 auto clamp(30px, 4vw, 46px); text-align: center; }
+.livre__t { font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.1; letter-spacing: -0.03em; }
+.livre__lead { max-width: 34em; font-size: 15px; }
+.livre__form {
+  display: grid; gap: 26px; max-width: 46em; margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) clamp(22px, 4vw, 52px);
+  border-radius: var(--r); border: 1px solid rgba(var(--bone-rgb), .12); background: rgba(var(--bone-rgb), .03);
+}
+:root[data-theme="papier"] .livre__form, :root[data-theme="papier"] .mot { background: rgba(236, 231, 219, .55); border-color: rgba(var(--bone-rgb), .14); }
+.livre__duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+.champ { display: grid; gap: 6px; }
+.champ__l { font-size: 12px; font-weight: 600; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.champ__opt { font-weight: 400; letter-spacing: .02em; text-transform: none; color: var(--ash); }
+.champ__i {
+  width: 100%; margin: 0; padding: 6px 0 8px;
+  border: 0; border-bottom: 1px solid rgba(var(--bone-rgb), .3); border-radius: 0;
+  background: transparent; color: var(--bone); font: inherit; font-size: 17px; font-weight: 400; line-height: 1.5;
+  transition: border-color .3s, box-shadow .3s;
+}
+.champ__i::placeholder { color: var(--ash); opacity: .8; }
+.champ__i:focus { outline: none; }
+.champ__i:focus-visible { border-bottom-color: var(--gold); box-shadow: 0 1px 0 var(--gold); }
+/* Le message : une page lignée, comme dans un vrai livre d'or (les lignes défilent avec le texte) */
+.champ__zone {
+  --ligne: 1.8em; --trait: rgba(var(--bone-rgb), .22);
+  min-height: calc(var(--ligne) * 5); padding: 0; border-bottom: 0; line-height: var(--ligne); resize: vertical;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--ligne) - 1px), var(--trait) calc(var(--ligne) - 1px) var(--ligne)) local;
+}
+.champ__zone:focus-visible { --trait: color-mix(in srgb, var(--gold) 60%, transparent); box-shadow: none; }
+.champ__compte { justify-self: end; font-size: 12px; color: var(--ash); font-variant-numeric: tabular-nums; }
+.livre__piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.livre__envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.livre__btn { margin-top: 0; }
+.livre__btn[disabled] { opacity: .55; pointer-events: none; }
+.livre__etat { flex: 1 1 16em; font-size: 14px; line-height: 1.45; color: var(--mist); }
+.livre__etat:empty { flex-basis: 0; }   /* vide, il reste en place (les lecteurs d'écran l'écoutent) sans passer à la ligne */
+.livre__etat.is-ok { color: var(--verdant); }
+.livre__etat.is-err { color: var(--sail); }
+.livre__note { font-size: 12.5px; line-height: 1.5; color: var(--ash); }
+.livre__mots { margin-top: clamp(56px, 7vw, 100px); }
+.livre__st { margin-bottom: 28px; text-align: center; }
+.livre__vide { text-align: center; font-size: 15px; color: var(--ash); }
+/* Les billets : rangés par lignes (les nouveaux s'ajoutent à la fin sans déplacer les autres), la dernière ligne centrée ;
+   chacun garde sa hauteur, et deux billets côte à côte ne dépassent pas la largeur du formulaire */
+.livre__liste { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; }
+.mot {
+  flex: 1 1 300px; max-width: 400px; padding: 22px 26px;
+  border-radius: 18px; border: 1px solid rgba(var(--bone-rgb), .12); background: rgba(var(--bone-rgb), .03);
+  animation: mot-in .9s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms);
+}
+.mot::before { content: '«'; display: block; margin: -2px 0 8px; font-size: 34px; font-weight: 400; line-height: .7; color: var(--gold); opacity: .55; }
+:lang(en) .mot::before { content: '“'; margin: 4px 0 4px; font-size: 46px; line-height: .5; }   /* le guillemet anglais, plus haut et plus fin, en plus grand */
+.mot__texte { font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--bone); overflow-wrap: anywhere; }
+.mot__texte p + p { margin-top: .7em; }
+.mot__sig { margin-top: 16px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); overflow-wrap: anywhere; }
+.mot__date { font-weight: 400; letter-spacing: .02em; text-transform: none; color: var(--ash); }
+.livre__suite { display: flex; justify-content: center; margin-top: 18px; }
+@keyframes mot-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+@media (prefers-reduced-motion: reduce) { .mot { animation: none; } }
+@media (max-width: 640px) {
+  .livre__duo { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Écrans tactiles : des liens de pied de page assez hauts pour le doigt (recommandation Google, ≥ 24 px) */
 @media (hover: none) and (pointer: coarse) {
